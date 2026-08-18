@@ -1115,7 +1115,7 @@ umami:
 
 # 标签卖萌
 diytitle:
-  enable: true
+  enable: false
   leaveTitle: w(ﾟДﾟ)w
   backTitle: ♪(^∇^*)
 
