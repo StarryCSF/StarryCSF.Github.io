@@ -1,0 +1,1 @@
+Redirecting to /mathjax@4.0.0/tex-mml-chtml.js

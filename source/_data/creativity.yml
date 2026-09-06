@@ -4,31 +4,31 @@
   creativity_list:
     - name: Python
       color: "#fff"
-      icon: https://bu.dusays.com/2023/04/09/643293b1230f7.png
+      icon: /img/theme/skill-python.png
     - name: Docker
       color: "#57b6e6"
-      icon: https://bu.dusays.com/2023/04/09/643293b0f0abe.png
+      icon: /img/theme/skill-docker.png
     - name: Linux
       color: "#333"
-      icon: https://bu.dusays.com/2023/04/09/643293b68026c.png
+      icon: /img/theme/skill-linux.png
     - name: Node
       color: "#333"
-      icon: https://npm.elemecdn.com/anzhiyu-blog@2.1.1/img/svg/node-logo.svg
+      icon: /img/theme/skill-node.svg
     - name: Git
       color: "#df5b40"
-      icon: https://bu.dusays.com/2023/04/09/643293b10ccdd.webp
+      icon: /img/theme/skill-git.webp
     - name: Vue
       color: "#b8f0ae"
-      icon: https://bu.dusays.com/2023/04/09/643293b6788bd.png
+      icon: /img/theme/skill-vue.png
     - name: Java
       color: "#fff"
-      icon: https://bu.dusays.com/2023/04/09/643293b1184e9.jpg
+      icon: /img/theme/skill-java.jpg
     - name: C
       color: "#2c51db"
-      icon: https://bu.dusays.com/2022/12/15/639aa3a5c251e.png
+      icon: /img/theme/skill-c.png
     - name: HTML
       color: "#e9572b"
-      icon: https://bu.dusays.com/2022/12/15/639aa3a5c241c.png
+      icon: /img/theme/skill-html.png
     - name: 网络安全
       color: "#e65164"
-      icon: https://bu.dusays.com/2022/11/19/6378d6458c6b6.png
+      icon: /img/theme/skill-security.png
