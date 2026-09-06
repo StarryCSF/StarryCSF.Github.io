@@ -1,0 +1,9 @@
+# 本地预览专用覆盖 —— 仅 run.sh 的本地命令(s / g / 默认)通过 --config 加载,
+# 部署(d)不加载本文件, 线上保持正式配置。
+# 机制: hexo 会把站点配置里的 theme_config 键以最高优先级深合并进主题配置。
+theme_config:
+  busuanzi:
+    # 访问统计依赖第三方脚本, 本地预览无需且拖慢加载, 故本地关闭
+    site_uv: false
+    site_pv: false
+    page_pv: false
