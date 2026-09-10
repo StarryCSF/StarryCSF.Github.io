@@ -29,6 +29,9 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - pluginsSrc/**
+  - js/**
+  - css/**
 
 # Writing
 # new_post_name: :title.md # File name of new posts
@@ -93,6 +96,31 @@ pagination_dir: page
 include:
 exclude:
 ignore:
+
+# Markdown 渲染器 (hexo-renderer-markdown-it)
+## 替换 marked：保留公式中的 \\ 等转义，交由 markdown-it-mathjax3 处理 $...$ / $$...$$
+markdown:
+  preset: 'default'
+  render:
+    html: true
+    xhtmlOut: false
+    langPrefix: 'language-'
+    breaks: true
+    linkify: true
+    typographer: true
+  plugins:
+    - 'markdown-it-abbr'
+    - 'markdown-it-attrs'
+    - 'markdown-it-cjk-breaks'
+    - 'markdown-it-container'
+    - 'markdown-it-deflist'
+    - 'markdown-it-emoji'
+    - 'markdown-it-footnote'
+    - 'markdown-it-ins'
+    - 'markdown-it-mark'
+    - 'markdown-it-sub'
+    - 'markdown-it-sup'
+    - 'markdown-it-mathjax3'
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/
