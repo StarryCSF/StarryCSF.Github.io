@@ -109,7 +109,7 @@ docsearch:
 
 # Local search
 local_search:
-  enable: false
+  enable: true
   preload: false
   CDN:
 
@@ -121,8 +121,10 @@ local_search:
 # (false 需要时加载，须在使用的 Markdown Front-matter 加上 mathjax: true)
 
 # MathJax
+# 公式已由 hexo-renderer-markdown-it + markdown-it-mathjax3 在构建时服务端渲染为 SVG，
+# 无需再加载 1.17MB 的客户端 tex-mml-chtml.js
 mathjax:
-  enable: true
+  enable: false
   per_page: false
 
 # KaTeX
@@ -311,12 +313,12 @@ addtoany:
 
 comments:
   # Up to two comments system, the first will be shown as default
-  # Choose: Valine/Waline/Twikoo/Artalk
-  use: # Twikoo/Waline
+  # Choose: Valine/Waline/Twikoo/Artalk/Giscus
+  use: Giscus
   text: true # Display the comment name next to the button
   # lazyload: The comment system will be load when comment element enters the browser's viewport.
   # If you set it to true, the comment count will be invalid
-  lazyload: false
+  lazyload: true
   count: false # Display comment count in post's top_img
   card_post_count: false # Display comment count in Home Page
 
@@ -374,17 +376,19 @@ artalk:
 # giscus
 # https://giscus.app/
 giscus:
-  repo: # GitHub repository name
-  repo_id: # GitHub repository id
-  category_id: # GitHub repository category id
+  repo: StarryCSF/StarryCSF.Github.io # GitHub repository name
+  repo_id: R_kgDOKHNq0A # GitHub repository id
+  category_id: DIC_kwDOKHNq0M4DM1Dx # GitHub repository category id
   theme:
     light: light
-    dark: dark
+    dark: dark_dimmed
   option: # options
     data-lang: zh-CN
-    data-mapping:
-    data-category:
-    data-input-position:
+    data-mapping: pathname
+    data-strict: '1'
+    data-category: Announcements
+    data-reactions-enabled: '1'
+    data-input-position: bottom
 
 # Chat Services
 # --------------------------------------
@@ -1050,20 +1054,25 @@ home_top:
   subTitle: 万物可爱。
   siteText: 吾令凤鸟飞腾兮，继之以日夜
   category:
-    - name: 网络安全
-      path: /categories/网络安全/
+    - name: Compiler
+      path: /categories/Compiler/
       shadow: var(--anzhiyu-shadow-blue)
       class: blue
-      icon: anzhiyu-icon-dove
-    - name: 大学
-      path: /categories/大学生涯/
+      icon: anzhiyu-icon-gear
+    - name: Computer
+      path: /categories/Computer/
       shadow: var(--anzhiyu-shadow-red)
       class: red
-      icon: anzhiyu-icon-fire
-    - name: 生活
-      path: /categories/生活日常/
+      icon: anzhiyu-icon-cube
+    - name: Hacker
+      path: /categories/Hacker/
       shadow: var(--anzhiyu-shadow-green)
       class: green
+      icon: anzhiyu-icon-fire
+    - name: Notes
+      path: /categories/Notes/
+      shadow: var(--anzhiyu-shadow-purple)
+      class: purple
       icon: anzhiyu-icon-book
   default_descr: 再怎么看我也不知道怎么描述它的啦！
   swiper:
