@@ -1,0 +1,1124 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>LLVM Infrastructure #1: Value | StarryCSF</title><meta name="keywords" content="LLVM"><meta name="author" content="Fan"><meta name="copyright" content="Fan"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f9fe"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="LLVM Infrastructure #1: Value"><meta name="application-name" content="LLVM Infrastructure #1: Value"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7f9fe"><meta property="og:type" content="article"><meta property="og:title" content="LLVM Infrastructure #1: Value"><meta property="og:url" content="https://starrycsf.github.io/2026/12/08/20261208/index.html"><meta property="og:site_name" content="StarryCSF"><meta property="og:description" content="LLVM IR Core Base Class: Value Source Code Analysis  Header: Value.h Implementation: Value.cpp Enum Definitions: Value.def   1. Overview and Core Role"><meta property="og:locale" content="zh-CN"><meta property="og:image" content="https://starrycsf.github.io/img/avatar.png"><meta property="article:author" content="Fan"><meta property="article:tag"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://starrycsf.github.io/img/avatar.png"><meta name="description" content="LLVM IR Core Base Class: Value Source Code Analysis  Header: Value.h Implementation: Value.cpp Enum Definitions: Value.def   1. Overview and Core Role"><link rel="shortcut icon" href="/favicon.ico"><link rel="canonical" href="https://starrycsf.github.io/2026/12/08/20261208/"><link rel="preconnect"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta name="google-site-verification" content="xxx"/><meta name="baidu-site-verification" content="code-xxx"/><meta name="msvalidate.01" content="xxx"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/pluginsSrc/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/pluginsSrc/@fancyapps/ui/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  linkPageTop: undefined,
+  peoplecanvas: undefined,
+  postHeadAiDescription: undefined,
+  diytitle: undefined,
+  LA51: undefined,
+  greetingBox: undefined,
+  twikooEnvId: '',
+  commentBarrageConfig:undefined,
+  music_page_default: "nav_music",
+  root: '/',
+  preloader: undefined,
+  friends_vue_info: undefined,
+  navMusic: false,
+  mainTone: undefined,
+  authorStatus: undefined,
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":330},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    simplehomepage: true,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"作者: Fan","link":"链接: ","source":"来源: StarryCSF","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。","copySuccess":"复制成功，复制和转载请标注本文地址"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
+  source: {
+    justifiedGallery: {
+      js: '/pluginsSrc/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: '/pluginsSrc/flickr-justified-gallery/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  shortcutKey: undefined,
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  configTitle: 'StarryCSF',
+  title: 'LLVM Infrastructure #1: Value',
+  postAI: '',
+  pageFillDescription: 'LLVM IR Core Base Class Value Source Code Analysis, 1. Overview and Core Role, 1.1 Core Inheritance Hierarchy, 1.2 Core Object Association Model, Key Conceptual Distinctions, 2. Extreme Memory Layout Design (Strictly 24 Bytes on 64-bit), 2.1 Memory Field Layout (24 Bytes), 2.2 Why Strictly 24 Bytes?, 2.3 Why Must Type *VTy Be a Native 8-Byte Pointer?, 2.4 Why No Virtual Table (No vptr)?, 2.5 Platform Differences What About 32-bit Platforms? (Host vs. Target), 1. Key Distinction sizeof(Value) Depends on the Host Not the Target, 2. What If the Compiler Runs on a 32-bit Host?, 3. Meaning Behind the Source Comment, 3. Custom RTTI Mechanism, 3.1 Contiguous Enum Ranges amp Constant Layout, 3.2 isa_impl Specializations, 3.3 Casting.h How isaltXgt Reaches classof, 3.4 simplify_type Casting Through Wrappers Like Use, 4. Def-Use List Design amp Traversal, 4.1 Intrusive Doubly-Linked List, 4.2 Iterators uses() vs. users(), 4.3 Performance-Sensitive Query Methods, 4.4 Binomial Merge Sort (sortUseList), 5. Core API Overview, 5.1 The RAUW Family (Replace All Uses With), 5.1.1 Core Implementation doRAUW and Its Four Guard Assertions, 5.1.2 doRAUW Execution Flow, 5.2 Symbol Name Management (ValueName amp Symbol Tables), 5.3 Pointer Stripping amp Offset Analysis, 5.4 Control-Flow Helper PHI Translation (DoPHITranslation), 6. Practical Pitfalls amp Best Practices, ⚠️ Pitfall 1 Mutating users() In-Place While Iterating, ⚠️ Pitfall 2 Never Call mutateType Casually, ⚠️ Pitfall 3 Destroying a Value That Still Has Uses, 7. The Hierarchy as It Appears in IR, 7.1 The Tree with an Example for Each Class, 7.2 Example Output, 7.3 Things to Notice, 7.4 How the Classification Works',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-08 19:04:38',
+  postMainColor: '',
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fe')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
+          const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
+          const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
+
+          if (t === undefined) {
+            if (isLightMode) activateLightMode()
+            else if (isDarkMode) activateDarkMode()
+            else if (isNotSpecified || hasNoSupport) {
+              const now = new Date()
+              const hour = now.getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addListener(e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else if (t === 'light') activateLightMode()
+          else activateDarkMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'"><meta name="generator" content="Hexo 8.1.1"><style data-mathjax3-global>mjx-assistive-mml {
+          user-select: text !important;
+          clip: auto !important;
+          color: rgba(0,0,0,0);
+        }
+        
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+
+g[data-mml-node="xypic"] path {
+  stroke-width: inherit;
+}
+
+.MathJax g[data-mml-node="xypic"] path {
+  stroke-width: inherit;
+}</style></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><a id="site-name" href="/" accesskey="h"><div class="title">StarryCSF</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索🔍" accesskey="s"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span> 搜索</span></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="/img/theme/qrcode-wechat.png" target="_blank"><img class="post-qr-code-img" alt="微信" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.png&quot;" data-lazy-src="/img/theme/qrcode-wechat.png"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/theme/qrcode-alipay.png" target="_blank"><img class="post-qr-code-img" alt="支付宝" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.png&quot;" data-lazy-src="/img/theme/qrcode-alipay.png"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/LLVM/" style="font-size: 1.05rem;">LLVM<sup>1</sup></a><a href="/tags/math/" style="font-size: 1.05rem;">math<sup>1</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>归档</span><a class="card-more-btn" href="/archives/" title="查看更多">
+    <i class="anzhiyufont anzhiyu-icon-angle-right"></i></a></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/12/"><span class="card-archive-list-date">十二月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/09/"><span class="card-archive-list-date">九月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/03/"><span class="card-archive-list-date">三月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/11/"><span class="card-archive-list-date">十一月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/10/"><span class="card-archive-list-date">十月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/02/"><span class="card-archive-list-date">二月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/01/"><span class="card-archive-list-date">一月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/08/"><span class="card-archive-list-date">八月 2023</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original">原创</a><span class="post-meta-categories"><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/LLVM-Infra/" itemprop="url">LLVM Infra</a></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/LLVM/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>LLVM</span></a></span></div></div><h1 class="post-title" itemprop="name headline">LLVM Infrastructure #1: Value</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" itemprop="dateCreated datePublished" datetime="2026-12-08T11:00:09.000Z" title="发表于 2026-12-08 19:00:09">2026-12-08</time><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-history post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" itemprop="dateCreated datePublished" datetime="2026-12-08T11:04:38.607Z" title="更新于 2026-12-08 19:04:38">2026-12-08</time></span></div><div class="meta-secondline"><span class="post-meta-separator"></span><span class="post-meta-wordcount"><i class="anzhiyufont anzhiyu-icon-file-word post-meta-icon" title="文章字数"></i><span class="post-meta-label" title="文章字数">字数总计:</span><span class="word-count" title="文章字数">4.5k</span><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-clock post-meta-icon" title="阅读时长"></i><span class="post-meta-label" title="阅读时长">阅读时长:</span><span>27分钟</span></span><span class="post-meta-separator"></span><span class="post-meta-pv-cv" id="" data-flag-title="LLVM Infrastructure #1: Value"><i class="anzhiyufont anzhiyu-icon-fw-eye post-meta-icon"></i><span class="post-meta-label" title="阅读量">阅读量:</span><span id="busuanzi_value_page_pv"><i class="anzhiyufont anzhiyu-icon-spinner anzhiyu-spin"></i></span></span><span class="post-meta-separator">       </span><span class="post-meta-position" title="作者IP属地为青岛"><i class="anzhiyufont anzhiyu-icon-location-dot"></i>青岛</span></div></div></div><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section><div id="post-top-cover"><img class="nolazyload" id="post-top-bg" src=""></div></header><main id="blog-container"><div class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container" itemscope itemtype="https://starrycsf.github.io/2026/12/08/20261208/"><header><a class="post-meta-categories" href="/categories/LLVM-Infra/" itemprop="url">LLVM Infra</a><a href="/tags/LLVM/" tabindex="-1" itemprop="url">LLVM</a><h1 id="CrawlerTitle" itemprop="name headline">LLVM Infrastructure #1: Value</h1><span itemprop="author" itemscope itemtype="http://schema.org/Person">Fan</span><time itemprop="dateCreated datePublished" datetime="2026-12-08T11:00:09.000Z" title="发表于 2026-12-08 19:00:09">2026-12-08</time><time itemprop="dateCreated datePublished" datetime="2026-12-08T11:04:38.607Z" title="更新于 2026-12-08 19:04:38">2026-12-08</time></header><h1>LLVM IR Core Base Class: <code>Value</code> Source Code Analysis</h1>
+<ul>
+<li><strong>Header</strong>: <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/include/llvm/IR/Value.h">Value.h</a></li>
+<li><strong>Implementation</strong>: <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/lib/IR/Value.cpp">Value.cpp</a></li>
+<li><strong>Enum Definitions</strong>: <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/include/llvm/IR/Value.def">Value.def</a></li>
+</ul>
+<hr>
+<h2 id="1-Overview-and-Core-Role">1. Overview and Core Role</h2>
+<p>In the LLVM IR hierarchy, <code>llvm::Value</code> is the most fundamental base class. It represents <strong>any value computed by a program or usable as an operand to other computations (a first-class value)</strong>.</p>
+<h3 id="1-1-Core-Inheritance-Hierarchy">1.1 Core Inheritance Hierarchy</h3>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">            +-------------------+</span><br><span class="line">            |    llvm::Value    |  (computed value / operand)</span><br><span class="line">            +-------------------+</span><br><span class="line">              ^       ^       ^</span><br><span class="line">             /        |        \</span><br><span class="line">+---------------+     |     +----------------+</span><br><span class="line">| llvm::Argument|     |     |llvm::BasicBlock|</span><br><span class="line">+---------------+     |     +----------------+</span><br><span class="line">                      |</span><br><span class="line">            +-------------------+</span><br><span class="line">            |    llvm::User     |  (a Value that uses other Values)</span><br><span class="line">            +-------------------+</span><br><span class="line">              ^               ^</span><br><span class="line">             /                 \</span><br><span class="line">+-------------------+    +--------------------+</span><br><span class="line">| llvm::Instruction |    |   llvm::Constant   |</span><br><span class="line">+-------------------+    +--------------------+</span><br><span class="line">                           ^        ^        ^</span><br><span class="line">                          /         |         \</span><br><span class="line">             +----------------+ +-------+ +--------------------+</span><br><span class="line">             |ConstantInt/... | | ...   | |llvm::GlobalValue   |</span><br><span class="line">             +----------------+ +-------+ +--------------------+</span><br><span class="line">                                            ^        ^       ^</span><br><span class="line">                                           /         |        \</span><br><span class="line">                                +------------+ +----------+ +-------------+</span><br><span class="line">                                |GlobalVariable|Function  | | GlobalAlias |</span><br><span class="line">                                +------------+ +----------+ +-------------+</span><br></pre></td></tr></table></figure>
+<h3 id="1-2-Core-Object-Association-Model">1.2 Core Object Association Model</h3>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">classDiagram</span><br><span class="line">    direction LR</span><br><span class="line">    Value --&gt; Type : has-a (VTy)</span><br><span class="line">    Value &quot;1&quot; *-- &quot;0..*&quot; Use : has UseList</span><br><span class="line">    Use --&gt; Value : points to Def</span><br><span class="line">    Use --&gt; User : belongs to User</span><br></pre></td></tr></table></figure>
+<h4 id="Key-Conceptual-Distinctions">Key Conceptual Distinctions:</h4>
+<ol>
+<li><strong><code>Value</code> vs. <code>Type</code></strong>:
+<ul>
+<li>Every <code>Value</code> necessarily has a <code>Type</code> (retrieved via <code>getType()</code>).</li>
+<li><strong><code>Type</code> is strictly NOT a subclass of <code>Value</code></strong>. A <code>Type</code> is a system metadata property, whereas a <code>Value</code> is an entity participating in SSA computation.</li>
+</ul>
+</li>
+<li><strong><code>Value</code> vs. <code>User</code></strong>:
+<ul>
+<li><code>User</code> inherits from <code>Value</code>.</li>
+<li>Any entity that <strong>references other <code>Value</code>s as operands</strong> is a <code>User</code> (e.g., <code>Instruction</code>, <code>GlobalVariable</code>, <code>ConstantExpr</code>).</li>
+</ul>
+</li>
+<li><strong><code>Value</code> vs. <code>Use</code></strong>:
+<ul>
+<li><code>Use</code> represents a directed edge in the Def-Use graph.</li>
+<li><code>Value</code> maintains an intrusive linked list (<code>UseList</code>) of all <code>Use</code>s referencing it.</li>
+<li>Each <code>Use</code> knows both which <code>User</code> owns it (<code>getUser()</code>) and which <code>Value</code> it points to (<code>get()</code>).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="2-Extreme-Memory-Layout-Design-Strictly-24-Bytes-on-64-bit">2. Extreme Memory Layout Design (Strictly 24 Bytes on 64-bit)</h2>
+<p>During compilation of large programs, millions of IR objects live in memory simultaneously. LLVM enforces an extraordinarily tight memory budget on <code>Value</code>.</p>
+<p>On 64-bit hosts, through aggressive bitfield packing and compact alignment, the size of <code>Value</code> is strictly locked to <strong>24 bytes</strong>:</p>
+<blockquote>
+<p><code>static_assert(sizeof(Value) == 2 * sizeof(void *) + 2 * sizeof(unsigned))</code> (see <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/lib/IR/Value.cpp#L68">Value.cpp#L68</a>)</p>
+</blockquote>
+<h3 id="2-1-Memory-Field-Layout-24-Bytes">2.1 Memory Field Layout (24 Bytes)</h3>
+<p>Stripped of comments and methods, <code>class Value</code> in <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/include/llvm/IR/Value.h#L75-L121">Value.h#L75-L121</a> consists of just these fields (no <code>vptr</code>, no <code>Name</code> string, no <code>LLVMContext *</code>):</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Value</span> &#123;</span><br><span class="line">  <span class="comment">// Bytes 0~3: subclass identity &amp; subclass-specific state</span></span><br><span class="line">  <span class="type">const</span> <span class="type">unsigned</span> <span class="type">char</span> SubclassID;        <span class="comment">// 8 bit:  concrete derived class ID (for isa&lt;&gt;/dyn_cast&lt;&gt;)</span></span><br><span class="line">  <span class="type">unsigned</span> <span class="type">char</span> HasValueHandle : <span class="number">1</span>;      <span class="comment">// 1 bit:  whether any ValueHandle is watching this Value</span></span><br><span class="line">  <span class="type">unsigned</span> <span class="type">char</span> SubclassOptionalData: <span class="number">7</span>; <span class="comment">// 7 bit:  optional optimization flags (nsw/nuw, fast-math)</span></span><br><span class="line">  <span class="type">unsigned</span> <span class="type">short</span> SubclassData;           <span class="comment">// 16 bit: arbitrary subclass state (e.g., CmpInst predicate)</span></span><br><span class="line"></span><br><span class="line">  <span class="comment">// Bytes 4~7: User operand count (hoisted here) + 4 flag bits</span></span><br><span class="line">  <span class="type">unsigned</span> NumUserOperands : <span class="number">28</span>;         <span class="comment">// 28 bit: operand count (logically belongs to User)</span></span><br><span class="line">  <span class="type">unsigned</span> IsUsedByMD : <span class="number">1</span>;               <span class="comment">// 1 bit:  referenced by Metadata</span></span><br><span class="line">  <span class="type">unsigned</span> HasName : <span class="number">1</span>;                  <span class="comment">// 1 bit:  has an entry in ValueSymbolTable</span></span><br><span class="line">  <span class="type">unsigned</span> HasHungOffUses : <span class="number">1</span>;           <span class="comment">// 1 bit:  operands allocated out-of-line</span></span><br><span class="line">  <span class="type">unsigned</span> HasDescriptor : <span class="number">1</span>;            <span class="comment">// 1 bit:  has an extra co-allocated descriptor</span></span><br><span class="line"></span><br><span class="line">  <span class="comment">// Bytes 8~23: two native 8-byte pointers</span></span><br><span class="line">  Type *VTy;                             <span class="comment">// 8 byte: type of this Value (also reaches LLVMContext)</span></span><br><span class="line">  Use *UseList = <span class="literal">nullptr</span>;                <span class="comment">// 8 byte: head of intrusive doubly-linked Use list</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Offset:   0         1         2         4                 8                 16                24 (bytes)</span><br><span class="line">         +---------+---------+---------+-----------------+-----------------+-----------------+</span><br><span class="line">         |SubclsID |HVH|Opt  |SubclsDat|NumOps(28)+Flags |   Type *VTy     |  Use *UseList   |</span><br><span class="line">         | (1B)    | (1B)    | (2B)    |     (4B)        |     (8B)        |     (8B)        |</span><br><span class="line">         +---------+---------+---------+-----------------+-----------------+-----------------+</span><br><span class="line">         |&lt;--------- Metadata bitfields (8B) -----------&gt;|&lt;------ Two native pointers (16B) -&gt;|</span><br></pre></td></tr></table></figure>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Byte Offset</th>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Type / Bitfield</th>
+<th style="text-align:left">Purpose &amp; Engineering Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>0</strong></td>
+<td style="text-align:left"><code>SubclassID</code></td>
+<td style="text-align:left"><code>unsigned char</code> (8 bit)</td>
+<td style="text-align:left">Identifies the concrete derived class for LLVM’s custom RTTI (<code>isa&lt;&gt;</code> / <code>dyn_cast&lt;&gt;</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1</strong></td>
+<td style="text-align:left"><code>HasValueHandle</code></td>
+<td style="text-align:left"><code>unsigned char : 1</code></td>
+<td style="text-align:left">Indicates whether any <code>ValueHandle</code> is watching this <code>Value</code>, avoiding hash table lookups when false.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1</strong></td>
+<td style="text-align:left"><code>SubclassOptionalData</code></td>
+<td style="text-align:left"><code>unsigned char : 7</code></td>
+<td style="text-align:left">Optional subclass optimization flags (e.g., fast-math flags, <code>nsw</code>/<code>nuw</code> overflow flags).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2~3</strong></td>
+<td style="text-align:left"><code>SubclassData</code></td>
+<td style="text-align:left"><code>unsigned short</code> (16 bit)</td>
+<td style="text-align:left">Arbitrary private state for subclasses (e.g., comparison predicate in <code>CmpInst</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4~7</strong></td>
+<td style="text-align:left"><code>NumUserOperands</code></td>
+<td style="text-align:left"><code>unsigned : 28</code></td>
+<td style="text-align:left"><strong>Number of operands in the subclass</strong>. Logically belongs to <code>User</code>, hoisted into <code>Value</code>’s unused upper bits to prevent alignment inflation in <code>User</code> on 64-bit hosts.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4~7</strong></td>
+<td style="text-align:left"><code>IsUsedByMD</code></td>
+<td style="text-align:left"><code>unsigned : 1</code></td>
+<td style="text-align:left">Whether this <code>Value</code> is referenced by any Metadata node.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4~7</strong></td>
+<td style="text-align:left"><code>HasName</code></td>
+<td style="text-align:left"><code>unsigned : 1</code></td>
+<td style="text-align:left">Whether this <code>Value</code> has a symbol name; unnamed values never enter the symbol table (saving hash storage).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4~7</strong></td>
+<td style="text-align:left"><code>HasHungOffUses</code></td>
+<td style="text-align:left"><code>unsigned : 1</code></td>
+<td style="text-align:left">Whether operands are allocated out-of-line (“hung off”) for <code>User</code>s with dynamically variable operand counts.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4~7</strong></td>
+<td style="text-align:left"><code>HasDescriptor</code></td>
+<td style="text-align:left"><code>unsigned : 1</code></td>
+<td style="text-align:left">Whether an extra descriptor is co-allocated.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>8~15</strong></td>
+<td style="text-align:left"><code>VTy</code></td>
+<td style="text-align:left"><code>Type *</code> (8-byte pointer)</td>
+<td style="text-align:left">Pointer to the <code>Type</code> of this <code>Value</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>16~23</strong></td>
+<td style="text-align:left"><code>UseList</code></td>
+<td style="text-align:left"><code>Use *</code> (8-byte pointer)</td>
+<td style="text-align:left">Head pointer of the intrusive linked list of <code>Use</code> edges referencing this <code>Value</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-2-Why-Strictly-24-Bytes">2.2 Why Strictly 24 Bytes?</h3>
+<p>Holding <code>sizeof(Value)</code> to 24 bytes on 64-bit architectures is both a physical lower bound and a critical performance decision:</p>
+<ol>
+<li><strong>Physical Limit of 64-bit Alignment</strong>:
+<ul>
+<li>The class contains two 8-byte pointers (<code>VTy</code> and <code>UseList</code>), which already consume 
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="10.308ex" height="1.692ex" role="img" focusable="false" viewBox="0 -666 4556 748" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z"></path></g><g data-mml-node="mo" transform="translate(722.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(1722.4,0)"><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z"></path></g><g data-mml-node="mo" transform="translate(2500.2,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(3556,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="36" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z" transform="translate(500,0)"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>8</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>16</mn></math></mjx-assistive-mml></mjx-container>
+    
+   bytes.</li>
+<li>The remaining metadata requires at least some storage. Under 8-byte alignment rules, the next valid struct size is necessarily 
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.462ex;" xmlns="http://www.w3.org/2000/svg" width="17.572ex" height="2.032ex" role="img" focusable="false" viewBox="0 -694 7767 898" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="36" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z" transform="translate(500,0)"></path></g><g data-mml-node="mo" transform="translate(1222.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(2222.4,0)"><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z"></path></g><g data-mml-node="mo" transform="translate(3000.2,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(4056,0)"><g data-mml-node="mn"><path data-c="1D7D0" d="M175 580Q175 578 185 572T205 551T215 510Q215 467 191 449T137 430Q107 430 83 448T58 511Q58 558 91 592T168 640T259 654Q328 654 383 637Q451 610 484 563T517 459Q517 401 482 360T368 262Q340 243 265 184L210 140H274Q416 140 429 145Q439 148 447 186T455 237H517V233Q516 230 501 119Q489 9 486 4V0H57V25Q57 51 58 54Q60 57 109 106T215 214T288 291Q364 377 364 458Q364 515 328 553T231 592Q214 592 201 589T181 584T175 580Z"></path><path data-c="1D7D2" d="M531 0Q510 3 381 3Q238 3 214 0H201V62H313V155H32V217L205 434Q342 606 362 630T387 655L391 656Q395 656 401 656T414 656H427Q447 656 451 645Q453 641 453 429V217H542V155H453V62H542V0H531ZM324 217V494L103 218L213 217H324Z" transform="translate(575,0)"></path></g><g data-mml-node="mtext" transform="translate(1150,0)"><path data-c="A0" d=""></path><path data-c="62" d="M307 -11Q234 -11 168 55L158 37Q156 34 153 28T147 17T143 10L138 1L118 0H98V298Q98 599 97 603Q94 622 83 628T38 637H20V660Q20 683 22 683L32 684Q42 685 61 686T98 688Q115 689 135 690T165 693T176 694H179V543Q179 391 180 391L183 394Q186 397 192 401T207 411T228 421T254 431T286 439T323 442Q401 442 461 379T522 216Q522 115 458 52T307 -11ZM182 98Q182 97 187 90T196 79T206 67T218 55T233 44T250 35T271 29T295 26Q330 26 363 46T412 113Q424 148 424 212Q424 287 412 323Q385 405 300 405Q270 405 239 390T188 347L182 339V98Z" transform="translate(250,0)"></path><path data-c="79" d="M69 -66Q91 -66 104 -80T118 -116Q118 -134 109 -145T91 -160Q84 -163 97 -166Q104 -168 111 -168Q131 -168 148 -159T175 -138T197 -106T213 -75T225 -43L242 0L170 183Q150 233 125 297Q101 358 96 368T80 381Q79 382 78 382Q66 385 34 385H19V431H26L46 430Q65 430 88 429T122 428Q129 428 142 428T171 429T200 430T224 430L233 431H241V385H232Q183 385 185 366L286 112Q286 113 332 227L376 341V350Q376 365 366 373T348 383T334 385H331V431H337H344Q351 431 361 431T382 430T405 429T422 429Q477 429 503 431H508V385H497Q441 380 422 345Q420 343 378 235T289 9T227 -131Q180 -204 113 -204Q69 -204 44 -177T19 -116Q19 -89 35 -78T69 -66Z" transform="translate(806,0)"></path><path data-c="74" d="M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z" transform="translate(1334,0)"></path><path data-c="65" d="M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z" transform="translate(1723,0)"></path><path data-c="73" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z" transform="translate(2167,0)"></path></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>16</mn><mo>+</mo><mn>8</mn><mo>=</mo><mrow data-mjx-texclass="ORD"><mn mathvariant="bold">24</mn><mtext> bytes</mtext></mrow></math></mjx-assistive-mml></mjx-container>
+    
+  .</li>
+<li>Any slight growth (such as adding a vtable or overflowing a bitfield) immediately rounds the size up to <strong>32 bytes</strong>.</li>
+</ul>
+</li>
+<li><strong>Clever Field Borrowing</strong>:
+<ul>
+<li>Hoisting <code>User</code>’s operand count (<code>NumUserOperands: 28</code>) into <code>Value</code>’s spare bits allows <code>sizeof(User) == sizeof(Value) == 24 bytes</code>—zero size overhead for <code>User</code>.</li>
+</ul>
+</li>
+<li><strong>CPU Cache Lines &amp; the Memory Wall</strong>:
+<ul>
+<li>Standard L1/L2 CPU cache lines are 64 bytes. Keeping <code>Value</code> at 24 bytes lets common instructions and their subclass fields fit tightly within 1–2 cache lines. Growing to 32 bytes dramatically increases cache misses.</li>
+</ul>
+</li>
+<li><strong>Scale Across Millions of Nodes</strong>:
+<ul>
+<li>Large compilation units (e.g., Chromium, ML computation graphs) contain tens of millions of <code>Value</code> objects. Saving 8 bytes per object directly saves hundreds of megabytes of resident memory (RSS).</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-3-Why-Must-Type-VTy-Be-a-Native-8-Byte-Pointer">2.3 Why Must <code>Type *VTy</code> Be a Native 8-Byte Pointer?</h3>
+<p>Given LLVM’s extreme memory discipline, why not compress <code>Type *</code> into a 4-byte integer index (e.g., <code>uint32_t TypeID</code>)?</p>
+<ol>
+<li>
+<p><strong>64-bit Alignment Padding: Compression Does Not Shrink the Struct</strong><br>
+Even if <code>Type *</code> were replaced with a 4-byte <code>uint32_t TypeID</code>:</p>
+<ul>
+<li>Bytes 0–7: Metadata bitfields (8 bytes).</li>
+<li>Bytes 8–11: <code>uint32_t TypeID</code> (4 bytes).</li>
+<li>Bytes 12–15: Because the following <code>Use *UseList</code> (8-byte native pointer) must be 8-byte aligned, the compiler must insert <strong>4 bytes of padding</strong>!</li>
+<li>Bytes 16–23: <code>Use *UseList</code> (8 bytes).</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">0                4                8                12               16               24 (bytes)</span><br><span class="line">+----------------+----------------+----------------+----------------+----------------+</span><br><span class="line">| Metadata Pt. 1 | Metadata Pt. 2 | uint32_t TypeID| [4B Padding]   | Use *UseList(8B)|</span><br><span class="line">+----------------+----------------+----------------+----------------+----------------+</span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>Result</strong>: The total size remains strictly <strong>24 bytes</strong>; the 4 bytes saved merely turn into wasted padding.</li>
+</ul>
+</li>
+<li>
+<p><strong><code>VTy</code> Is <code>Value</code>’s Sole Bridge to <code>LLVMContext</code></strong></p>
+<ul>
+<li><code>Value</code> does <strong>not</strong> store an <code>LLVMContext *</code> or <code>Module *</code> pointer.</li>
+<li>See <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/include/llvm/IR/Value.h#L260">Value.h#L260</a>:<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">LLVMContext &amp;<span class="title">getContext</span><span class="params">()</span> <span class="type">const</span> </span>&#123; <span class="keyword">return</span> VTy-&gt;<span class="built_in">getContext</span>(); &#125;</span><br></pre></td></tr></table></figure>
+</li>
+<li><code>Type</code> objects are uniqued singletons (Flyweight pattern) owned by <code>LLVMContext</code>. A standalone <code>Value</code> (e.g., an instruction not yet inserted into a <code>BasicBlock</code>) relies solely on <code>VTy</code> to reach its <code>LLVMContext</code>. Removing <code>VTy</code> would force <code>Value</code> to store an extra 8-byte <code>LLVMContext *</code> pointer instead.</li>
+</ul>
+</li>
+<li>
+<p><strong>Peak Access Performance: Zero Indirection &amp; Single-Cycle Equality</strong></p>
+<ul>
+<li><strong>Zero Indirection</strong>: <code>V-&gt;getType()-&gt;isIntegerTy()</code> compiles to a direct offset load (<code>mov 8(%rdi), %rax</code>) with no table lookup.</li>
+<li><strong>Single-Cycle Pointer Equality</strong>: Because <code>Type</code>s are uniqued singletons, type comparison reduces to a single CPU comparison (<code>cmp %rax, %rbx</code>):<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (V1-&gt;<span class="built_in">getType</span>() == V2-&gt;<span class="built_in">getType</span>()) <span class="comment">// Single 64-bit pointer comparison!</span></span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-4-Why-No-Virtual-Table-No-vptr">2.4 Why No Virtual Table (No <code>vptr</code>)?</h3>
+<ul>
+<li>A 64-bit vtable pointer (<code>vptr</code>) takes 8 bytes. Adding virtual methods would bloat <code>sizeof(Value)</code> from <strong>24 bytes to 32 bytes (+33.3%)</strong>!</li>
+<li><strong>Static Polymorphic Destruction</strong>:
+<ul>
+<li><code>Value</code>’s destructor is declared <code>protected</code> and <strong>non-virtual</strong>: <code>~Value()</code>.</li>
+<li>Generic deletion must go through <code>deleteValue()</code>.</li>
+<li><code>deleteValue()</code> dispatches statically via a <code>switch</code> on <code>SubclassID</code> and casts to the concrete subclass before calling <code>delete</code>:<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">Value::deleteValue</span><span class="params">()</span> </span>&#123;</span><br><span class="line">  <span class="keyword">switch</span> (<span class="built_in">getValueID</span>()) &#123;</span><br><span class="line">    <span class="keyword">case</span> InstructionVal + Instruction::Add:</span><br><span class="line">      <span class="keyword">delete</span> <span class="built_in">static_cast</span>&lt;BinaryOperator *&gt;(<span class="keyword">this</span>); <span class="keyword">break</span>;</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+</li>
+<li><strong>Dedicated Smart Pointer</strong>: Never use <code>std::unique_ptr&lt;Value&gt;</code> directly; use the custom deleter alias instead:<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">using</span> unique_value = std::unique_ptr&lt;Value, ValueDeleter&gt;;</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+<h3 id="2-5-Platform-Differences-What-About-32-bit-Platforms-Host-vs-Target">2.5 Platform Differences: What About 32-bit Platforms? (Host vs. Target)</h3>
+<p>There is a classic distinction in compiler engineering that is easy to confuse: <strong>Host vs. Target</strong>.</p>
+<h4 id="1-Key-Distinction-sizeof-Value-Depends-on-the-Host-Not-the-Target">1. Key Distinction: <code>sizeof(Value)</code> Depends on the Host, Not the Target</h4>
+<ul>
+<li><strong>Target</strong>: The platform where the compiled output binary will run (e.g., 32-bit ARM Cortex-M or 32-bit x86).</li>
+<li><strong>Host</strong>: The machine where <strong>the compiler itself</strong> runs (e.g., Clang running on 64-bit x86-64 Linux).</li>
+<li><code>sizeof(Value)</code> is the in-memory size of the compiler’s own C++ object. <strong>As long as the compiler runs on a 64-bit host, <code>sizeof(Value)</code> is always strictly 24 bytes—regardless of whether the target is 32-bit or 64-bit.</strong></li>
+<li>Target word size and pointer width are modeled via LLVM’s <code>DataLayout</code> (e.g., <code>DL.getPointerSizeInBits()</code>), completely independent of the compiler’s host object layout.</li>
+</ul>
+<h4 id="2-What-If-the-Compiler-Runs-on-a-32-bit-Host">2. What If the Compiler Runs on a 32-bit Host?</h4>
+<p>On a 32-bit host, <code>sizeof(Value)</code> is <strong>no longer 24 bytes—it is strictly 16 bytes</strong>!</p>
+<p>Recall the static assertion in <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/lib/IR/Value.cpp#L68">Value.cpp#L68</a>:</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">static_assert</span>(<span class="built_in">sizeof</span>(Value) == <span class="number">2</span> * <span class="built_in">sizeof</span>(<span class="type">void</span> *) + <span class="number">2</span> * <span class="built_in">sizeof</span>(<span class="type">unsigned</span>), <span class="string">&quot;Value too big&quot;</span>);</span><br></pre></td></tr></table></figure>
+<p>This formula holds across platforms:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Host Architecture</th>
+<th style="text-align:left">Pointer Size <code>sizeof(void*)</code></th>
+<th style="text-align:left"><code>sizeof(unsigned)</code></th>
+<th style="text-align:left">Formula</th>
+<th style="text-align:left"><code>sizeof(Value)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>64-bit Host</strong></td>
+<td style="text-align:left">8 bytes</td>
+<td style="text-align:left">4 bytes</td>
+<td style="text-align:left">
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="12.822ex" height="1.717ex" role="img" focusable="false" viewBox="0 -677 5667.3 759" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g><g data-mml-node="mo" transform="translate(722.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mn" transform="translate(1722.4,0)"><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z"></path></g><g data-mml-node="mo" transform="translate(2444.7,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(3444.9,0)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g><g data-mml-node="mo" transform="translate(4167.1,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mn" transform="translate(5167.3,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>4</mn></math></mjx-assistive-mml></mjx-container>
+    
+  </td>
+<td style="text-align:left"><strong>24 bytes</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>32-bit Host</strong></td>
+<td style="text-align:left">4 bytes</td>
+<td style="text-align:left">4 bytes</td>
+<td style="text-align:left">
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="12.822ex" height="1.717ex" role="img" focusable="false" viewBox="0 -677 5667.3 759" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g><g data-mml-node="mo" transform="translate(722.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mn" transform="translate(1722.4,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g><g data-mml-node="mo" transform="translate(2444.7,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(3444.9,0)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g><g data-mml-node="mo" transform="translate(4167.1,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mn" transform="translate(5167.3,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>4</mn></math></mjx-assistive-mml></mjx-container>
+    
+  </td>
+<td style="text-align:left"><strong>16 bytes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>On a 32-bit host, both native pointers and alignment become 4 bytes:</p>
+<ul>
+<li>Metadata block 1 (<code>SubclassID</code>, etc.): 4 bytes</li>
+<li>Metadata block 2 (<code>NumUserOperands</code>, etc.): 4 bytes</li>
+<li><code>Type *VTy</code>: 4 bytes</li>
+<li><code>Use *UseList</code>: 4 bytes</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">0            4            8            12           16 (bytes)</span><br><span class="line">+------------+------------+------------+------------+</span><br><span class="line">| Metadata 1 | Metadata 2 | Type *VTy  | Use*UseList|</span><br><span class="line">|  (4 bytes) |  (4 bytes) |  (4 bytes) |  (4 bytes) |</span><br><span class="line">+------------+------------+------------+------------+</span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>Total size: 
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="18.102ex" height="1.717ex" role="img" focusable="false" viewBox="0 -677 8000.9 759" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g><g data-mml-node="mo" transform="translate(722.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(1722.4,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g><g data-mml-node="mo" transform="translate(2444.7,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(3444.9,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g><g data-mml-node="mo" transform="translate(4167.1,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(5167.3,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path></g><g data-mml-node="mo" transform="translate(5945.1,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(7000.9,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="36" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z" transform="translate(500,0)"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>16</mn></math></mjx-assistive-mml></mjx-container>
+    
+   bytes, strictly 4-byte aligned with zero padding waste.</strong></li>
+</ul>
+<h4 id="3-Meaning-Behind-the-Source-Comment">3. Meaning Behind the Source Comment</h4>
+<p>In <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/include/llvm/IR/Value.h#L101-L105">Value.h#L101-L105</a>, the official comment notes:</p>
+<blockquote>
+<p><em>“This is stored here to save space in User on 64-bit hosts. Since most instances of Value have operands, <strong>32-bit hosts aren’t significantly affected</strong>.”</em></p>
+</blockquote>
+<ul>
+<li><strong>On 32-bit hosts</strong>: Struct alignment is 4 bytes. Even if <code>NumUserOperands</code> (4 bytes) stayed in <code>User</code>, it would add only 4 bytes with <strong>no padding hole</strong>.</li>
+<li><strong>On 64-bit hosts</strong>: Struct alignment is 8 bytes. Placing a 4-byte <code>NumUserOperands</code> in <code>User</code> alongside 8-byte pointers would force 4 bytes of padding, bloating <code>User</code> by a full 8 bytes!</li>
+<li>Thus, hoisting <code>NumUserOperands</code> into <code>Value</code> is a targeted optimization specifically for 64-bit 8-byte alignment.</li>
+</ul>
+<hr>
+<h2 id="3-Custom-RTTI-Mechanism">3. Custom RTTI Mechanism</h2>
+<p>LLVM disables standard C++ RTTI (<code>dynamic_cast</code> / <code>typeid</code>) and builds a zero-overhead type identification system on top of <code>SubclassID</code>.</p>
+<h3 id="3-1-Contiguous-Enum-Ranges-Constant-Layout">3.1 Contiguous Enum Ranges &amp; Constant Layout</h3>
+<p>In <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/include/llvm/IR/Value.def">Value.def</a>, <code>Value</code> kinds are carefully ordered:</p>
+<ol>
+<li><strong><code>Constant</code> comes first</strong>:<br>
+Spans from <code>ConstantFirstVal</code> (0) through <code>ConstantLastVal</code>.</li>
+<li><strong><code>ConstantData</code> and <code>ConstantAggregate</code> occupy dedicated subranges</strong>.</li>
+<li><strong>Composite encoding for <code>Instruction</code></strong>:<br>
+Values starting at <code>InstructionVal</code> add the instruction’s <code>OpCode</code> directly, turning <code>isa&lt;Instruction&gt;</code> into a single <code>&gt;=</code> comparison:<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">template</span> &lt;&gt; <span class="keyword">struct</span> <span class="title class_">isa_impl</span>&lt;Instruction, Value&gt; &#123;</span><br><span class="line">  <span class="function"><span class="type">static</span> <span class="keyword">inline</span> <span class="type">bool</span> <span class="title">doit</span><span class="params">(<span class="type">const</span> Value &amp;Val)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> Val.<span class="built_in">getValueID</span>() &gt;= Value::InstructionVal;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<h3 id="3-2-isa-impl-Specializations">3.2 <code>isa_impl</code> Specializations</h3>
+<p>At the bottom of <code>Value.h</code>, <code>isa_impl</code> is specialized for core subclasses:</p>
+<ul>
+<li><code>isa&lt;Constant&gt;(V)</code>: Single integer comparison <code>&lt;= ConstantLastVal</code>.</li>
+<li><code>isa&lt;Function&gt;(V)</code>: Single integer equality check <code>== FunctionVal</code>.</li>
+<li><code>isa&lt;GlobalValue&gt;(V)</code>: Checks <code>isa&lt;GlobalObject&gt;(Val) || isa&lt;GlobalAlias&gt;(Val)</code>.</li>
+</ul>
+<h3 id="3-3-Casting-h-How-isa-X-Reaches-classof">3.3 <code>Casting.h</code>: How <code>isa&lt;X&gt;</code> Reaches <code>classof</code></h3>
+<p>Source: <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/include/llvm/Support/Casting.h">Casting.h</a> (in <code>Support/</code>, not <code>IR/</code>: used across all of LLVM). 896 lines, but most is template plumbing for pointer / <code>const</code> / reference / <code>unique_ptr</code> forms. The core (<code>Casting.h:63</code>):</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> To, <span class="keyword">typename</span> From, ...&gt; <span class="keyword">struct</span> <span class="title class_">isa_impl</span> &#123;</span><br><span class="line">  <span class="function"><span class="type">static</span> <span class="type">bool</span> <span class="title">doit</span><span class="params">(<span class="type">const</span> From &amp;Val)</span> </span>&#123; <span class="keyword">return</span> To::<span class="built_in">classof</span>(&amp;Val); &#125;   <span class="comment">// the actual check</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// Upcast (Derived -&gt; Base) is always true, no runtime check:</span></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">isa_impl</span>&lt;To, From, <span class="type">enable_if_t</span>&lt;is_base_of_v&lt;To, From&gt;&gt;&gt; &#123;</span><br><span class="line">  <span class="function"><span class="type">static</span> <span class="type">bool</span> <span class="title">doit</span><span class="params">(<span class="type">const</span> From &amp;)</span> </span>&#123; <span class="keyword">return</span> <span class="literal">true</span>; &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<p>So <code>isa&lt;X&gt;(V)</code> = <code>X::classof(V)</code> = a compare on <code>V-&gt;getValueID()</code>. Examples:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th><code>classof</code></th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Constant</code></td>
+<td><code>ID &lt;= ConstantLastVal</code></td>
+<td><code>Constant.h:197</code></td>
+</tr>
+<tr>
+<td><code>Instruction</code></td>
+<td><code>ID &gt;= InstructionVal</code></td>
+<td><code>Instruction.h:1040</code></td>
+</tr>
+<tr>
+<td><code>BinaryOperator</code></td>
+<td><code>isa&lt;Instruction&gt;(V) &amp;&amp; I-&gt;isBinaryOp()</code> (narrow by opcode)</td>
+<td><code>InstrTypes.h:216</code></td>
+</tr>
+<tr>
+<td><code>User</code></td>
+<td><code>isa&lt;Instruction&gt;(V) || isa&lt;Constant&gt;(V)</code></td>
+<td><code>User.h</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The three functions:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>If V is not an X</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isa&lt;X&gt;(V)</code></td>
+<td>returns <code>false</code></td>
+<td>asking a question</td>
+</tr>
+<tr>
+<td><code>cast&lt;X&gt;(V)</code></td>
+<td><strong>assert fails</strong></td>
+<td>you <em>know</em> it’s an X</td>
+</tr>
+<tr>
+<td><code>dyn_cast&lt;X&gt;(V)</code></td>
+<td>returns <code>nullptr</code></td>
+<td>maybe: <code>if (auto *BO = dyn_cast&lt;BinaryOperator&gt;(V))</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Casting in practice:</strong></p>
+<ul>
+<li><code>dyn_cast</code> returned the <strong>same address</strong> as the <code>Value*</code>: casting creates no object, only the static type changes. Cost = the ID compare.</li>
+<li>A wrong <code>cast</code>: <code>Casting.h:572: ... Assertion 'isa&lt;To&gt;(Val) &amp;&amp; &quot;cast&lt;Ty&gt;() argument of incompatible type!&quot;' failed</code>, exit 134 (= 128 + SIGABRT 6).</li>
+<li><code>cast</code> is just <code>assert(isa&lt;To&gt;(Val))</code> + pointer conversion (<code>Casting.h:571</code>). In a build <strong>without assertions</strong> (<code>-DNDEBUG</code>) the check vanishes and a wrong <code>cast</code> silently gives a bad pointer (UB), so keeping assertions enabled in debug/development builds is important.</li>
+</ul>
+<p><strong>Compile error vs run-time assert:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>V-&gt;getZExtValue()</code></th>
+<th><code>cast&lt;ConstantInt&gt;(Add)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caught by</td>
+<td>the <strong>compiler</strong>: <code>no member named 'getZExtValue' in 'llvm::Value'</code></td>
+<td>the <strong>assert</strong> at run time</td>
+</tr>
+<tr>
+<td>Why</td>
+<td>the <em>static type</em> <code>Value*</code> has no such method</td>
+<td>the <em>real object</em> is an <code>add</code>, not a <code>ConstantInt</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>cast</code>/<code>dyn_cast</code> bridge the two: check the real object at run time (ValueID), then hand back a pointer with the right static type.</p>
+<p><strong>Null input:</strong> <code>isa</code> / <code>cast</code> / <code>dyn_cast</code> <strong>assert on a null pointer</strong> (<code>dyn_cast</code> returns null on failure but does not accept null). If the input may be null, use:</p>
+<table>
+<thead>
+<tr>
+<th>Instead of</th>
+<th>Use</th>
+<th>Older name, same thing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isa&lt;X&gt;(V)</code></td>
+<td><code>isa_and_present&lt;X&gt;(V)</code></td>
+<td><code>isa_and_nonnull</code></td>
+</tr>
+<tr>
+<td><code>cast&lt;X&gt;(V)</code></td>
+<td><code>cast_if_present&lt;X&gt;(V)</code></td>
+<td><code>cast_or_null</code></td>
+</tr>
+<tr>
+<td><code>dyn_cast&lt;X&gt;(V)</code></td>
+<td><code>dyn_cast_if_present&lt;X&gt;(V)</code></td>
+<td><code>dyn_cast_or_null</code></td>
+</tr>
+</tbody>
+</table>
+<p>(<code>Casting.h:666–686</code>.) Typical case: <code>BB.getTerminator()</code> is null for an unfinished block, so <code>isa_and_present&lt;ReturnInst&gt;(BB.getTerminator())</code>.</p>
+<h3 id="3-4-simplify-type-Casting-Through-Wrappers-Like-Use">3.4 <code>simplify_type</code>: Casting Through Wrappers Like <code>Use</code></h3>
+<p><strong>Problem:</strong> a <code>Use</code> is not a <code>Value</code>; it is the edge that <em>points to</em> one. Strictly you would write <code>dyn_cast&lt;Constant&gt;(U.get())</code>, but LLVM code writes <code>dyn_cast&lt;Constant&gt;(U)</code> and it works.</p>
+<p><strong>Fix:</strong> <code>simplify_type&lt;T&gt;</code> is a trait: “what does a <code>T</code> really stand for, and how do I get it?” Default = stands for itself (<code>Casting.h:34</code>):</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> From&gt; <span class="keyword">struct</span> <span class="title class_">simplify_type</span> &#123;</span><br><span class="line">  <span class="keyword">using</span> SimpleType = From;</span><br><span class="line">  <span class="function"><span class="type">static</span> SimpleType &amp;<span class="title">getSimplifiedValue</span><span class="params">(From &amp;Val)</span> </span>&#123; <span class="keyword">return</span> Val; &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<p><code>Use.h:110</code> specializes it:</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">template</span> &lt;&gt; <span class="keyword">struct</span> <span class="title class_">simplify_type</span>&lt;Use&gt; &#123;</span><br><span class="line">  <span class="keyword">using</span> SimpleType = Value *;                                          <span class="comment">// a Use stands for a Value*</span></span><br><span class="line">  <span class="function"><span class="type">static</span> SimpleType <span class="title">getSimplifiedValue</span><span class="params">(Use &amp;Val)</span> </span>&#123; <span class="keyword">return</span> Val.<span class="built_in">get</span>(); &#125; <span class="comment">// how to get it</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<p><strong>How <code>isa</code> uses it</strong> (<code>isa_impl_wrap</code>, <code>Casting.h:122</code>): unwrap until the type stops changing, then call <code>classof</code>:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">dyn_cast&lt;Constant&gt;(U)</span><br><span class="line">  simplify_type&lt;Use&gt;::SimpleType == Use?      No, Value*  -&gt; unwrap: U.get()</span><br><span class="line">  simplify_type&lt;Value*&gt;::SimpleType == Value*? Yes        -&gt; stop: Constant::classof(V)</span><br></pre></td></tr></table></figure>
+<p>All template work happens at <strong>compile time</strong>; at run time it is just <code>U.get()</code> + the normal ID compare.</p>
+<p><strong>A general hook, not only for <code>Use</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Wrapper</th>
+<th>Unwraps to</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Use</code></td>
+<td><code>Value*</code></td>
+<td><code>IR/Use.h:110</code></td>
+</tr>
+<tr>
+<td><code>WeakVH</code>, <code>WeakTrackingVH</code></td>
+<td><code>Value*</code></td>
+<td><code>IR/ValueHandle.h:195</code></td>
+</tr>
+<tr>
+<td><code>MDOperand</code></td>
+<td><code>Metadata*</code></td>
+<td><code>IR/Metadata.h:963</code></td>
+</tr>
+<tr>
+<td><code>ilist_iterator</code></td>
+<td>node pointer, so <code>isa&lt;PHINode&gt;(It)</code> works without <code>&amp;*It</code></td>
+<td><code>ADT/ilist_iterator.h:382</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4-Def-Use-List-Design-Traversal">4. Def-Use List Design &amp; Traversal</h2>
+<h3 id="4-1-Intrusive-Doubly-Linked-List">4.1 Intrusive Doubly-Linked List</h3>
+<p><code>Use</code> forms a two-dimensional linked structure:</p>
+<ul>
+<li><strong>Dimension 1 (User side)</strong>: Within a single <code>User</code>, its operands are stored contiguously (as an array).</li>
+<li><strong>Dimension 2 (Value side)</strong>: All <code>Use</code>s referencing a given <code>Value</code> are chained into an intrusive doubly-linked list via <code>Next</code> and <code>Prev</code>.</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Value (Def)</span><br><span class="line">[ UseList ] ───► Use 1 ──────────► Use 2 ──────────► nullptr</span><br><span class="line">                   ▲                 ▲</span><br><span class="line">                   │ (Parent)        │ (Parent)</span><br><span class="line">                User A            User B</span><br></pre></td></tr></table></figure>
+<p><code>Use</code> stores <code>Use **Prev</code> (a pointer to the pointer pointing to the current node), enabling 
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="4.618ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2041 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D442" d="M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z"></path></g><g data-mml-node="mo" transform="translate(763,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mn" transform="translate(1152,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g><g data-mml-node="mo" transform="translate(1652,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container>
+    
+   unlinking without sentinel nodes:</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">Use::removeFromList</span><span class="params">()</span> </span>&#123;</span><br><span class="line">  <span class="keyword">if</span> (Prev) &#123;</span><br><span class="line">    *Prev = Next;</span><br><span class="line">    <span class="keyword">if</span> (Next)</span><br><span class="line">      Next-&gt;Prev = Prev;</span><br><span class="line">    Prev = <span class="literal">nullptr</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="4-2-Iterators-uses-vs-users">4.2 Iterators: <code>uses()</code> vs. <code>users()</code></h3>
+<ul>
+<li><strong><code>uses()</code></strong>: Yields <code>use_iterator</code>, dereferencing to <code>Use &amp;</code>.</li>
+<li><strong><code>users()</code></strong>: Yields <code>user_iterator</code>, dereferencing to <code>User *</code>.</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// Example: iterate over all Use edges</span></span><br><span class="line"><span class="keyword">for</span> (Use &amp;U : V-&gt;<span class="built_in">uses</span>()) &#123;</span><br><span class="line">  User *UserInst = U.<span class="built_in">getUser</span>();</span><br><span class="line">  <span class="type">unsigned</span> OpNum = U.<span class="built_in">getOperandNo</span>();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Example: iterate directly over Users</span></span><br><span class="line"><span class="keyword">for</span> (User *U : V-&gt;<span class="built_in">users</span>()) &#123;</span><br><span class="line">  <span class="comment">// Note: if the same User uses V multiple times, it appears multiple times here</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="4-3-Performance-Sensitive-Query-Methods">4.3 Performance-Sensitive Query Methods</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Method</th>
+<th style="text-align:left">Time Complexity</th>
+<th style="text-align:left">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>use_empty()</code></td>
+<td style="text-align:left">
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="4.618ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2041 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D442" d="M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z"></path></g><g data-mml-node="mo" transform="translate(763,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mn" transform="translate(1152,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g><g data-mml-node="mo" transform="translate(1652,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container>
+    
+  </td>
+<td style="text-align:left">Checks <code>UseList == nullptr</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>hasOneUse()</code></td>
+<td style="text-align:left">
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="4.618ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2041 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D442" d="M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z"></path></g><g data-mml-node="mo" transform="translate(763,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mn" transform="translate(1152,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g><g data-mml-node="mo" transform="translate(1652,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container>
+    
+  </td>
+<td style="text-align:left">Inspects at most the first 2 nodes.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>hasNUses(N)</code></td>
+<td style="text-align:left">
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="5.495ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2429 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D442" d="M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z"></path></g><g data-mml-node="mo" transform="translate(763,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mi" transform="translate(1152,0)"><path data-c="1D441" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z"></path></g><g data-mml-node="mo" transform="translate(2040,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container>
+    
+  </td>
+<td style="text-align:left">Exits early once the 
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="7.666ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 3388.4 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mi" transform="translate(389,0)"><path data-c="1D441" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z"></path></g><g data-mml-node="mo" transform="translate(1499.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(2499.4,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g><g data-mml-node="mo" transform="translate(2999.4,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container>
+    
+  -th node is reached; never scans the whole list unnecessarily.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>hasOneUser()</code></td>
+<td style="text-align:left">Worst-case 
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="5.864ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2592 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D442" d="M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z"></path></g><g data-mml-node="mo" transform="translate(763,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mi" transform="translate(1152,0)"><path data-c="1D440" d="M289 629Q289 635 232 637Q208 637 201 638T194 648Q194 649 196 659Q197 662 198 666T199 671T201 676T203 679T207 681T212 683T220 683T232 684Q238 684 262 684T307 683Q386 683 398 683T414 678Q415 674 451 396L487 117L510 154Q534 190 574 254T662 394Q837 673 839 675Q840 676 842 678T846 681L852 683H948Q965 683 988 683T1017 684Q1051 684 1051 673Q1051 668 1048 656T1045 643Q1041 637 1008 637Q968 636 957 634T939 623Q936 618 867 340T797 59Q797 55 798 54T805 50T822 48T855 46H886Q892 37 892 35Q892 19 885 5Q880 0 869 0Q864 0 828 1T736 2Q675 2 644 2T609 1Q592 1 592 11Q592 13 594 25Q598 41 602 43T625 46Q652 46 685 49Q699 52 704 61Q706 65 742 207T813 490T848 631L654 322Q458 10 453 5Q451 4 449 3Q444 0 433 0Q418 0 415 7Q413 11 374 317L335 624L267 354Q200 88 200 79Q206 46 272 46H282Q288 41 289 37T286 19Q282 3 278 1Q274 0 267 0Q265 0 255 0T221 1T157 2Q127 2 95 1T58 0Q43 0 39 2T35 11Q35 13 38 25T43 40Q45 46 65 46Q135 46 154 86Q158 92 223 354T289 629Z"></path></g><g data-mml-node="mo" transform="translate(2203,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container>
+    
+  </td>
+<td style="text-align:left">Must scan the full list to verify all <code>Use</code>s belong to the same <code>User</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>getNumUses()</code></td>
+<td style="text-align:left">
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="5.864ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2592 1000" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D442" d="M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z"></path></g><g data-mml-node="mo" transform="translate(763,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mi" transform="translate(1152,0)"><path data-c="1D440" d="M289 629Q289 635 232 637Q208 637 201 638T194 648Q194 649 196 659Q197 662 198 666T199 671T201 676T203 679T207 681T212 683T220 683T232 684Q238 684 262 684T307 683Q386 683 398 683T414 678Q415 674 451 396L487 117L510 154Q534 190 574 254T662 394Q837 673 839 675Q840 676 842 678T846 681L852 683H948Q965 683 988 683T1017 684Q1051 684 1051 673Q1051 668 1048 656T1045 643Q1041 637 1008 637Q968 636 957 634T939 623Q936 618 867 340T797 59Q797 55 798 54T805 50T822 48T855 46H886Q892 37 892 35Q892 19 885 5Q880 0 869 0Q864 0 828 1T736 2Q675 2 644 2T609 1Q592 1 592 11Q592 13 594 25Q598 41 602 43T625 46Q652 46 685 49Q699 52 704 61Q706 65 742 207T813 490T848 631L654 322Q458 10 453 5Q451 4 449 3Q444 0 433 0Q418 0 415 7Q413 11 374 317L335 624L267 354Q200 88 200 79Q206 46 272 46H282Q288 41 289 37T286 19Q282 3 278 1Q274 0 267 0Q265 0 255 0T221 1T157 2Q127 2 95 1T58 0Q43 0 39 2T35 11Q35 13 38 25T43 40Q45 46 65 46Q135 46 154 86Q158 92 223 354T289 629Z"></path></g><g data-mml-node="mo" transform="translate(2203,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container>
+    
+  </td>
+<td style="text-align:left">Linear scan over the entire list; prefer <code>hasNUses</code> / <code>hasNUsesOrMore</code> when possible.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-4-Binomial-Merge-Sort-sortUseList">4.4 Binomial Merge Sort (<code>sortUseList</code>)</h3>
+<p>To ensure deterministic compiler output, <code>Value</code> supports sorting its use-list via <code>sortUseList(Compare Cmp)</code>:</p>
+<ul>
+<li><strong>Algorithm</strong>: Iterative bottom-up binomial merge sort using a fixed 32-slot array.</li>
+<li><strong>Optimization</strong>: Completely ignores <code>Prev</code> pointers during sorting (manipulating only <code>Next</code>), then repairs all <code>Prev</code> pointers in a single linear pass at the end (see <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/include/llvm/IR/Value.h#L953-L957">Value.h#L953-L957</a>).</li>
+</ul>
+<hr>
+<h2 id="5-Core-API-Overview">5. Core API Overview</h2>
+<h3 id="5-1-The-RAUW-Family-Replace-All-Uses-With">5.1 The RAUW Family (Replace All Uses With)</h3>
+<p>RAUW is the core primitive for IR transformations across LLVM optimization passes:</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 1. Replace all uses of `this` with V; guarantees this-&gt;use_empty() afterward</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">replaceAllUsesWith</span><span class="params">(Value *V)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 2. Replace only non-metadata uses (leaving debug info / metadata intact)</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">replaceNonMetadataUsesWith</span><span class="params">(Value *V)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 3. Conditional replacement: replace only Uses where ShouldReplace returns true</span></span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">replaceUsesWithIf</span><span class="params">(Value *New, llvm::function_ref&lt;<span class="type">bool</span>(Use &amp;U)&gt; ShouldReplace)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 4. Replace only uses outside BasicBlock BB (useful for loop/branch hoisting)</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">replaceUsesOutsideBlock</span><span class="params">(Value *V, BasicBlock *BB)</span></span>;</span><br></pre></td></tr></table></figure>
+<h4 id="5-1-1-Core-Implementation-doRAUW-and-Its-Four-Guard-Assertions">5.1.1 Core Implementation: <code>doRAUW</code> and Its Four Guard Assertions</h4>
+<p>All public RAUW entry points funnel into <a target="_blank" rel="noopener" href="https://github.com/llvm/llvm-project/blob/16dedfc6de8a918f12324bfa70af070f0ce59e29/llvm/lib/IR/Value.cpp#L513">Value.cpp#L513 doRAUW</a>, which begins with four strict defensive assertions:</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">Value::doRAUW</span><span class="params">(Value *New, ReplaceMetadataUses ReplaceMetaUses)</span> </span>&#123;</span><br><span class="line">  <span class="built_in">assert</span>(<span class="built_in">hasUseList</span>() &amp;&amp; <span class="string">&quot;Cannot replace constant data&quot;</span>);</span><br><span class="line">  <span class="built_in">assert</span>(New &amp;&amp; <span class="string">&quot;Value::replaceAllUsesWith(&lt;null&gt;) is invalid!&quot;</span>);</span><br><span class="line">  <span class="built_in">assert</span>(!<span class="built_in">contains</span>(New, <span class="keyword">this</span>) &amp;&amp;</span><br><span class="line">         <span class="string">&quot;this-&gt;replaceAllUsesWith(expr(this)) is NOT valid!&quot;</span>);</span><br><span class="line">  <span class="built_in">assert</span>(New-&gt;<span class="built_in">getType</span>() == <span class="built_in">getType</span>() &amp;&amp;</span><br><span class="line">         <span class="string">&quot;replaceAllUses of value with new value of different type!&quot;</span>);</span><br><span class="line">  <span class="comment">// ...</span></span><br></pre></td></tr></table></figure>
+<p>These four assertions encode core invariants of LLVM’s SSA IR:</p>
+<ol>
+<li><strong><code>assert(hasUseList() &amp;&amp; &quot;Cannot replace constant data&quot;);</code></strong>
+<ul>
+<li><strong>Forbids calling RAUW on <code>ConstantData</code></strong>.</li>
+<li><code>ConstantData</code> (such as <code>ConstantInt</code>, <code>ConstantFP</code>, <code>UndefValue</code>, <code>PoisonValue</code>) are uniqued singletons in <code>LLVMContext</code>.</li>
+<li>For example, the integer <code>0</code> may be referenced by hundreds of thousands of instructions. To avoid massive memory overhead and multithreaded write contention, <strong>LLVM intentionally does not maintain a <code>UseList</code> for <code>ConstantData</code></strong> (<code>hasUseList() == false</code>). Without a use-list, LLVM cannot enumerate or replace its users.</li>
+</ul>
+</li>
+<li><strong><code>assert(New &amp;&amp; &quot;Value::replaceAllUsesWith(&lt;null&gt;) is invalid!&quot;);</code></strong>
+<ul>
+<li><strong>The replacement value <code>New</code> must never be <code>nullptr</code></strong>.</li>
+<li>In SSA IR, every operand must be a valid <code>Value *</code>. To discard a value’s result, <strong>never pass <code>nullptr</code></strong>; explicitly replace it with <code>PoisonValue</code> or <code>UndefValue</code>:<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">OldInst-&gt;<span class="built_in">replaceAllUsesWith</span>(PoisonValue::<span class="built_in">get</span>(OldInst-&gt;<span class="built_in">getType</span>()));</span><br><span class="line"><span class="comment">// or UndefValue::get(...)</span></span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+</li>
+<li><strong><code>assert(!contains(New, this) &amp;&amp; &quot;this-&gt;replaceAllUsesWith(expr(this)) is NOT valid!&quot;);</code></strong>
+<ul>
+<li><strong>Forbids cyclic self-replacement</strong>. Replacing <code>%x</code> with an expression containing <code>%x</code> (e.g., <code>%x + 1</code>) would create an invalid infinite cycle.</li>
+</ul>
+</li>
+<li><strong><code>assert(New-&gt;getType() == getType() &amp;&amp; &quot;...&quot;);</code></strong>
+<ul>
+<li><strong>Strong typing invariant</strong>. SSA requires exact type equality; replacing an <code>i32</code> with an <code>i64</code> directly is illegal and requires an explicit cast instruction (<code>zext</code>, <code>trunc</code>, <code>bitcast</code>, etc.).</li>
+</ul>
+</li>
+</ol>
+<h4 id="5-1-2-doRAUW-Execution-Flow">5.1.2 <code>doRAUW</code> Execution Flow</h4>
+<p>Once all assertions pass, <code>doRAUW</code> coordinates updates across subsystems:</p>
+<ol>
+<li><strong>Handle Notification</strong>: Calls <code>ValueHandleBase::ValueIsRAUWd</code> to notify watching handles (<code>WeakVH</code>, <code>WeakTrackingVH</code>, etc.).</li>
+<li><strong>Metadata Update</strong>: Calls <code>ValueAsMetadata::handleRAUW</code> to update metadata references.</li>
+<li><strong>Use Rewriting</strong>:
+<ul>
+<li>Normal instruction operands: calls <code>U.set(New)</code> to relink the use-list.</li>
+<li><code>Constant</code> users (non-<code>GlobalValue</code>): calls <code>Constant::handleOperandChange</code> to re-unique and refold the constant.</li>
+</ul>
+</li>
+<li><strong>CFG Synchronization</strong>: If <code>this</code> is a <code>BasicBlock</code>, updates incoming block references in successor <code>PHINode</code>s and any <code>BlockAddress</code> users.</li>
+</ol>
+<h3 id="5-2-Symbol-Name-Management-ValueName-Symbol-Tables">5.2 Symbol Name Management (<code>ValueName</code> &amp; Symbol Tables)</h3>
+<ul>
+<li><code>getName()</code>: Returns a read-only <code>StringRef</code>.</li>
+<li><code>setName(const Twine &amp;Name)</code>: Assigns a name.
+<ul>
+<li>Automatically registers in the enclosing <code>Function</code> or <code>Module</code>’s <code>ValueSymbolTable</code>.</li>
+<li>Automatically appends a numeric suffix to resolve name collisions.</li>
+</ul>
+</li>
+<li><code>takeName(Value *V)</code>: Transfers <code>V</code>’s name to <code>this</code> and clears <code>V</code>’s name—commonly used when replacing an old instruction with a new one to preserve readable IR names.</li>
+</ul>
+<h3 id="5-3-Pointer-Stripping-Offset-Analysis">5.3 Pointer Stripping &amp; Offset Analysis</h3>
+<p>LLVM provides rich static pointer-tracing helpers directly on <code>Value</code>:</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// Strip pointer casts, all-zero GEPs, and address space casts</span></span><br><span class="line"><span class="function"><span class="type">const</span> Value *<span class="title">stripPointerCasts</span><span class="params">()</span> <span class="type">const</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Strip pointer casts and global aliases (GlobalAlias)</span></span><br><span class="line"><span class="function"><span class="type">const</span> Value *<span class="title">stripPointerCastsAndAliases</span><span class="params">()</span> <span class="type">const</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Strip pointer casts and all-constant inbounds GEPs</span></span><br><span class="line"><span class="function"><span class="type">const</span> Value *<span class="title">stripInBoundsConstantOffsets</span><span class="params">()</span> <span class="type">const</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Strip casts/GEPs and accumulate constant byte offsets into APInt &amp;Offset</span></span><br><span class="line"><span class="function"><span class="type">const</span> Value *<span class="title">stripAndAccumulateConstantOffsets</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    <span class="type">const</span> DataLayout &amp;DL, APInt &amp;Offset, <span class="type">bool</span> AllowNonInbounds, ...)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Compute the constant byte offset between two pointers (this - Other)</span></span><br><span class="line"><span class="function">std::optional&lt;<span class="type">int64_t</span>&gt; <span class="title">getPointerOffsetFrom</span><span class="params">(<span class="type">const</span> Value *Other, <span class="type">const</span> DataLayout &amp;DL)</span> <span class="type">const</span></span>;</span><br></pre></td></tr></table></figure>
+<h3 id="5-4-Control-Flow-Helper-PHI-Translation-DoPHITranslation">5.4 Control-Flow Helper: PHI Translation (<code>DoPHITranslation</code>)</h3>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">const</span> Value *<span class="title">DoPHITranslation</span><span class="params">(<span class="type">const</span> BasicBlock *CurBB, <span class="type">const</span> BasicBlock *PredBB)</span> <span class="type">const</span></span>;</span><br></pre></td></tr></table></figure>
+<ul>
+<li>If <code>this</code> is a <code>PHINode</code> located in <code>CurBB</code>, returns the incoming value corresponding to predecessor <code>PredBB</code>.</li>
+<li>Otherwise, returns <code>this</code> unchanged.</li>
+<li>Widely used in GVN (Global Value Numbering) and memory optimization passes when translating values backward across CFG edges.</li>
+</ul>
+<hr>
+<h2 id="6-Practical-Pitfalls-Best-Practices">6. Practical Pitfalls &amp; Best Practices</h2>
+<h3 id="⚠️-Pitfall-1-Mutating-users-In-Place-While-Iterating">⚠️ Pitfall 1: Mutating <code>users()</code> In-Place While Iterating</h3>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// ❌ WRONG: erasing users or calling RAUW inside the loop invalidates the iterator!</span></span><br><span class="line"><span class="keyword">for</span> (User *U : V-&gt;<span class="built_in">users</span>()) &#123;</span><br><span class="line">  Instruction *I = <span class="built_in">cast</span>&lt;Instruction&gt;(U);</span><br><span class="line">  I-&gt;<span class="built_in">eraseFromParent</span>(); <span class="comment">// Modifies UseList while iterating -&gt; crash / UB!</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// ✅ CORRECT: snapshot into a temporary container first</span></span><br><span class="line"><span class="function">SmallVector&lt;User *, 8&gt; <span class="title">Users</span><span class="params">(V-&gt;users())</span></span>;</span><br><span class="line"><span class="keyword">for</span> (User *U : Users) &#123;</span><br><span class="line">  <span class="built_in">cast</span>&lt;Instruction&gt;(U)-&gt;<span class="built_in">eraseFromParent</span>();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="⚠️-Pitfall-2-Never-Call-mutateType-Casually">⚠️ Pitfall 2: Never Call <code>mutateType</code> Casually</h3>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">mutateType</span><span class="params">(Type *Ty)</span></span>;</span><br></pre></td></tr></table></figure>
+<p>This overwrites <code>VTy</code> in place and can easily produce invalid IR that fails verification. Unless writing low-level IR construction internals, avoid it; create new instructions with the desired types or insert explicit cast instructions instead.</p>
+<h3 id="⚠️-Pitfall-3-Destroying-a-Value-That-Still-Has-Uses">⚠️ Pitfall 3: Destroying a <code>Value</code> That Still Has Uses</h3>
+<p>In debug builds, <code>Value::~Value()</code> asserts that the use-list is empty:</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">ifndef</span> NDEBUG</span></span><br><span class="line"><span class="keyword">if</span> (!<span class="built_in">materialized_use_empty</span>()) &#123;</span><br><span class="line">  <span class="built_in">llvm_unreachable</span>(<span class="string">&quot;Uses remain when a value is destroyed!&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br></pre></td></tr></table></figure>
+<p>Before deleting an <code>Instruction</code> or <code>Value</code>, ensure all of its uses have been removed or replaced (e.g., via <code>replaceAllUsesWith(PoisonValue::get(...))</code>).</p>
+<hr>
+<h2 id="7-The-Hierarchy-as-It-Appears-in-IR">7. The Hierarchy as It Appears in IR</h2>
+<h3 id="7-1-The-Tree-with-an-Example-for-Each-Class">7.1 The Tree with an Example for Each Class</h3>
+<p>This fills in the <code>ConstantInt/...</code> and <code>...</code> boxes from section 1.1.</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">Value</span><br><span class="line">├── Argument ............................ %x                       in  define i32 @demo(i32 %x)</span><br><span class="line">├── BasicBlock .......................... entry:  big:  done:</span><br><span class="line">└── User</span><br><span class="line">    ├── Instruction</span><br><span class="line">    │   ├── BinaryOperator .............. %sum = add i32 %old, %x</span><br><span class="line">    │   ├── UnaryInstruction &gt; LoadInst . %old = load i32, ptr @counter</span><br><span class="line">    │   ├── StoreInst ................... store i32 %sum, ptr @count2</span><br><span class="line">    │   ├── CmpInst &gt; ICmpInst .......... %cmp = icmp sgt i32 %sum, 42</span><br><span class="line">    │   ├── CondBrInst / UncondBrInst ... br i1 %cmp, ...   /   br label %done</span><br><span class="line">    │   ├── CallInst .................... %r = call i32 @puts(ptr @msg)</span><br><span class="line">    │   ├── PHINode ..................... %v = phi i32 [ 1, %big ], [ 0, %entry ]</span><br><span class="line">    │   └── ReturnInst .................. ret i32 %v</span><br><span class="line">    └── Constant</span><br><span class="line">        ├── ConstantData                   (leaf constants, no use-list)</span><br><span class="line">        │   ├── ConstantInt ............. 0   42   1   2</span><br><span class="line">        │   ├── ConstantFP .............. 3.0</span><br><span class="line">        │   ├── ConstantPointerNull ..... null</span><br><span class="line">        │   └── ConstantDataSequential</span><br><span class="line">        │       └── ConstantDataArray ... c&quot;hello\00&quot;</span><br><span class="line">        ├── ConstantAggregate</span><br><span class="line">        │   └── ConstantStruct .......... &#123; i32 1, i32 2 &#125;</span><br><span class="line">        ├── ConstantExpr ................ getelementptr (i8, ptr @msg, i64 1)</span><br><span class="line">        └── GlobalValue                    (everything named with @)</span><br><span class="line">            ├── GlobalObject</span><br><span class="line">            │   ├── GlobalVariable ...... @counter = global i32 0</span><br><span class="line">            │   └── Function ............ define i32 @demo(...)   declare i32 @puts(ptr)</span><br><span class="line">            └── GlobalAlias ............. @count2 = alias i32, ptr @counter</span><br></pre></td></tr></table></figure>
+<p>Note: this LLVM checkout splits the old <code>BranchInst</code> into <code>CondBrInst</code> and <code>UncondBrInst</code><br>
+(see <code>include/llvm/IR/Instruction.def</code>). Older docs and tutorials still say <code>BranchInst</code>.</p>
+<h3 id="7-2-Example-Output">7.2 Example Output</h3>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">@second = global ptr getelementptr (i8, ptr @msg, i64 1)</span><br><span class="line">    Value &gt; User &gt; Constant &gt; GlobalValue &gt; GlobalObject &gt; GlobalVariable</span><br><span class="line">        operand: ptr getelementptr (i8, ptr @msg, i64 1)</span><br><span class="line">                     Value &gt; User &gt; Constant &gt; ConstantExpr</span><br><span class="line">        operand: i64 1</span><br><span class="line">                     Value &gt; User &gt; Constant &gt; ConstantData &gt; ConstantInt   (no use-list)</span><br><span class="line"></span><br><span class="line">  label %entry</span><br><span class="line">      Value &gt; BasicBlock</span><br><span class="line">    %old = load i32, ptr @counter, align 4</span><br><span class="line">        Value &gt; User &gt; Instruction &gt; UnaryInstruction &gt; LoadInst</span><br><span class="line">    %cmp = icmp sgt i32 %sum, 42</span><br><span class="line">        Value &gt; User &gt; Instruction &gt; CmpInst &gt; ICmpInst</span><br><span class="line">        operand: i32 42</span><br><span class="line">                     Value &gt; User &gt; Constant &gt; ConstantData &gt; ConstantInt   (no use-list)</span><br><span class="line"></span><br><span class="line">  label %done</span><br><span class="line">    %v = phi i32 [ 1, %big ], [ 0, %entry ]</span><br><span class="line">        Value &gt; User &gt; Instruction &gt; PHINode</span><br><span class="line">        operand: i32 1   (same object as above: constants are uniqued)</span><br><span class="line">        operand: i32 0   (same object as above: constants are uniqued)</span><br></pre></td></tr></table></figure>
+<h3 id="7-3-Things-to-Notice">7.3 Things to Notice</h3>
+<ol>
+<li><strong>A global is a <code>Constant</code>.</strong> <code>@counter</code> is not the integer 0. It is the <em>address</em> of the variable,<br>
+and that address is fixed at link time. That’s why <code>GlobalValue</code> sits under <code>Constant</code>.</li>
+<li><strong>A <code>GlobalVariable</code> is a <code>User</code>.</strong> Its operand 0 is its initializer (<code>i32 0</code>, <code>{ i32 1, i32 2 }</code>, …).</li>
+<li><strong>A <code>Function</code> is a <code>Constant</code> too.</strong> <code>call i32 @puts(...)</code> uses <code>@puts</code> as an operand, like any other value.</li>
+<li><strong>A <code>BasicBlock</code> is a <code>Value</code>, but not a <code>User</code>.</strong> It can be an operand (<code>br label %done</code>, phi incoming<br>
+blocks), but it has no operands of its own.</li>
+<li><strong>Constants are uniqued.</strong> The <code>i32 1</code> in the phi is the <em>same object</em> as the <code>i32 1</code> inside <code>@pair</code>.<br>
+There is exactly one <code>i32 1</code> per <code>LLVMContext</code>, so comparing two constants is just a pointer compare.</li>
+<li><strong><code>ConstantData</code> has no use-list</strong> (<code>hasUseList() == false</code>), as described in section 5.1.1.</li>
+<li><strong>Constants can have operands.</strong> <code>ConstantStruct</code> and <code>ConstantExpr</code> are <code>User</code>s. The walk recurses<br>
+into them and finds the <code>i32 1</code>, <code>i32 2</code>, and <code>i64 1</code> inside.</li>
+</ol>
+<h3 id="7-4-How-the-Classification-Works">7.4 How the Classification Works</h3>
+<ul>
+<li>
+<p><strong>Class chain:</strong> a sequence of <code>isa&lt;&gt;</code> checks (<code>isa&lt;User&gt;</code>, <code>isa&lt;Instruction&gt;</code>, <code>isa&lt;ConstantData&gt;</code>, …).<br>
+This is the custom RTTI from section 3: each check compares the <code>SubclassID</code> byte.</p>
+</li>
+<li>
+<p><strong>Leaf class name:</strong> generated from the <code>.def</code> files with the X-macro pattern, so the names always<br>
+match this checkout:</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">switch</span> (I-&gt;<span class="built_in">getOpcode</span>()) &#123;</span><br><span class="line"><span class="meta">#<span class="keyword">define</span> HANDLE_INST(N, OPC, CLASS) case Instruction::OPC: return #CLASS;</span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;llvm/IR/Instruction.def&quot;</span></span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><code>Value.def</code> is used the same way with <code>HANDLE_VALUE(Name)</code> → <code>Value::Name##Val</code>.</p>
+</li>
+</ul>
+</article><div class="post-copyright"><div class="copyright-cc-box"><i class="anzhiyufont anzhiyu-icon-copyright"></i></div><div class="post-copyright__author_box"><a class="post-copyright__author_img" href="/" title="头像"><img class="post-copyright__author_img_back" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.png&quot;" data-lazy-src="/img/avatar.png" title="头像" alt="头像"><img class="post-copyright__author_img_front" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.png&quot;" data-lazy-src="/img/avatar.png" title="头像" alt="头像"></a><div class="post-copyright__author_name">Fan</div><div class="post-copyright__author_desc"></div></div><div class="post-copyright__post__info"><a class="post-copyright__original" title="该文章为原创文章，注意版权协议" href="https://starrycsf.github.io/2026/12/08/20261208/">原创</a><a class="post-copyright-title"><span onclick="rm.copyPageUrl('https://starrycsf.github.io/2026/12/08/20261208/')">LLVM Infrastructure #1: Value</span></a></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"></div><div class="shareRight"><div class="share-link mobile"><div class="share-qrcode"><div class="share-button" title="使用手机访问这篇文章"><i class="anzhiyufont anzhiyu-icon-qrcode"></i></div><div class="share-main"><div class="share-main-all"><div id="qrcode" title="https://starrycsf.github.io/2026/12/08/20261208/"></div><div class="reward-dec">使用手机访问这篇文章</div></div></div></div></div><div class="share-link weibo"><a class="share-button" target="_blank" href="https://service.weibo.com/share/share.php?title=LLVM Infrastructure #1: Value&amp;url=https://starrycsf.github.io/2026/12/08/20261208/&amp;pic=" rel="external nofollow noreferrer noopener"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a></div><script>function copyCurrentPageUrl() {
+  var currentPageUrl = window.location.href;
+  var input = document.createElement("input");
+  input.setAttribute("value", currentPageUrl);
+  document.body.appendChild(input);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  document.body.removeChild(input);
+}</script><div class="share-link copyurl"><div class="share-button" id="post-share-url" title="复制链接" onclick="copyCurrentPageUrl()"><i class="anzhiyufont anzhiyu-icon-link"></i></div></div></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://starrycsf.github.io" target="_blank">StarryCSF</a>！</span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__box"><div class="post-meta__box__tag-list"><a class="post-meta__box__tags" href="/tags/LLVM/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>LLVM<span class="tagsPageCount">1</span></a></div></div></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/2026/09/08/20260908/"><img class="prev-cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.png&quot;" data-lazy-src="/" onerror="onerror=null;src='/img/404.png'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">Cramer's Rule</div></div></a></div></nav><hr/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="anzhiyufont anzhiyu-icon-comments"></i><span> 评论</span></div><div class="comment-randomInfo"><a onclick="anzhiyu.addRandomCommentInfo()" href="javascript:void(0)">匿名评论</a><a href="/privacy" style="margin-left: 4px">隐私政策</a></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div><div class="comment-barrage"></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="author-info-avatar"><img class="avatar-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.png&quot;" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__description">折若木以拂日兮,聊逍遥以相羊</div></div></div><div class="card-widget anzhiyu-right-widget" id="card-wechat" onclick="null"><div id="flip-wrapper"><div id="flip-content"><div class="face" style="background: url(/img/dream.png) center center / 100% no-repeat"></div><div class="back face" style="background: url(/img/dream.png) center center / 100% no-repeat"></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bars"></i><span>文章目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link"><span class="toc-number">1.</span> <span class="toc-text">LLVM IR Core Base Class: Value Source Code Analysis</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Overview-and-Core-Role"><span class="toc-number">1.1.</span> <span class="toc-text">1. Overview and Core Role</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-Core-Inheritance-Hierarchy"><span class="toc-number">1.1.1.</span> <span class="toc-text">1.1 Core Inheritance Hierarchy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-Core-Object-Association-Model"><span class="toc-number">1.1.2.</span> <span class="toc-text">1.2 Core Object Association Model</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Key-Conceptual-Distinctions"><span class="toc-number">1.1.2.1.</span> <span class="toc-text">Key Conceptual Distinctions:</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Extreme-Memory-Layout-Design-Strictly-24-Bytes-on-64-bit"><span class="toc-number">1.2.</span> <span class="toc-text">2. Extreme Memory Layout Design (Strictly 24 Bytes on 64-bit)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-Memory-Field-Layout-24-Bytes"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 Memory Field Layout (24 Bytes)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-Why-Strictly-24-Bytes"><span class="toc-number">1.2.2.</span> <span class="toc-text">2.2 Why Strictly 24 Bytes?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-Why-Must-Type-VTy-Be-a-Native-8-Byte-Pointer"><span class="toc-number">1.2.3.</span> <span class="toc-text">2.3 Why Must Type *VTy Be a Native 8-Byte Pointer?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-Why-No-Virtual-Table-No-vptr"><span class="toc-number">1.2.4.</span> <span class="toc-text">2.4 Why No Virtual Table (No vptr)?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-Platform-Differences-What-About-32-bit-Platforms-Host-vs-Target"><span class="toc-number">1.2.5.</span> <span class="toc-text">2.5 Platform Differences: What About 32-bit Platforms? (Host vs. Target)</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-Key-Distinction-sizeof-Value-Depends-on-the-Host-Not-the-Target"><span class="toc-number">1.2.5.1.</span> <span class="toc-text">1. Key Distinction: sizeof(Value) Depends on the Host, Not the Target</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-What-If-the-Compiler-Runs-on-a-32-bit-Host"><span class="toc-number">1.2.5.2.</span> <span class="toc-text">2. What If the Compiler Runs on a 32-bit Host?</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-Meaning-Behind-the-Source-Comment"><span class="toc-number">1.2.5.3.</span> <span class="toc-text">3. Meaning Behind the Source Comment</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Custom-RTTI-Mechanism"><span class="toc-number">1.3.</span> <span class="toc-text">3. Custom RTTI Mechanism</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-Contiguous-Enum-Ranges-Constant-Layout"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1 Contiguous Enum Ranges &amp; Constant Layout</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-isa-impl-Specializations"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2 isa_impl Specializations</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-Casting-h-How-isa-X-Reaches-classof"><span class="toc-number">1.3.3.</span> <span class="toc-text">3.3 Casting.h: How isa&lt;X&gt; Reaches classof</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-simplify-type-Casting-Through-Wrappers-Like-Use"><span class="toc-number">1.3.4.</span> <span class="toc-text">3.4 simplify_type: Casting Through Wrappers Like Use</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-Def-Use-List-Design-Traversal"><span class="toc-number">1.4.</span> <span class="toc-text">4. Def-Use List Design &amp; Traversal</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-Intrusive-Doubly-Linked-List"><span class="toc-number">1.4.1.</span> <span class="toc-text">4.1 Intrusive Doubly-Linked List</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-Iterators-uses-vs-users"><span class="toc-number">1.4.2.</span> <span class="toc-text">4.2 Iterators: uses() vs. users()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-Performance-Sensitive-Query-Methods"><span class="toc-number">1.4.3.</span> <span class="toc-text">4.3 Performance-Sensitive Query Methods</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-Binomial-Merge-Sort-sortUseList"><span class="toc-number">1.4.4.</span> <span class="toc-text">4.4 Binomial Merge Sort (sortUseList)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-Core-API-Overview"><span class="toc-number">1.5.</span> <span class="toc-text">5. Core API Overview</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-The-RAUW-Family-Replace-All-Uses-With"><span class="toc-number">1.5.1.</span> <span class="toc-text">5.1 The RAUW Family (Replace All Uses With)</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-1-1-Core-Implementation-doRAUW-and-Its-Four-Guard-Assertions"><span class="toc-number">1.5.1.1.</span> <span class="toc-text">5.1.1 Core Implementation: doRAUW and Its Four Guard Assertions</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-1-2-doRAUW-Execution-Flow"><span class="toc-number">1.5.1.2.</span> <span class="toc-text">5.1.2 doRAUW Execution Flow</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-Symbol-Name-Management-ValueName-Symbol-Tables"><span class="toc-number">1.5.2.</span> <span class="toc-text">5.2 Symbol Name Management (ValueName &amp; Symbol Tables)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-Pointer-Stripping-Offset-Analysis"><span class="toc-number">1.5.3.</span> <span class="toc-text">5.3 Pointer Stripping &amp; Offset Analysis</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-Control-Flow-Helper-PHI-Translation-DoPHITranslation"><span class="toc-number">1.5.4.</span> <span class="toc-text">5.4 Control-Flow Helper: PHI Translation (DoPHITranslation)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-Practical-Pitfalls-Best-Practices"><span class="toc-number">1.6.</span> <span class="toc-text">6. Practical Pitfalls &amp; Best Practices</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9A%A0%EF%B8%8F-Pitfall-1-Mutating-users-In-Place-While-Iterating"><span class="toc-number">1.6.1.</span> <span class="toc-text">⚠️ Pitfall 1: Mutating users() In-Place While Iterating</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9A%A0%EF%B8%8F-Pitfall-2-Never-Call-mutateType-Casually"><span class="toc-number">1.6.2.</span> <span class="toc-text">⚠️ Pitfall 2: Never Call mutateType Casually</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9A%A0%EF%B8%8F-Pitfall-3-Destroying-a-Value-That-Still-Has-Uses"><span class="toc-number">1.6.3.</span> <span class="toc-text">⚠️ Pitfall 3: Destroying a Value That Still Has Uses</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-The-Hierarchy-as-It-Appears-in-IR"><span class="toc-number">1.7.</span> <span class="toc-text">7. The Hierarchy as It Appears in IR</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-The-Tree-with-an-Example-for-Each-Class"><span class="toc-number">1.7.1.</span> <span class="toc-text">7.1 The Tree with an Example for Each Class</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-Example-Output"><span class="toc-number">1.7.2.</span> <span class="toc-text">7.2 Example Output</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-Things-to-Notice"><span class="toc-number">1.7.3.</span> <span class="toc-text">7.3 Things to Notice</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-How-the-Classification-Works"><span class="toc-number">1.7.4.</span> <span class="toc-text">7.4 How the Classification Works</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-history"></i><span>最近发布</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/20261208/" title="LLVM Infrastructure #1: Value">LLVM Infrastructure #1: Value</a><time datetime="2026-12-08T11:00:09.000Z" title="发表于 2026-12-08 19:00:09">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/08/20260908/" title="Cramer's Rule">Cramer's Rule</a><time datetime="2026-09-08T10:40:32.000Z" title="发表于 2026-09-08 18:40:32">2026-09-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/21/20260321/" title="谈谈如何变强">谈谈如何变强</a><time datetime="2026-03-21T12:46:33.000Z" title="发表于 2026-03-21 20:46:33">2026-03-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/11/05/20260424-1/" title="LLVM指令选择">LLVM指令选择</a><time datetime="2025-11-05T09:50:43.000Z" title="发表于 2025-11-05 17:50:43">2025-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/10/24/20260424/" title="P-built-in记录">P-built-in记录</a><time datetime="2025-10-24T01:29:56.000Z" title="发表于 2025-10-24 09:29:56">2025-10-24</time></div></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright">&copy;2020 - 2026 By <a class="footer-bar-link" href="/" title="Fan" target="_blank">Fan</a></div></div><div id="footer-type-tips"></div></div><div class="footer-bar-right"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/anzhiyu-c/hexo-theme-anzhiyu" title="主题">主题</a></div></div></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">文章</div><div class="length-num">33</div></a><a href="/tags/" title="tag"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/" title="category"><div class="headline">分类</div><div class="length-num">5</div></a></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="显示模式"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>显示模式</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://hexo.anheyu.com/" title="博客"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.png&quot;" data-lazy-src="/img/favicon.ico" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://image.anheyu.com/" title="安知鱼图床"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.png&quot;" data-lazy-src="/img/theme/anheyu-favicon.ico" alt="安知鱼图床"/><span class="back-menu-item-text">安知鱼图床</span></a></div></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/LLVM/" style="font-size: 0.88rem;">LLVM<sup>1</sup></a><a href="/tags/math/" style="font-size: 0.88rem;">math<sup>1</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="anzhiyufont anzhiyu-icon-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="anzhiyufont anzhiyu-icon-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="anzhiyufont anzhiyu-icon-comments"></i></a><button id="go-up" type="button" title="回到顶部"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="anzhiyufont anzhiyu-icon-xmark"></i></button></nav><div class="is-center" id="loading-database"><i class="anzhiyufont anzhiyu-icon-spinner anzhiyu-pulse-icon"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://y.qq.com/n/ryqq/playlist/8802438608&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="/pluginsSrc/@fancyapps/ui/dist/fancybox/fancybox.umd.js"></script><script src="/pluginsSrc/instant.page/instantpage.js" type="module"></script><script src="/pluginsSrc/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script src="/pluginsSrc/node-snackbar/dist/snackbar.min.js"></script><canvas id="universe"></canvas><script async src="/js/anzhiyu-dark.js"></script><script>// 消除控制台打印
+var HoldLog = console.log;
+console.log = function () {};
+let now1 = new Date();
+queueMicrotask(() => {
+  const Log = function () {
+    HoldLog.apply(console, arguments);
+  }; //在恢复前输出日志
+  const grt = new Date("04/01/2021 00:00:00"); //此处修改你的建站时间或者网站上线时间
+  now1.setTime(now1.getTime() + 250);
+  const days = (now1 - grt) / 1000 / 60 / 60 / 24;
+  const dnum = Math.floor(days);
+  const ascll = [
+    `欢迎使用安知鱼!`,
+    `生活明朗, 万物可爱`,
+    `
+        
+       █████╗ ███╗   ██╗███████╗██╗  ██╗██╗██╗   ██╗██╗   ██╗
+      ██╔══██╗████╗  ██║╚══███╔╝██║  ██║██║╚██╗ ██╔╝██║   ██║
+      ███████║██╔██╗ ██║  ███╔╝ ███████║██║ ╚████╔╝ ██║   ██║
+      ██╔══██║██║╚██╗██║ ███╔╝  ██╔══██║██║  ╚██╔╝  ██║   ██║
+      ██║  ██║██║ ╚████║███████╗██║  ██║██║   ██║   ╚██████╔╝
+      ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝
+        
+        `,
+    "已上线",
+    dnum,
+    "天",
+    "©2020 By 安知鱼 V1.7.0",
+  ];
+  const ascll2 = [`NCC2-036`, `调用前置摄像头拍照成功，识别为【小笨蛋】.`, `Photo captured: `, `🤪`];
+
+  setTimeout(
+    Log.bind(
+      console,
+      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      ""
+    )
+  );
+  setTimeout(
+    Log.bind(
+      console,
+      `%c ${ascll2[0]} %c ${ascll2[1]} %c \n${ascll2[2]} %c\n${ascll2[3]}\n`,
+      "color:white; background-color:#4fd953",
+      "",
+      "",
+      'background:url("/img/theme/tinggge.gif") no-repeat;font-size:450%'
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c WELCOME %c 你好，小笨蛋.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(
+      console,
+      "%c ⚡ Powered by 安知鱼 %c 你正在访问 Fan 的博客.",
+      "color:white; background-color:#f0ad4e",
+      ""
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c W23-12 %c 你已打开控制台.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(console, "%c S013-782 %c 你现在正处于监控中.", "color:white; background-color:#d9534f", "")
+  );
+});</script><script async src="/anzhiyu/random.js"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"><script>(()=>{
+  const getGiscusTheme = theme => {
+    return theme === 'dark' ? 'dark_dimmed' : 'light'
+  }
+
+  const loadGiscus = () => {
+    const config = Object.assign({
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'StarryCSF/StarryCSF.Github.io',
+      'data-repo-id': 'R_kgDOKHNq0A',
+      'data-category-id': 'DIC_kwDOKHNq0M4DM1Dx',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true
+    },{"data-lang":"zh-CN","data-mapping":"pathname","data-category":"Announcements","data-input-position":"bottom","data-strict":"1","data-reactions-enabled":"1"})
+
+    const ele = document.createElement('script')
+    for (let key in config) {
+      ele.setAttribute(key, config[key])
+    }
+    document.getElementById('giscus-wrap').appendChild(ele)
+  }
+
+  const changeGiscusTheme = theme => {
+    const sendMessage = message => {
+      const iframe = document.querySelector('iframe.giscus-frame')
+      if (!iframe) return
+      iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+    }
+
+    sendMessage({
+      setConfig: {
+        theme: getGiscusTheme(theme)
+      }
+    });
+  }
+
+  anzhiyu.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) anzhiyu.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script><input type="hidden" name="page-type" id="page-type" value="post"></div><script>var visitorMail = "";
+</script><script async data-pjax src="/pluginsSrc/anzhiyu-theme-static/waterfall/waterfall.js"></script><script src="/pluginsSrc/qrcodejs/qrcode.min.js"></script><link rel="stylesheet" href="/pluginsSrc/anzhiyu-theme-static/icon/ali_iconfont_css.css"><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><script charset="UTF-8" src="/pluginsSrc/anzhiyu-theme-static/accesskey/accesskey.js"></script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>

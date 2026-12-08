@@ -27,24 +27,6 @@ system()执行的命令用于修改文件的创建或修改时间，可以绕过
       </categories>
   </entry>
   <entry>
-    <title>Hello World</title>
-    <url>/2021/01/01/16107/</url>
-    <content><![CDATA[
-title: Hello World
-Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
-Quick StartCreate a new post$ hexo new &quot;My New Post&quot;
-More info: Writing
-Run server$ hexo server
-More info: Server
-Generate static files$ hexo generate
-More info: Generating
-Deploy to remote sites$ hexo deploy
-]]></content>
-      <categories>
-        <category>Notes</category>
-      </categories>
-  </entry>
-  <entry>
     <title>常见的MIME类型</title>
     <url>/2021/02/18/19320/</url>
     <content><![CDATA[常见的白名单MIME TYPE扩展名 MIME TYPEjpg image&#x2F;jpegpng image&#x2F;pngtxt text&#x2F;plainzip application&#x2F;zipdoc application&#x2F;msword
@@ -186,6 +168,24 @@ SISX文件(symbian平
 ]]></content>
       <categories>
         <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <url>/2021/01/01/16107/</url>
+    <content><![CDATA[
+title: Hello World
+Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
+Quick StartCreate a new post$ hexo new &quot;My New Post&quot;
+More info: Writing
+Run server$ hexo server
+More info: Server
+Generate static files$ hexo generate
+More info: Generating
+Deploy to remote sites$ hexo deploy
+]]></content>
+      <categories>
+        <category>Notes</category>
       </categories>
   </entry>
   <entry>
@@ -1161,6 +1161,670 @@ Java：Oracle、MySQL
       </categories>
   </entry>
   <entry>
+    <title>LLVM Infrastructure #1: Value</title>
+    <url>/2026/12/08/20261208/</url>
+    <content><![CDATA[LLVM IR Core Base Class: Value Source Code Analysis
+
+Header: Value.h
+Implementation: Value.cpp
+Enum Definitions: Value.def
+
+
+1. Overview and Core Role
+In the LLVM IR hierarchy, llvm::Value is the most fundamental base class. It represents any value computed by a program or usable as an operand to other computations (a first-class value).
+1.1 Core Inheritance Hierarchy
+            +-------------------+            |    llvm::Value    |  (computed value / operand)            +-------------------+              ^       ^       ^             /        |        \+---------------+     |     +----------------+| llvm::Argument|     |     |llvm::BasicBlock|+---------------+     |     +----------------+                      |            +-------------------+            |    llvm::User     |  (a Value that uses other Values)            +-------------------+              ^               ^             /                 \+-------------------+    +--------------------+| llvm::Instruction |    |   llvm::Constant   |+-------------------+    +--------------------+                           ^        ^        ^                          /         |         \             +----------------+ +-------+ +--------------------+             |ConstantInt/... | | ...   | |llvm::GlobalValue   |             +----------------+ +-------+ +--------------------+                                            ^        ^       ^                                           /         |        \                                +------------+ +----------+ +-------------+                                |GlobalVariable|Function  | | GlobalAlias |                                +------------+ +----------+ +-------------+
+1.2 Core Object Association Model
+classDiagram    direction LR    Value --&gt; Type : has-a (VTy)    Value &quot;1&quot; *-- &quot;0..*&quot; Use : has UseList    Use --&gt; Value : points to Def    Use --&gt; User : belongs to User
+Key Conceptual Distinctions:
+
+Value vs. Type:
+
+Every Value necessarily has a Type (retrieved via getType()).
+Type is strictly NOT a subclass of Value. A Type is a system metadata property, whereas a Value is an entity participating in SSA computation.
+
+
+Value vs. User:
+
+User inherits from Value.
+Any entity that references other Values as operands is a User (e.g., Instruction, GlobalVariable, ConstantExpr).
+
+
+Value vs. Use:
+
+Use represents a directed edge in the Def-Use graph.
+Value maintains an intrusive linked list (UseList) of all Uses referencing it.
+Each Use knows both which User owns it (getUser()) and which Value it points to (get()).
+
+
+
+
+2. Extreme Memory Layout Design (Strictly 24 Bytes on 64-bit)
+During compilation of large programs, millions of IR objects live in memory simultaneously. LLVM enforces an extraordinarily tight memory budget on Value.
+On 64-bit hosts, through aggressive bitfield packing and compact alignment, the size of Value is strictly locked to 24 bytes:
+
+static_assert(sizeof(Value) == 2 * sizeof(void *) + 2 * sizeof(unsigned)) (see Value.cpp#L68)
+
+2.1 Memory Field Layout (24 Bytes)
+Stripped of comments and methods, class Value in Value.h#L75-L121 consists of just these fields (no vptr, no Name string, no LLVMContext *):
+class Value &#123;  // Bytes 0~3: subclass identity &amp; subclass-specific state  const unsigned char SubclassID;        // 8 bit:  concrete derived class ID (for isa&lt;&gt;/dyn_cast&lt;&gt;)  unsigned char HasValueHandle : 1;      // 1 bit:  whether any ValueHandle is watching this Value  unsigned char SubclassOptionalData: 7; // 7 bit:  optional optimization flags (nsw/nuw, fast-math)  unsigned short SubclassData;           // 16 bit: arbitrary subclass state (e.g., CmpInst predicate)  // Bytes 4~7: User operand count (hoisted here) + 4 flag bits  unsigned NumUserOperands : 28;         // 28 bit: operand count (logically belongs to User)  unsigned IsUsedByMD : 1;               // 1 bit:  referenced by Metadata  unsigned HasName : 1;                  // 1 bit:  has an entry in ValueSymbolTable  unsigned HasHungOffUses : 1;           // 1 bit:  operands allocated out-of-line  unsigned HasDescriptor : 1;            // 1 bit:  has an extra co-allocated descriptor  // Bytes 8~23: two native 8-byte pointers  Type *VTy;                             // 8 byte: type of this Value (also reaches LLVMContext)  Use *UseList = nullptr;                // 8 byte: head of intrusive doubly-linked Use list&#125;;
+Offset:   0         1         2         4                 8                 16                24 (bytes)         +---------+---------+---------+-----------------+-----------------+-----------------+         |SubclsID |HVH|Opt  |SubclsDat|NumOps(28)+Flags |   Type *VTy     |  Use *UseList   |         | (1B)    | (1B)    | (2B)    |     (4B)        |     (8B)        |     (8B)        |         +---------+---------+---------+-----------------+-----------------+-----------------+         |&lt;--------- Metadata bitfields (8B) -----------&gt;|&lt;------ Two native pointers (16B) -&gt;|
+
+
+
+Byte Offset
+Field
+Type / Bitfield
+Purpose &amp; Engineering Rationale
+
+
+
+
+0
+SubclassID
+unsigned char (8 bit)
+Identifies the concrete derived class for LLVM’s custom RTTI (isa&lt;&gt; / dyn_cast&lt;&gt;).
+
+
+1
+HasValueHandle
+unsigned char : 1
+Indicates whether any ValueHandle is watching this Value, avoiding hash table lookups when false.
+
+
+1
+SubclassOptionalData
+unsigned char : 7
+Optional subclass optimization flags (e.g., fast-math flags, nsw/nuw overflow flags).
+
+
+2~3
+SubclassData
+unsigned short (16 bit)
+Arbitrary private state for subclasses (e.g., comparison predicate in CmpInst).
+
+
+4~7
+NumUserOperands
+unsigned : 28
+Number of operands in the subclass. Logically belongs to User, hoisted into Value’s unused upper bits to prevent alignment inflation in User on 64-bit hosts.
+
+
+4~7
+IsUsedByMD
+unsigned : 1
+Whether this Value is referenced by any Metadata node.
+
+
+4~7
+HasName
+unsigned : 1
+Whether this Value has a symbol name; unnamed values never enter the symbol table (saving hash storage).
+
+
+4~7
+HasHungOffUses
+unsigned : 1
+Whether operands are allocated out-of-line (“hung off”) for Users with dynamically variable operand counts.
+
+
+4~7
+HasDescriptor
+unsigned : 1
+Whether an extra descriptor is co-allocated.
+
+
+8~15
+VTy
+Type * (8-byte pointer)
+Pointer to the Type of this Value.
+
+
+16~23
+UseList
+Use * (8-byte pointer)
+Head pointer of the intrusive linked list of Use edges referencing this Value.
+
+
+
+2.2 Why Strictly 24 Bytes?
+Holding sizeof(Value) to 24 bytes on 64-bit architectures is both a physical lower bound and a critical performance decision:
+
+Physical Limit of 64-bit Alignment:
+
+The class contains two 8-byte pointers (VTy and UseList), which already consume 
+    8+8=16
+    
+   bytes.
+The remaining metadata requires at least some storage. Under 8-byte alignment rules, the next valid struct size is necessarily 
+    16+8=24 bytes
+    
+  .
+Any slight growth (such as adding a vtable or overflowing a bitfield) immediately rounds the size up to 32 bytes.
+
+
+Clever Field Borrowing:
+
+Hoisting User’s operand count (NumUserOperands: 28) into Value’s spare bits allows sizeof(User) == sizeof(Value) == 24 bytes—zero size overhead for User.
+
+
+CPU Cache Lines &amp; the Memory Wall:
+
+Standard L1/L2 CPU cache lines are 64 bytes. Keeping Value at 24 bytes lets common instructions and their subclass fields fit tightly within 1–2 cache lines. Growing to 32 bytes dramatically increases cache misses.
+
+
+Scale Across Millions of Nodes:
+
+Large compilation units (e.g., Chromium, ML computation graphs) contain tens of millions of Value objects. Saving 8 bytes per object directly saves hundreds of megabytes of resident memory (RSS).
+
+
+
+2.3 Why Must Type *VTy Be a Native 8-Byte Pointer?
+Given LLVM’s extreme memory discipline, why not compress Type * into a 4-byte integer index (e.g., uint32_t TypeID)?
+
+
+64-bit Alignment Padding: Compression Does Not Shrink the Struct
+Even if Type * were replaced with a 4-byte uint32_t TypeID:
+
+Bytes 0–7: Metadata bitfields (8 bytes).
+Bytes 8–11: uint32_t TypeID (4 bytes).
+Bytes 12–15: Because the following Use *UseList (8-byte native pointer) must be 8-byte aligned, the compiler must insert 4 bytes of padding!
+Bytes 16–23: Use *UseList (8 bytes).
+
+0                4                8                12               16               24 (bytes)+----------------+----------------+----------------+----------------+----------------+| Metadata Pt. 1 | Metadata Pt. 2 | uint32_t TypeID| [4B Padding]   | Use *UseList(8B)|+----------------+----------------+----------------+----------------+----------------+
+
+Result: The total size remains strictly 24 bytes; the 4 bytes saved merely turn into wasted padding.
+
+
+
+VTy Is Value’s Sole Bridge to LLVMContext
+
+Value does not store an LLVMContext * or Module * pointer.
+See Value.h#L260:LLVMContext &amp;getContext() const &#123; return VTy-&gt;getContext(); &#125;
+
+Type objects are uniqued singletons (Flyweight pattern) owned by LLVMContext. A standalone Value (e.g., an instruction not yet inserted into a BasicBlock) relies solely on VTy to reach its LLVMContext. Removing VTy would force Value to store an extra 8-byte LLVMContext * pointer instead.
+
+
+
+Peak Access Performance: Zero Indirection &amp; Single-Cycle Equality
+
+Zero Indirection: V-&gt;getType()-&gt;isIntegerTy() compiles to a direct offset load (mov 8(%rdi), %rax) with no table lookup.
+Single-Cycle Pointer Equality: Because Types are uniqued singletons, type comparison reduces to a single CPU comparison (cmp %rax, %rbx):if (V1-&gt;getType() == V2-&gt;getType()) // Single 64-bit pointer comparison!
+
+
+
+
+2.4 Why No Virtual Table (No vptr)?
+
+A 64-bit vtable pointer (vptr) takes 8 bytes. Adding virtual methods would bloat sizeof(Value) from 24 bytes to 32 bytes (+33.3%)!
+Static Polymorphic Destruction:
+
+Value’s destructor is declared protected and non-virtual: ~Value().
+Generic deletion must go through deleteValue().
+deleteValue() dispatches statically via a switch on SubclassID and casts to the concrete subclass before calling delete:void Value::deleteValue() &#123;  switch (getValueID()) &#123;    case InstructionVal + Instruction::Add:      delete static_cast&lt;BinaryOperator *&gt;(this); break;    // ...  &#125;&#125;
+
+
+
+Dedicated Smart Pointer: Never use std::unique_ptr&lt;Value&gt; directly; use the custom deleter alias instead:using unique_value = std::unique_ptr&lt;Value, ValueDeleter&gt;;
+
+
+2.5 Platform Differences: What About 32-bit Platforms? (Host vs. Target)
+There is a classic distinction in compiler engineering that is easy to confuse: Host vs. Target.
+1. Key Distinction: sizeof(Value) Depends on the Host, Not the Target
+
+Target: The platform where the compiled output binary will run (e.g., 32-bit ARM Cortex-M or 32-bit x86).
+Host: The machine where the compiler itself runs (e.g., Clang running on 64-bit x86-64 Linux).
+sizeof(Value) is the in-memory size of the compiler’s own C++ object. As long as the compiler runs on a 64-bit host, sizeof(Value) is always strictly 24 bytes—regardless of whether the target is 32-bit or 64-bit.
+Target word size and pointer width are modeled via LLVM’s DataLayout (e.g., DL.getPointerSizeInBits()), completely independent of the compiler’s host object layout.
+
+2. What If the Compiler Runs on a 32-bit Host?
+On a 32-bit host, sizeof(Value) is no longer 24 bytes—it is strictly 16 bytes!
+Recall the static assertion in Value.cpp#L68:
+static_assert(sizeof(Value) == 2 * sizeof(void *) + 2 * sizeof(unsigned), &quot;Value too big&quot;);
+This formula holds across platforms:
+
+
+
+Host Architecture
+Pointer Size sizeof(void*)
+sizeof(unsigned)
+Formula
+sizeof(Value)
+
+
+
+
+64-bit Host
+8 bytes
+4 bytes
+
+    2×8+2×4
+    
+  
+24 bytes
+
+
+32-bit Host
+4 bytes
+4 bytes
+
+    2×4+2×4
+    
+  
+16 bytes
+
+
+
+On a 32-bit host, both native pointers and alignment become 4 bytes:
+
+Metadata block 1 (SubclassID, etc.): 4 bytes
+Metadata block 2 (NumUserOperands, etc.): 4 bytes
+Type *VTy: 4 bytes
+Use *UseList: 4 bytes
+
+0            4            8            12           16 (bytes)+------------+------------+------------+------------+| Metadata 1 | Metadata 2 | Type *VTy  | Use*UseList||  (4 bytes) |  (4 bytes) |  (4 bytes) |  (4 bytes) |+------------+------------+------------+------------+
+
+Total size: 
+    4+4+4+4=16
+    
+   bytes, strictly 4-byte aligned with zero padding waste.
+
+3. Meaning Behind the Source Comment
+In Value.h#L101-L105, the official comment notes:
+
+“This is stored here to save space in User on 64-bit hosts. Since most instances of Value have operands, 32-bit hosts aren’t significantly affected.”
+
+
+On 32-bit hosts: Struct alignment is 4 bytes. Even if NumUserOperands (4 bytes) stayed in User, it would add only 4 bytes with no padding hole.
+On 64-bit hosts: Struct alignment is 8 bytes. Placing a 4-byte NumUserOperands in User alongside 8-byte pointers would force 4 bytes of padding, bloating User by a full 8 bytes!
+Thus, hoisting NumUserOperands into Value is a targeted optimization specifically for 64-bit 8-byte alignment.
+
+
+3. Custom RTTI Mechanism
+LLVM disables standard C++ RTTI (dynamic_cast / typeid) and builds a zero-overhead type identification system on top of SubclassID.
+3.1 Contiguous Enum Ranges &amp; Constant Layout
+In Value.def, Value kinds are carefully ordered:
+
+Constant comes first:
+Spans from ConstantFirstVal (0) through ConstantLastVal.
+ConstantData and ConstantAggregate occupy dedicated subranges.
+Composite encoding for Instruction:
+Values starting at InstructionVal add the instruction’s OpCode directly, turning isa&lt;Instruction&gt; into a single &gt;= comparison:template &lt;&gt; struct isa_impl&lt;Instruction, Value&gt; &#123;  static inline bool doit(const Value &amp;Val) &#123;    return Val.getValueID() &gt;= Value::InstructionVal;  &#125;&#125;;
+
+
+3.2 isa_impl Specializations
+At the bottom of Value.h, isa_impl is specialized for core subclasses:
+
+isa&lt;Constant&gt;(V): Single integer comparison &lt;= ConstantLastVal.
+isa&lt;Function&gt;(V): Single integer equality check == FunctionVal.
+isa&lt;GlobalValue&gt;(V): Checks isa&lt;GlobalObject&gt;(Val) || isa&lt;GlobalAlias&gt;(Val).
+
+3.3 Casting.h: How isa&lt;X&gt; Reaches classof
+Source: Casting.h (in Support/, not IR/: used across all of LLVM). 896 lines, but most is template plumbing for pointer / const / reference / unique_ptr forms. The core (Casting.h:63):
+template &lt;typename To, typename From, ...&gt; struct isa_impl &#123;  static bool doit(const From &amp;Val) &#123; return To::classof(&amp;Val); &#125;   // the actual check&#125;;// Upcast (Derived -&gt; Base) is always true, no runtime check:struct isa_impl&lt;To, From, enable_if_t&lt;is_base_of_v&lt;To, From&gt;&gt;&gt; &#123;  static bool doit(const From &amp;) &#123; return true; &#125;&#125;;
+So isa&lt;X&gt;(V) = X::classof(V) = a compare on V-&gt;getValueID(). Examples:
+
+
+
+Class
+classof
+Source
+
+
+
+
+Constant
+ID &lt;= ConstantLastVal
+Constant.h:197
+
+
+Instruction
+ID &gt;= InstructionVal
+Instruction.h:1040
+
+
+BinaryOperator
+isa&lt;Instruction&gt;(V) &amp;&amp; I-&gt;isBinaryOp() (narrow by opcode)
+InstrTypes.h:216
+
+
+User
+isa&lt;Instruction&gt;(V) || isa&lt;Constant&gt;(V)
+User.h
+
+
+
+The three functions:
+
+
+
+Call
+If V is not an X
+Use when
+
+
+
+
+isa&lt;X&gt;(V)
+returns false
+asking a question
+
+
+cast&lt;X&gt;(V)
+assert fails
+you know it’s an X
+
+
+dyn_cast&lt;X&gt;(V)
+returns nullptr
+maybe: if (auto *BO = dyn_cast&lt;BinaryOperator&gt;(V))
+
+
+
+Casting in practice:
+
+dyn_cast returned the same address as the Value*: casting creates no object, only the static type changes. Cost = the ID compare.
+A wrong cast: Casting.h:572: ... Assertion 'isa&lt;To&gt;(Val) &amp;&amp; &quot;cast&lt;Ty&gt;() argument of incompatible type!&quot;' failed, exit 134 (= 128 + SIGABRT 6).
+cast is just assert(isa&lt;To&gt;(Val)) + pointer conversion (Casting.h:571). In a build without assertions (-DNDEBUG) the check vanishes and a wrong cast silently gives a bad pointer (UB), so keeping assertions enabled in debug/development builds is important.
+
+Compile error vs run-time assert:
+
+
+
+
+V-&gt;getZExtValue()
+cast&lt;ConstantInt&gt;(Add)
+
+
+
+
+Caught by
+the compiler: no member named 'getZExtValue' in 'llvm::Value'
+the assert at run time
+
+
+Why
+the static type Value* has no such method
+the real object is an add, not a ConstantInt
+
+
+
+cast/dyn_cast bridge the two: check the real object at run time (ValueID), then hand back a pointer with the right static type.
+Null input: isa / cast / dyn_cast assert on a null pointer (dyn_cast returns null on failure but does not accept null). If the input may be null, use:
+
+
+
+Instead of
+Use
+Older name, same thing
+
+
+
+
+isa&lt;X&gt;(V)
+isa_and_present&lt;X&gt;(V)
+isa_and_nonnull
+
+
+cast&lt;X&gt;(V)
+cast_if_present&lt;X&gt;(V)
+cast_or_null
+
+
+dyn_cast&lt;X&gt;(V)
+dyn_cast_if_present&lt;X&gt;(V)
+dyn_cast_or_null
+
+
+
+(Casting.h:666–686.) Typical case: BB.getTerminator() is null for an unfinished block, so isa_and_present&lt;ReturnInst&gt;(BB.getTerminator()).
+3.4 simplify_type: Casting Through Wrappers Like Use
+Problem: a Use is not a Value; it is the edge that points to one. Strictly you would write dyn_cast&lt;Constant&gt;(U.get()), but LLVM code writes dyn_cast&lt;Constant&gt;(U) and it works.
+Fix: simplify_type&lt;T&gt; is a trait: “what does a T really stand for, and how do I get it?” Default = stands for itself (Casting.h:34):
+template &lt;typename From&gt; struct simplify_type &#123;  using SimpleType = From;  static SimpleType &amp;getSimplifiedValue(From &amp;Val) &#123; return Val; &#125;&#125;;
+Use.h:110 specializes it:
+template &lt;&gt; struct simplify_type&lt;Use&gt; &#123;  using SimpleType = Value *;                                          // a Use stands for a Value*  static SimpleType getSimplifiedValue(Use &amp;Val) &#123; return Val.get(); &#125; // how to get it&#125;;
+How isa uses it (isa_impl_wrap, Casting.h:122): unwrap until the type stops changing, then call classof:
+dyn_cast&lt;Constant&gt;(U)  simplify_type&lt;Use&gt;::SimpleType == Use?      No, Value*  -&gt; unwrap: U.get()  simplify_type&lt;Value*&gt;::SimpleType == Value*? Yes        -&gt; stop: Constant::classof(V)
+All template work happens at compile time; at run time it is just U.get() + the normal ID compare.
+A general hook, not only for Use:
+
+
+
+Wrapper
+Unwraps to
+File
+
+
+
+
+Use
+Value*
+IR/Use.h:110
+
+
+WeakVH, WeakTrackingVH
+Value*
+IR/ValueHandle.h:195
+
+
+MDOperand
+Metadata*
+IR/Metadata.h:963
+
+
+ilist_iterator
+node pointer, so isa&lt;PHINode&gt;(It) works without &amp;*It
+ADT/ilist_iterator.h:382
+
+
+
+
+4. Def-Use List Design &amp; Traversal
+4.1 Intrusive Doubly-Linked List
+Use forms a two-dimensional linked structure:
+
+Dimension 1 (User side): Within a single User, its operands are stored contiguously (as an array).
+Dimension 2 (Value side): All Uses referencing a given Value are chained into an intrusive doubly-linked list via Next and Prev.
+
+Value (Def)[ UseList ] ───► Use 1 ──────────► Use 2 ──────────► nullptr                   ▲                 ▲                   │ (Parent)        │ (Parent)                User A            User B
+Use stores Use **Prev (a pointer to the pointer pointing to the current node), enabling 
+    O(1)
+    
+   unlinking without sentinel nodes:
+void Use::removeFromList() &#123;  if (Prev) &#123;    *Prev = Next;    if (Next)      Next-&gt;Prev = Prev;    Prev = nullptr;  &#125;&#125;
+4.2 Iterators: uses() vs. users()
+
+uses(): Yields use_iterator, dereferencing to Use &amp;.
+users(): Yields user_iterator, dereferencing to User *.
+
+// Example: iterate over all Use edgesfor (Use &amp;U : V-&gt;uses()) &#123;  User *UserInst = U.getUser();  unsigned OpNum = U.getOperandNo();&#125;// Example: iterate directly over Usersfor (User *U : V-&gt;users()) &#123;  // Note: if the same User uses V multiple times, it appears multiple times here&#125;
+4.3 Performance-Sensitive Query Methods
+
+
+
+Method
+Time Complexity
+Notes
+
+
+
+
+use_empty()
+
+    O(1)
+    
+  
+Checks UseList == nullptr.
+
+
+hasOneUse()
+
+    O(1)
+    
+  
+Inspects at most the first 2 nodes.
+
+
+hasNUses(N)
+
+    O(N)
+    
+  
+Exits early once the 
+    (N+1)
+    
+  -th node is reached; never scans the whole list unnecessarily.
+
+
+hasOneUser()
+Worst-case 
+    O(M)
+    
+  
+Must scan the full list to verify all Uses belong to the same User.
+
+
+getNumUses()
+
+    O(M)
+    
+  
+Linear scan over the entire list; prefer hasNUses / hasNUsesOrMore when possible.
+
+
+
+4.4 Binomial Merge Sort (sortUseList)
+To ensure deterministic compiler output, Value supports sorting its use-list via sortUseList(Compare Cmp):
+
+Algorithm: Iterative bottom-up binomial merge sort using a fixed 32-slot array.
+Optimization: Completely ignores Prev pointers during sorting (manipulating only Next), then repairs all Prev pointers in a single linear pass at the end (see Value.h#L953-L957).
+
+
+5. Core API Overview
+5.1 The RAUW Family (Replace All Uses With)
+RAUW is the core primitive for IR transformations across LLVM optimization passes:
+// 1. Replace all uses of `this` with V; guarantees this-&gt;use_empty() afterwardvoid replaceAllUsesWith(Value *V);// 2. Replace only non-metadata uses (leaving debug info / metadata intact)void replaceNonMetadataUsesWith(Value *V);// 3. Conditional replacement: replace only Uses where ShouldReplace returns truebool replaceUsesWithIf(Value *New, llvm::function_ref&lt;bool(Use &amp;U)&gt; ShouldReplace);// 4. Replace only uses outside BasicBlock BB (useful for loop/branch hoisting)void replaceUsesOutsideBlock(Value *V, BasicBlock *BB);
+5.1.1 Core Implementation: doRAUW and Its Four Guard Assertions
+All public RAUW entry points funnel into Value.cpp#L513 doRAUW, which begins with four strict defensive assertions:
+void Value::doRAUW(Value *New, ReplaceMetadataUses ReplaceMetaUses) &#123;  assert(hasUseList() &amp;&amp; &quot;Cannot replace constant data&quot;);  assert(New &amp;&amp; &quot;Value::replaceAllUsesWith(&lt;null&gt;) is invalid!&quot;);  assert(!contains(New, this) &amp;&amp;         &quot;this-&gt;replaceAllUsesWith(expr(this)) is NOT valid!&quot;);  assert(New-&gt;getType() == getType() &amp;&amp;         &quot;replaceAllUses of value with new value of different type!&quot;);  // ...
+These four assertions encode core invariants of LLVM’s SSA IR:
+
+assert(hasUseList() &amp;&amp; &quot;Cannot replace constant data&quot;);
+
+Forbids calling RAUW on ConstantData.
+ConstantData (such as ConstantInt, ConstantFP, UndefValue, PoisonValue) are uniqued singletons in LLVMContext.
+For example, the integer 0 may be referenced by hundreds of thousands of instructions. To avoid massive memory overhead and multithreaded write contention, LLVM intentionally does not maintain a UseList for ConstantData (hasUseList() == false). Without a use-list, LLVM cannot enumerate or replace its users.
+
+
+assert(New &amp;&amp; &quot;Value::replaceAllUsesWith(&lt;null&gt;) is invalid!&quot;);
+
+The replacement value New must never be nullptr.
+In SSA IR, every operand must be a valid Value *. To discard a value’s result, never pass nullptr; explicitly replace it with PoisonValue or UndefValue:OldInst-&gt;replaceAllUsesWith(PoisonValue::get(OldInst-&gt;getType()));// or UndefValue::get(...)
+
+
+
+assert(!contains(New, this) &amp;&amp; &quot;this-&gt;replaceAllUsesWith(expr(this)) is NOT valid!&quot;);
+
+Forbids cyclic self-replacement. Replacing %x with an expression containing %x (e.g., %x + 1) would create an invalid infinite cycle.
+
+
+assert(New-&gt;getType() == getType() &amp;&amp; &quot;...&quot;);
+
+Strong typing invariant. SSA requires exact type equality; replacing an i32 with an i64 directly is illegal and requires an explicit cast instruction (zext, trunc, bitcast, etc.).
+
+
+
+5.1.2 doRAUW Execution Flow
+Once all assertions pass, doRAUW coordinates updates across subsystems:
+
+Handle Notification: Calls ValueHandleBase::ValueIsRAUWd to notify watching handles (WeakVH, WeakTrackingVH, etc.).
+Metadata Update: Calls ValueAsMetadata::handleRAUW to update metadata references.
+Use Rewriting:
+
+Normal instruction operands: calls U.set(New) to relink the use-list.
+Constant users (non-GlobalValue): calls Constant::handleOperandChange to re-unique and refold the constant.
+
+
+CFG Synchronization: If this is a BasicBlock, updates incoming block references in successor PHINodes and any BlockAddress users.
+
+5.2 Symbol Name Management (ValueName &amp; Symbol Tables)
+
+getName(): Returns a read-only StringRef.
+setName(const Twine &amp;Name): Assigns a name.
+
+Automatically registers in the enclosing Function or Module’s ValueSymbolTable.
+Automatically appends a numeric suffix to resolve name collisions.
+
+
+takeName(Value *V): Transfers V’s name to this and clears V’s name—commonly used when replacing an old instruction with a new one to preserve readable IR names.
+
+5.3 Pointer Stripping &amp; Offset Analysis
+LLVM provides rich static pointer-tracing helpers directly on Value:
+// Strip pointer casts, all-zero GEPs, and address space castsconst Value *stripPointerCasts() const;// Strip pointer casts and global aliases (GlobalAlias)const Value *stripPointerCastsAndAliases() const;// Strip pointer casts and all-constant inbounds GEPsconst Value *stripInBoundsConstantOffsets() const;// Strip casts/GEPs and accumulate constant byte offsets into APInt &amp;Offsetconst Value *stripAndAccumulateConstantOffsets(    const DataLayout &amp;DL, APInt &amp;Offset, bool AllowNonInbounds, ...);// Compute the constant byte offset between two pointers (this - Other)std::optional&lt;int64_t&gt; getPointerOffsetFrom(const Value *Other, const DataLayout &amp;DL) const;
+5.4 Control-Flow Helper: PHI Translation (DoPHITranslation)
+const Value *DoPHITranslation(const BasicBlock *CurBB, const BasicBlock *PredBB) const;
+
+If this is a PHINode located in CurBB, returns the incoming value corresponding to predecessor PredBB.
+Otherwise, returns this unchanged.
+Widely used in GVN (Global Value Numbering) and memory optimization passes when translating values backward across CFG edges.
+
+
+6. Practical Pitfalls &amp; Best Practices
+⚠️ Pitfall 1: Mutating users() In-Place While Iterating
+// ❌ WRONG: erasing users or calling RAUW inside the loop invalidates the iterator!for (User *U : V-&gt;users()) &#123;  Instruction *I = cast&lt;Instruction&gt;(U);  I-&gt;eraseFromParent(); // Modifies UseList while iterating -&gt; crash / UB!&#125;// ✅ CORRECT: snapshot into a temporary container firstSmallVector&lt;User *, 8&gt; Users(V-&gt;users());for (User *U : Users) &#123;  cast&lt;Instruction&gt;(U)-&gt;eraseFromParent();&#125;
+⚠️ Pitfall 2: Never Call mutateType Casually
+void mutateType(Type *Ty);
+This overwrites VTy in place and can easily produce invalid IR that fails verification. Unless writing low-level IR construction internals, avoid it; create new instructions with the desired types or insert explicit cast instructions instead.
+⚠️ Pitfall 3: Destroying a Value That Still Has Uses
+In debug builds, Value::~Value() asserts that the use-list is empty:
+#ifndef NDEBUGif (!materialized_use_empty()) &#123;  llvm_unreachable(&quot;Uses remain when a value is destroyed!&quot;);&#125;#endif
+Before deleting an Instruction or Value, ensure all of its uses have been removed or replaced (e.g., via replaceAllUsesWith(PoisonValue::get(...))).
+
+7. The Hierarchy as It Appears in IR
+7.1 The Tree with an Example for Each Class
+This fills in the ConstantInt/... and ... boxes from section 1.1.
+Value├── Argument ............................ %x                       in  define i32 @demo(i32 %x)├── BasicBlock .......................... entry:  big:  done:└── User    ├── Instruction    │   ├── BinaryOperator .............. %sum = add i32 %old, %x    │   ├── UnaryInstruction &gt; LoadInst . %old = load i32, ptr @counter    │   ├── StoreInst ................... store i32 %sum, ptr @count2    │   ├── CmpInst &gt; ICmpInst .......... %cmp = icmp sgt i32 %sum, 42    │   ├── CondBrInst / UncondBrInst ... br i1 %cmp, ...   /   br label %done    │   ├── CallInst .................... %r = call i32 @puts(ptr @msg)    │   ├── PHINode ..................... %v = phi i32 [ 1, %big ], [ 0, %entry ]    │   └── ReturnInst .................. ret i32 %v    └── Constant        ├── ConstantData                   (leaf constants, no use-list)        │   ├── ConstantInt ............. 0   42   1   2        │   ├── ConstantFP .............. 3.0        │   ├── ConstantPointerNull ..... null        │   └── ConstantDataSequential        │       └── ConstantDataArray ... c&quot;hello\00&quot;        ├── ConstantAggregate        │   └── ConstantStruct .......... &#123; i32 1, i32 2 &#125;        ├── ConstantExpr ................ getelementptr (i8, ptr @msg, i64 1)        └── GlobalValue                    (everything named with @)            ├── GlobalObject            │   ├── GlobalVariable ...... @counter = global i32 0            │   └── Function ............ define i32 @demo(...)   declare i32 @puts(ptr)            └── GlobalAlias ............. @count2 = alias i32, ptr @counter
+Note: this LLVM checkout splits the old BranchInst into CondBrInst and UncondBrInst
+(see include/llvm/IR/Instruction.def). Older docs and tutorials still say BranchInst.
+7.2 Example Output
+@second = global ptr getelementptr (i8, ptr @msg, i64 1)    Value &gt; User &gt; Constant &gt; GlobalValue &gt; GlobalObject &gt; GlobalVariable        operand: ptr getelementptr (i8, ptr @msg, i64 1)                     Value &gt; User &gt; Constant &gt; ConstantExpr        operand: i64 1                     Value &gt; User &gt; Constant &gt; ConstantData &gt; ConstantInt   (no use-list)  label %entry      Value &gt; BasicBlock    %old = load i32, ptr @counter, align 4        Value &gt; User &gt; Instruction &gt; UnaryInstruction &gt; LoadInst    %cmp = icmp sgt i32 %sum, 42        Value &gt; User &gt; Instruction &gt; CmpInst &gt; ICmpInst        operand: i32 42                     Value &gt; User &gt; Constant &gt; ConstantData &gt; ConstantInt   (no use-list)  label %done    %v = phi i32 [ 1, %big ], [ 0, %entry ]        Value &gt; User &gt; Instruction &gt; PHINode        operand: i32 1   (same object as above: constants are uniqued)        operand: i32 0   (same object as above: constants are uniqued)
+7.3 Things to Notice
+
+A global is a Constant. @counter is not the integer 0. It is the address of the variable,
+and that address is fixed at link time. That’s why GlobalValue sits under Constant.
+A GlobalVariable is a User. Its operand 0 is its initializer (i32 0, { i32 1, i32 2 }, …).
+A Function is a Constant too. call i32 @puts(...) uses @puts as an operand, like any other value.
+A BasicBlock is a Value, but not a User. It can be an operand (br label %done, phi incoming
+blocks), but it has no operands of its own.
+Constants are uniqued. The i32 1 in the phi is the same object as the i32 1 inside @pair.
+There is exactly one i32 1 per LLVMContext, so comparing two constants is just a pointer compare.
+ConstantData has no use-list (hasUseList() == false), as described in section 5.1.1.
+Constants can have operands. ConstantStruct and ConstantExpr are Users. The walk recurses
+into them and finds the i32 1, i32 2, and i64 1 inside.
+
+7.4 How the Classification Works
+
+
+Class chain: a sequence of isa&lt;&gt; checks (isa&lt;User&gt;, isa&lt;Instruction&gt;, isa&lt;ConstantData&gt;, …).
+This is the custom RTTI from section 3: each check compares the SubclassID byte.
+
+
+Leaf class name: generated from the .def files with the X-macro pattern, so the names always
+match this checkout:
+switch (I-&gt;getOpcode()) &#123;#define HANDLE_INST(N, OPC, CLASS) case Instruction::OPC: return #CLASS;#include &quot;llvm/IR/Instruction.def&quot;&#125;
+Value.def is used the same way with HANDLE_VALUE(Name) → Value::Name##Val.
+
+
+]]></content>
+      <categories>
+        <category>LLVM Infra</category>
+      </categories>
+      <tags>
+        <tag>LLVM</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>HTTP头</title>
     <url>/2021/02/15/23694/</url>
     <content><![CDATA[ If-Modified-Since：记录页面的最后修改时间。当客户端访问页面时，服务器会将页面最后修改时间通过 Last-Modified 标识由服务器发往客户端，客户端记录修改时间，再次请求本地存在的cache页面时，客户端会通过 If-Modified-Since 头将先前服务器端发过来的最后修改时间戳发送回去，服务器端通过这个时间戳判断客户端的页面是否是最新的，如果不是最新的，则返回新的内容，如果是最新的，则 返回 304 告诉客户端其本地 cache 的页面是最新的，于是客户端就可以直接从本地加载页面了，这样在网络上传输的数据就会大大减少，同时也减轻了服务器的负担。
@@ -1508,6 +2172,116 @@ cron
       </categories>
   </entry>
   <entry>
+    <title>C++_STL</title>
+    <url>/2025/01/17/25010/</url>
+    <content><![CDATA[vector动态数组vector vc 
+vc.back()  返回最后一个元素
+vc.front(） 第一个元素
+swap()	交换两个Vector。
+push_back()	在Vector最后添加一个元素。
+pop_back()	它从向量中删除最后一个元素。
+empty()	判断Vector是否为空（返回true时为空）
+insert()	它将在指定位置插入新元素va.insert(va.begin()+1,1,4); 
+erase()	删除指定的元素
+resize()	它修改向量的大小。
+clear()	它从向量中删除所有元素。
+size()	返回Vector元素数量的大小。
+capacity()	返回vector所能容纳的元素数量(在不重新分配内存的情况下）
+assign()	它将新值分配给向量。
+operator&#x3D;()	它将新值分配给向量容器。
+operator	它访问指定的元素。
+end()	返回最末元素的迭代器(实指向最末元素的下一个位置)
+emplace()	它将在位置pos之前插入一个新元素。
+emplace_back()	它在末尾插入一个新元素。
+rend()	它指向向量的第一个元素之前的元素。
+rbegin()	它指向向量的最后一个元素。
+begin()	返回第一个元素的迭代器。
+max_size()	返回Vector所能容纳元素的最大数量（上限）。
+cend()	它指向量中的last-last-element。
+cbegin()	它指向量的第一个元素。
+crbegin()	它指的是向量的最后一个字符。
+crend()	它指的是向量的第一个元素之前的元素。
+data()	它将向量的数据写入数组。
+shrink_to_fit()	它减少了容量并使它等于向量的大小。
+stack 栈s.push(ele)	元素ele入栈，增加元素 
+s.pop()	移除栈顶元素
+s.top()	取得栈顶元素（但不删除）
+s.empty()	检测栈内是否为空，空为真 
+s.size()	返回栈内元素的个数
+queue 队列q.front()	返回队首元素
+q.back()	返回队尾元素 
+q.push(element)	尾部添加一个元素element 进队
+q.pop()	删除第一个元素 出队 
+q.size()	返回队列中元素个数，返回值类型unsigned int 
+q.empty()	判断是否为空，队列为空，返回true 
+deque双端队列#include
+deque dq;
+push_back(x)&#x2F;push_front(x)	把x插入队尾后&#x2F;队首
+back()&#x2F;front()	返回队尾 &#x2F; 队首元素
+pop_back() &#x2F; pop_front()	删除队尾 &#x2F; 队首元素 
+erase(iterator it)	删除双端队列中的某一个元素
+erase(iterator first,iterator last) 删除双端队列(first,last)的元素
+empty()	判断deque是否空
+size()	返回deque的元素数量 
+clear()	清空deque
+sort(q.begin(), q.end())  从小到大
+map影射std::map&lt;int,int&gt;::iterator it&#x3D;a.begin(); 迭代器
+myMap.insert(std::pair&lt;int, std::string&gt;(1, “one”));myMap.insert(std::make_pair(2, “two”));myMap[3] &#x3D; “three”; &#x2F;&#x2F; 使用索引操作符插入
+std::cout &lt;&lt; myMap[1] &lt;&lt; std::endl; &#x2F;&#x2F; 输出 “one”
+遍历 
+for (const auto &amp;pair : myMap) {    std::cout &lt;&lt; pair.first &lt;&lt; “: “ &lt;&lt; pair.second &lt;&lt; std::endl; }
+查找
+auto it &#x3D; myMap.find(2); if (it !&#x3D; myMap.end()) {    std::cout &lt;&lt; “Found: “ &lt;&lt; it-&gt;second &lt;&lt; std::endl; } else {    std::cout &lt;&lt; “Not found” &lt;&lt; std::endl; }
+删除
+myMap.erase(1); &#x2F;&#x2F; 删除键为1的元素
+算法accumulate	元素统计binary_search	二分查找copy	拷贝copy_backward	逆向拷贝copy_n	拷贝n个元素count	计数count_if	在特定条件下计数equal	判断两个区间相等与否ﬁll	填充元素ﬁll_n	填充元素n次ﬁnd	循环查找ﬁnd_if	循环查找符合特定条件元素ﬁnd_end	查找某个子序列的最后一次出现点ﬁnd_ﬁrst_of	查找某个元素首次出现点for_each	对区间内的每隔一元素实行某种操作is_heap	判断某区间是否为一个heapis_sorted	判断某区间是否已排序lexicographical_compare	以字典顺序进行比较max	获取最大值max_element	最大值所在位置merge	合并两个序列min	获取最小值min_element	最小值所在位置next_permutation	获取下一个排列组合pre_permutation	获取前一个排列组合partial_sort	局部排序partial_sum	局部求和partition	分割remove	删除某类元素remove_copy	删除某类元素并将结果拷贝到另一个容器中remove_if	有条件的删除某类元素replace	替换某类元素replace_if	有条件的替换reverse	反转序列sort	排序(不稳定)stable_partition	分割并保持元素的相对次序stable_sort	分割并保持相等元素的相对位置(稳定排序算法)unique	取出重复性元素make_heap	创建堆push_heap	堆插入pop_heap	堆删除sort_heap	堆排序
+迭代器&#x2F;&#x2F; vector中：typedef T* iterator;iterator begin();iterator end();find(v.beign(), v.end(), 5);
+&#x2F;&#x2F; list中typedef list_iterator&lt;T, T&amp;, T*&gt; iterator;iterator begin();iterator end();find(l.begin(), l.end(), 5);
+适配器template &lt; class T, class Container &#x3D; deque &gt;class stack { … };
+template &lt; class T, class Container &#x3D; deque &gt;class queue { … };
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>GDB</title>
+    <url>/2025/02/01/25012/</url>
+    <content><![CDATA[find . -name “*.[ch]” | xargs grep “#include” | sort | uniq 
+gdb 
+l(list) 行号&#x2F;函数名 —— 显示对应的code，每次10行
+r(run) —— F5【无断点直接运行、有断点从第一个断点处开始运行】
+b(breakpoint) + 行号 —— 在那一行打断点
+b 源文件：函数名 —— 在该函数的第一行打上断点
+b 源文件：行号 —— 在该源文件中的这行加上一个断点
+info b —— 查看断点的信息 num编号 type类型 disp转态 address 地址 what 函数行
+breakpoint already hit 1 time【此断点被命中一次】
+d(delete) + 当前要删除断点的编号 —— 删除一个断点【不可以d + 行号】
+若当前没有跳出过gdb，则断点的编号会持续累加
+d   breakpoints —— 删除所有的断点
+disable b(breakpoints) —— 使所有断点无效【默认缺省】
+enable b(breakpoints) —— 使所有断点有效【默认缺省】
+disable b(breakpoint)   编号 —— 使一个断点无效【禁用断点】
+enable b(breakpoint)   编号 —— 使一个断点有效【开启断点】
+相当于VS中的空断点
+enable breakpount —— 使一个断点有效【开启断电】
+n(next) —— 逐过程（即将执行）【相当于F10，为了查找是哪个函数出错了】
+s(step) —— 逐语句【相当于F11，】
+bt —— 看到底层函数调用的过程【函数压栈】
+set var —— 修改变量的值
+p(print) 变量名 —— 打印变量值
+display —— 标记跟踪 display i 每次n查看【变量&#x2F;结构体…】
+undisplay + 变量名编号 —— 取消对先前设置的那些变量的跟踪
+排查问题三剑客
+until + 行号 —— 进行指定位置跳转，执行完区间代码
+finish —— 在一个函数内部，执行到当前函数返回，然后停下来等待命令
+c(continue) —— 从一个断点处，直接运行至下一个断点处【VS下不断按F5】
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
     <title>Vim-Backup</title>
     <url>/2025/01/26/25011/</url>
     <content><![CDATA[VIM 
@@ -1558,43 +2332,6 @@ nnoremap  @&#x3D;((foldclosed(line(‘.’)) &lt; 0) ? ‘zc’ : ‘zo’) “ 
 ~&#x2F;.vim&#x2F;compiler&#x2F;和indent很像，它放的是相应文件类型应该如何编译的选项。
 &#x2F;.vim&#x2F;after&#x2F;这里面的文件也会在vim每次启动的时候加载，不过是等待&#x2F;.vim&#x2F;plugin&#x2F;加载完成之后才加载after里的内容，所以叫做after。
 ~&#x2F;.vim&#x2F;spell&#x2F;拼写检查脚本。
-]]></content>
-      <categories>
-        <category>Computer</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>GDB</title>
-    <url>/2025/02/01/25012/</url>
-    <content><![CDATA[find . -name “*.[ch]” | xargs grep “#include” | sort | uniq 
-gdb 
-l(list) 行号&#x2F;函数名 —— 显示对应的code，每次10行
-r(run) —— F5【无断点直接运行、有断点从第一个断点处开始运行】
-b(breakpoint) + 行号 —— 在那一行打断点
-b 源文件：函数名 —— 在该函数的第一行打上断点
-b 源文件：行号 —— 在该源文件中的这行加上一个断点
-info b —— 查看断点的信息 num编号 type类型 disp转态 address 地址 what 函数行
-breakpoint already hit 1 time【此断点被命中一次】
-d(delete) + 当前要删除断点的编号 —— 删除一个断点【不可以d + 行号】
-若当前没有跳出过gdb，则断点的编号会持续累加
-d   breakpoints —— 删除所有的断点
-disable b(breakpoints) —— 使所有断点无效【默认缺省】
-enable b(breakpoints) —— 使所有断点有效【默认缺省】
-disable b(breakpoint)   编号 —— 使一个断点无效【禁用断点】
-enable b(breakpoint)   编号 —— 使一个断点有效【开启断点】
-相当于VS中的空断点
-enable breakpount —— 使一个断点有效【开启断电】
-n(next) —— 逐过程（即将执行）【相当于F10，为了查找是哪个函数出错了】
-s(step) —— 逐语句【相当于F11，】
-bt —— 看到底层函数调用的过程【函数压栈】
-set var —— 修改变量的值
-p(print) 变量名 —— 打印变量值
-display —— 标记跟踪 display i 每次n查看【变量&#x2F;结构体…】
-undisplay + 变量名编号 —— 取消对先前设置的那些变量的跟踪
-排查问题三剑客
-until + 行号 —— 进行指定位置跳转，执行完区间代码
-finish —— 在一个函数内部，执行到当前函数返回，然后停下来等待命令
-c(continue) —— 从一个断点处，直接运行至下一个断点处【VS下不断按F5】
 ]]></content>
       <categories>
         <category>Computer</category>
@@ -1768,79 +2505,6 @@ IPv6 不是下一代互联网的全部，而是下一代互联网创新的起点
       </categories>
   </entry>
   <entry>
-    <title>C++_STL</title>
-    <url>/2025/01/17/25010/</url>
-    <content><![CDATA[vector动态数组vector vc 
-vc.back()  返回最后一个元素
-vc.front(） 第一个元素
-swap()	交换两个Vector。
-push_back()	在Vector最后添加一个元素。
-pop_back()	它从向量中删除最后一个元素。
-empty()	判断Vector是否为空（返回true时为空）
-insert()	它将在指定位置插入新元素va.insert(va.begin()+1,1,4); 
-erase()	删除指定的元素
-resize()	它修改向量的大小。
-clear()	它从向量中删除所有元素。
-size()	返回Vector元素数量的大小。
-capacity()	返回vector所能容纳的元素数量(在不重新分配内存的情况下）
-assign()	它将新值分配给向量。
-operator&#x3D;()	它将新值分配给向量容器。
-operator	它访问指定的元素。
-end()	返回最末元素的迭代器(实指向最末元素的下一个位置)
-emplace()	它将在位置pos之前插入一个新元素。
-emplace_back()	它在末尾插入一个新元素。
-rend()	它指向向量的第一个元素之前的元素。
-rbegin()	它指向向量的最后一个元素。
-begin()	返回第一个元素的迭代器。
-max_size()	返回Vector所能容纳元素的最大数量（上限）。
-cend()	它指向量中的last-last-element。
-cbegin()	它指向量的第一个元素。
-crbegin()	它指的是向量的最后一个字符。
-crend()	它指的是向量的第一个元素之前的元素。
-data()	它将向量的数据写入数组。
-shrink_to_fit()	它减少了容量并使它等于向量的大小。
-stack 栈s.push(ele)	元素ele入栈，增加元素 
-s.pop()	移除栈顶元素
-s.top()	取得栈顶元素（但不删除）
-s.empty()	检测栈内是否为空，空为真 
-s.size()	返回栈内元素的个数
-queue 队列q.front()	返回队首元素
-q.back()	返回队尾元素 
-q.push(element)	尾部添加一个元素element 进队
-q.pop()	删除第一个元素 出队 
-q.size()	返回队列中元素个数，返回值类型unsigned int 
-q.empty()	判断是否为空，队列为空，返回true 
-deque双端队列#include
-deque dq;
-push_back(x)&#x2F;push_front(x)	把x插入队尾后&#x2F;队首
-back()&#x2F;front()	返回队尾 &#x2F; 队首元素
-pop_back() &#x2F; pop_front()	删除队尾 &#x2F; 队首元素 
-erase(iterator it)	删除双端队列中的某一个元素
-erase(iterator first,iterator last) 删除双端队列(first,last)的元素
-empty()	判断deque是否空
-size()	返回deque的元素数量 
-clear()	清空deque
-sort(q.begin(), q.end())  从小到大
-map影射std::map&lt;int,int&gt;::iterator it&#x3D;a.begin(); 迭代器
-myMap.insert(std::pair&lt;int, std::string&gt;(1, “one”));myMap.insert(std::make_pair(2, “two”));myMap[3] &#x3D; “three”; &#x2F;&#x2F; 使用索引操作符插入
-std::cout &lt;&lt; myMap[1] &lt;&lt; std::endl; &#x2F;&#x2F; 输出 “one”
-遍历 
-for (const auto &amp;pair : myMap) {    std::cout &lt;&lt; pair.first &lt;&lt; “: “ &lt;&lt; pair.second &lt;&lt; std::endl; }
-查找
-auto it &#x3D; myMap.find(2); if (it !&#x3D; myMap.end()) {    std::cout &lt;&lt; “Found: “ &lt;&lt; it-&gt;second &lt;&lt; std::endl; } else {    std::cout &lt;&lt; “Not found” &lt;&lt; std::endl; }
-删除
-myMap.erase(1); &#x2F;&#x2F; 删除键为1的元素
-算法accumulate	元素统计binary_search	二分查找copy	拷贝copy_backward	逆向拷贝copy_n	拷贝n个元素count	计数count_if	在特定条件下计数equal	判断两个区间相等与否ﬁll	填充元素ﬁll_n	填充元素n次ﬁnd	循环查找ﬁnd_if	循环查找符合特定条件元素ﬁnd_end	查找某个子序列的最后一次出现点ﬁnd_ﬁrst_of	查找某个元素首次出现点for_each	对区间内的每隔一元素实行某种操作is_heap	判断某区间是否为一个heapis_sorted	判断某区间是否已排序lexicographical_compare	以字典顺序进行比较max	获取最大值max_element	最大值所在位置merge	合并两个序列min	获取最小值min_element	最小值所在位置next_permutation	获取下一个排列组合pre_permutation	获取前一个排列组合partial_sort	局部排序partial_sum	局部求和partition	分割remove	删除某类元素remove_copy	删除某类元素并将结果拷贝到另一个容器中remove_if	有条件的删除某类元素replace	替换某类元素replace_if	有条件的替换reverse	反转序列sort	排序(不稳定)stable_partition	分割并保持元素的相对次序stable_sort	分割并保持相等元素的相对位置(稳定排序算法)unique	取出重复性元素make_heap	创建堆push_heap	堆插入pop_heap	堆删除sort_heap	堆排序
-迭代器&#x2F;&#x2F; vector中：typedef T* iterator;iterator begin();iterator end();find(v.beign(), v.end(), 5);
-&#x2F;&#x2F; list中typedef list_iterator&lt;T, T&amp;, T*&gt; iterator;iterator begin();iterator end();find(l.begin(), l.end(), 5);
-适配器template &lt; class T, class Container &#x3D; deque &gt;class stack { … };
-template &lt; class T, class Container &#x3D; deque &gt;class queue { … };
-]]></content>
-      <categories>
-        <category>Computer</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Nmap笔记</title>
     <url>/2021/02/07/36723/</url>
     <content><![CDATA[nmap是一款开源、免费的网络探测、安全审计的工具。
@@ -1934,6 +2598,15 @@ allow_url_include &#x3D; On
 Windows系统：
 c:\boot.ini &#x2F;&#x2F; 查看系统版本c:\windows\system32\inetsrv\MetaBase.xml &#x2F;&#x2F; IIS配置文件c:\windows\repair\sam &#x2F;&#x2F; 存储Windows系统初次安装的密码c:\ProgramFiles\mysql\my.ini &#x2F;&#x2F; MySQL配置c:\ProgramFiles\mysql\data\mysql\user.MYD &#x2F;&#x2F; MySQL root密码c:\windows\php.ini &#x2F;&#x2F; php 配置信息Linux&#x2F;Unix系统：
 &#x2F;etc&#x2F;passwd &#x2F;&#x2F; 账户信息&#x2F;etc&#x2F;shadow &#x2F;&#x2F; 账户密码文件&#x2F;usr&#x2F;local&#x2F;app&#x2F;apache2&#x2F;conf&#x2F;httpd.conf &#x2F;&#x2F; Apache2默认配置文件&#x2F;usr&#x2F;local&#x2F;app&#x2F;apache2&#x2F;conf&#x2F;extra&#x2F;httpd-vhost.conf &#x2F;&#x2F; 虚拟网站配置&#x2F;usr&#x2F;local&#x2F;app&#x2F;php5&#x2F;lib&#x2F;php.ini &#x2F;&#x2F; PHP相关配置&#x2F;etc&#x2F;httpd&#x2F;conf&#x2F;httpd.conf &#x2F;&#x2F; Apache配置文件&#x2F;etc&#x2F;my.conf &#x2F;&#x2F; mysql 配置文件
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>zip伪加密</title>
+    <url>/2021/02/05/45361/</url>
+    <content><![CDATA[zip伪加密是在文件头的加密标志位做修改，进而再打开文件时识被别为加密压缩包一个 ZIP 文件由三个部分组成：压缩源文件数据区+压缩源文件目录区+压缩源文件目录结束标志压缩源文件数据区：50 4B 03 04：这是头文件标记（0x04034b50）  *14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密）（有加密就是09 00改为00 00 即可打开伪加密zip）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度00 00：扩展记录长度6B65792E7478740BCECC750E71ABCE48CDC9C95728CECC2DC849AD284DAD0500压缩源文件目录区：*50 4B 01 02：目录中文件文件头标记(0x02014b50)3F 00：压缩使用的 pkware 版本14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密，这个更改这里进行伪加密，改为09 00打开就会提示有密码了）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度24 00：扩展字段长度00 00：文件注释长度00 00：磁盘开始号00 00：内部文件属性20 00 00 00：外部文件属性00 00 00 00：局部头部偏移量6B65792E7478740A00200000000000010018006558F04A1CC5D001BDEBDD3B1CC5D001BDEBDD3B1CC5D001压缩源文件目录结束标志：50 4B 05 06：目录结束标记00 00：当前磁盘编号00 00：目录区开始磁盘编号01 00：本磁盘上纪录总数01 00：目录区中纪录总数59 00 00 00：目录区尺寸大小3E 00 00 00：目录区对第一张磁盘的偏移量00 00：ZIP 文件注释长度
 ]]></content>
       <categories>
         <category>Hacker</category>
@@ -2318,15 +2991,6 @@ npm install hexo-asset-image –save    # 安装hexo插件  # 这里还要注意
       </categories>
   </entry>
   <entry>
-    <title>zip伪加密</title>
-    <url>/2021/02/05/45361/</url>
-    <content><![CDATA[zip伪加密是在文件头的加密标志位做修改，进而再打开文件时识被别为加密压缩包一个 ZIP 文件由三个部分组成：压缩源文件数据区+压缩源文件目录区+压缩源文件目录结束标志压缩源文件数据区：50 4B 03 04：这是头文件标记（0x04034b50）  *14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密）（有加密就是09 00改为00 00 即可打开伪加密zip）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度00 00：扩展记录长度6B65792E7478740BCECC750E71ABCE48CDC9C95728CECC2DC849AD284DAD0500压缩源文件目录区：*50 4B 01 02：目录中文件文件头标记(0x02014b50)3F 00：压缩使用的 pkware 版本14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密，这个更改这里进行伪加密，改为09 00打开就会提示有密码了）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度24 00：扩展字段长度00 00：文件注释长度00 00：磁盘开始号00 00：内部文件属性20 00 00 00：外部文件属性00 00 00 00：局部头部偏移量6B65792E7478740A00200000000000010018006558F04A1CC5D001BDEBDD3B1CC5D001BDEBDD3B1CC5D001压缩源文件目录结束标志：50 4B 05 06：目录结束标记00 00：当前磁盘编号00 00：目录区开始磁盘编号01 00：本磁盘上纪录总数01 00：目录区中纪录总数59 00 00 00：目录区尺寸大小3E 00 00 00：目录区对第一张磁盘的偏移量00 00：ZIP 文件注释长度
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Sql注入</title>
     <url>/2021/02/13/48386/</url>
     <content><![CDATA[Svstem user()系统用户名user()用户名
@@ -2396,6 +3060,33 @@ sudo &#x3D;&gt;1.9.5p2
 根据自己靶机系统运行
 
 获得sudo权限
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>JAVA+BurpSuitePro</title>
+    <url>/2021/01/06/55602/</url>
+    <content><![CDATA[先从吾爱破解论坛下载工具：https://down.52pojie.cn/Tools/Network_Analyzer/Burp_Suite_Pro_v1.7.37_Loader_Keygen.zip
+工具运行需要 Java 环境，请自行安装，此处不赘述。
+激活步骤
+
+解压完成后双击打开 keygen。
+填一下 License Text（随意填写），然后点击 Run 即可启动 BurpSuite 主程序。
+将 keygen 中得到的 License 复制粘贴到 BurpSuite 中，点击 Next。
+点击 Manual activation 进入手动激活界面。
+点击 Copy request，将复制的字符串粘贴到 keygen 的 Activation Request 框里，随后 Activation Response 框里会生成对应结果。
+将 Activation Response 中的字符串复制粘贴回 BurpSuite 的对应输入框。
+再次点击 Next，显示激活成功，启动后即可查看有效期。
+
+启动方式
+激活之后不能直接双击 BurpSuite 主程序启动（否则仍会要求输入 key），两个文件必须放在同一目录下，启动方式有两种：
+
+通过 keygen 上的 Run 按钮启动；
+在文件目录下执行以下命令启动（为了方便，可以将命令保存为一个 .bat 脚本）：
+
+java -Xbootclasspath/p:burp-loader-keygen.jar -jar burpsuite_pro_v1.7.31.jar
 ]]></content>
       <categories>
         <category>Hacker</category>
@@ -2501,33 +3192,6 @@ MapReduce对词频统计的过程
       </categories>
   </entry>
   <entry>
-    <title>JAVA+BurpSuitePro</title>
-    <url>/2021/01/06/55602/</url>
-    <content><![CDATA[先从吾爱破解论坛下载工具：https://down.52pojie.cn/Tools/Network_Analyzer/Burp_Suite_Pro_v1.7.37_Loader_Keygen.zip
-工具运行需要 Java 环境，请自行安装，此处不赘述。
-激活步骤
-
-解压完成后双击打开 keygen。
-填一下 License Text（随意填写），然后点击 Run 即可启动 BurpSuite 主程序。
-将 keygen 中得到的 License 复制粘贴到 BurpSuite 中，点击 Next。
-点击 Manual activation 进入手动激活界面。
-点击 Copy request，将复制的字符串粘贴到 keygen 的 Activation Request 框里，随后 Activation Response 框里会生成对应结果。
-将 Activation Response 中的字符串复制粘贴回 BurpSuite 的对应输入框。
-再次点击 Next，显示激活成功，启动后即可查看有效期。
-
-启动方式
-激活之后不能直接双击 BurpSuite 主程序启动（否则仍会要求输入 key），两个文件必须放在同一目录下，启动方式有两种：
-
-通过 keygen 上的 Run 按钮启动；
-在文件目录下执行以下命令启动（为了方便，可以将命令保存为一个 .bat 脚本）：
-
-java -Xbootclasspath/p:burp-loader-keygen.jar -jar burpsuite_pro_v1.7.31.jar
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
     <title>CTF常用在线工具</title>
     <url>/2021/01/30/64965/</url>
     <content><![CDATA[http://ctf.ssleye.com/
@@ -2569,15 +3233,6 @@ Baudot Code, Baudot-Murray Code (online tool) | Boxentriq
       </categories>
   </entry>
   <entry>
-    <title>复活吧！我的Blog</title>
-    <url>/2023/08/03/7215/</url>
-    <content><![CDATA[因为各种事情加上密钥丢失，导致停更最近无事，翻新了一下一切随缘
-]]></content>
-      <categories>
-        <category>Notes</category>
-      </categories>
-  </entry>
-  <entry>
     <title>BurpSuite+Clash</title>
     <url>/2021/09/05/61577/</url>
     <content><![CDATA[Burpsuite上层代理功能：
@@ -2588,6 +3243,15 @@ Proxy port就是端口，clash的本地端口是7890,所以我这里写7890，�
 ]]></content>
       <categories>
         <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>复活吧！我的Blog</title>
+    <url>/2023/08/03/7215/</url>
+    <content><![CDATA[因为各种事情加上密钥丢失，导致停更最近无事，翻新了一下一切随缘
+]]></content>
+      <categories>
+        <category>Notes</category>
       </categories>
   </entry>
 </search>
