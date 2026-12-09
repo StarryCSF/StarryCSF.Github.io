@@ -7,7 +7,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # 本地预览叠加配置: busuanzi 统计等仅本地关闭; 部署(d)不加载它, 线上保持开启
-LOCAL_CONFIG='--config _config.yml,_config.anzhiyu.yml,_config.local.yml'
+LOCAL_CONFIG='--config _config.yml,_config.local.yml'
 
 # check: is true branch?
 current_branch=$(git branch --show-current)
