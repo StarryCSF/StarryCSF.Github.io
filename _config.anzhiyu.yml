@@ -600,9 +600,10 @@ google_adsense:
 # Verification (站长验证)
 # --------------------------------------
 
+# 填真实验证码后往下面的 list 里加条目, 例如:
+#   - name: google-site-verification
+#     content: xxxx
 site_verification:
-  - name: baidu-site-verification
-    content: codeva-jQTgrer7id
 
 # Beautify/Effect (美化/效果)
 # --------------------------------------
@@ -1252,6 +1253,8 @@ inject:
   head:
     # 自定义css
     - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
+    # 百度站长验证
+    - <meta name="baidu-site-verification" content="codeva-jQTgrer7id" />
 
   bottom:
     # 自定义js
