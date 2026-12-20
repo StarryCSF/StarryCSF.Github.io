@@ -27,24 +27,6 @@ system()执行的命令用于修改文件的创建或修改时间，可以绕过
       </categories>
   </entry>
   <entry>
-    <title>Hello World</title>
-    <url>/2021/01/01/16107/</url>
-    <content><![CDATA[
-title: Hello World
-Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
-Quick StartCreate a new post$ hexo new &quot;My New Post&quot;
-More info: Writing
-Run server$ hexo server
-More info: Server
-Generate static files$ hexo generate
-More info: Generating
-Deploy to remote sites$ hexo deploy
-]]></content>
-      <categories>
-        <category>Notes</category>
-      </categories>
-  </entry>
-  <entry>
     <title>常见的MIME类型</title>
     <url>/2021/02/18/19320/</url>
     <content><![CDATA[常见的白名单MIME TYPE扩展名 MIME TYPEjpg image&#x2F;jpegpng image&#x2F;pngtxt text&#x2F;plainzip application&#x2F;zipdoc application&#x2F;msword
@@ -433,6 +415,143 @@ https://www.sifive.com/blog/all-aboard-part-0-introduction
 ]]></content>
       <categories>
         <category>Compiler</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>信息搜集</title>
+    <url>/2021/08/06/20469/</url>
+    <content><![CDATA[whois信息
+子域名收集
+端口信息收集
+旁站、C段查询
+目录扫描
+CMS指纹识别
+网站架构
+整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
+地理位置查询
+常用工具：
+地理位置查询：
+IP查询_专业精准的IP库服务商_IPIP
+whois：
+kali下的whois
+https://www.chinaz.com/
+站长之家http://whois.chinaz.com/
+域名注册人收集：
+https://www.chinaz.com/
+子域名爆破：
+https://www.zoomeye.org/钟馗之眼
+https://chaziyu.com/查子域
+域名挖掘机Layer
+子域名枚举https://github.com/lijiejie/subDomainsBrute
+https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
+ssl证书查询：
+https://censys.io/certificates?q=
+历史dns解析查询：（最晚真实解析可能为ip地址）
+https://x.threatbook.cn/
+https://securitytrails.com/
+备案信息查询：
+https://icplishi.com/
+https://www.ip138.com/
+https://beian.miit.gov.cn/#/Integrated/index
+查端口：
+www.scanport.com
+https://scan.top15.cn/web/portscan
+nmap端口扫描
+御剑
+指纹：
+https://scan.top15.cn/web/
+kali下的whatweb
+知道创宇https://www.zoomeye.org/
+云悉（没有邀请码）https://www.yunsee.cn/
+x社区https://x.threatbook.cn/
+旁站：
+https://scan.top15.cn/web/webside
+https://www.ip138.com/
+Google hacking： site:www.baidu.com inurl:后台
+intitle:表示搜索在网页标题中出现第一个关键词的网页。
+inurl:返回网页链接中包含的第一个关键字的网页。
+intext:返回网页文本中出现关键字的网页。
+site：某个特定的网站中搜索。
+filetype:搜索特定拓展名的文件(.doc .pdf .txt)
+插件：
+Whatruns
+wappalyzer
+cms识别：
+御剑
+BugScanner : http://whatweb.bugscaner.com/look/
+云悉指纹 : yunsee.cn-2.0
+WhatWeb : https://whatweb.net
+whois信息子域名收集
+端口信息收集
+旁站、C段查询
+目录扫描
+CMS指纹识别
+网站架构
+整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
+地理位置查询
+常用工具：
+地理位置查询：
+IP查询_专业精准的IP库服务商_IPIP
+whois：
+kali下的whois
+https://www.chinaz.com/
+站长之家http://whois.chinaz.com/
+域名注册人收集：
+https://www.chinaz.com/
+子域名爆破：
+https://www.zoomeye.org/钟馗之眼
+https://chaziyu.com/查子域
+域名挖掘机Layer
+子域名枚举https://github.com/lijiejie/subDomainsBrute
+https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
+ssl证书查询：
+https://censys.io/certificates?q=
+历史dns解析查询：（最晚真实解析可能为ip地址）
+https://x.threatbook.cn/
+https://securitytrails.com/
+备案信息查询：
+https://icplishi.com/
+https://www.ip138.com/
+https://beian.miit.gov.cn/#/Integrated/index
+查端口：
+www.scanport.com
+https://scan.top15.cn/web/portscan
+nmap端口扫描
+御剑
+指纹：
+https://scan.top15.cn/web/
+kali下的whatweb
+知道创宇https://www.zoomeye.org/
+云悉（没有邀请码）https://www.yunsee.cn/
+x社区https://x.threatbook.cn/
+旁站：
+https://scan.top15.cn/web/webside
+https://www.ip138.com/
+Google hacking： site:www.baidu.com inurl:后台
+intitle:表示搜索在网页标题中出现第一个关键词的网页。
+inurl:返回网页链接中包含的第一个关键字的网页。
+intext:返回网页文本中出现关键字的网页。
+site：某个特定的网站中搜索。
+filetype:搜索特定拓展名的文件(.doc .pdf .txt)
+插件：
+Whatruns
+wappalyzer
+cms识别：
+御剑
+BugScanner : http://whatweb.bugscaner.com/look/
+云悉指纹 : yunsee.cn-2.0
+WhatWeb : https://whatweb.net
+数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)根据网页编程语言去判断
+ASP和.NET：Microsoft SQL Server
+PHP：MySQL、PostgreSQL
+Java：Oracle、MySQL)数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)
+根据网页编程语言去判断
+ASP和.NET：Microsoft SQL Server
+PHP：MySQL、PostgreSQL
+Java：Oracle、MySQL
+]]></content>
+      <categories>
+        <category>Hacker</category>
       </categories>
   </entry>
   <entry>
@@ -1100,154 +1219,6 @@ Value.def is used the same way with HANDLE_VALUE(Name) → Value::Name##Val.
       </tags>
   </entry>
   <entry>
-    <title>信息搜集</title>
-    <url>/2021/08/06/20469/</url>
-    <content><![CDATA[whois信息
-子域名收集
-端口信息收集
-旁站、C段查询
-目录扫描
-CMS指纹识别
-网站架构
-整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
-地理位置查询
-常用工具：
-地理位置查询：
-IP查询_专业精准的IP库服务商_IPIP
-whois：
-kali下的whois
-https://www.chinaz.com/
-站长之家http://whois.chinaz.com/
-域名注册人收集：
-https://www.chinaz.com/
-子域名爆破：
-https://www.zoomeye.org/钟馗之眼
-https://chaziyu.com/查子域
-域名挖掘机Layer
-子域名枚举https://github.com/lijiejie/subDomainsBrute
-https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
-ssl证书查询：
-https://censys.io/certificates?q=
-历史dns解析查询：（最晚真实解析可能为ip地址）
-https://x.threatbook.cn/
-https://securitytrails.com/
-备案信息查询：
-https://icplishi.com/
-https://www.ip138.com/
-https://beian.miit.gov.cn/#/Integrated/index
-查端口：
-www.scanport.com
-https://scan.top15.cn/web/portscan
-nmap端口扫描
-御剑
-指纹：
-https://scan.top15.cn/web/
-kali下的whatweb
-知道创宇https://www.zoomeye.org/
-云悉（没有邀请码）https://www.yunsee.cn/
-x社区https://x.threatbook.cn/
-旁站：
-https://scan.top15.cn/web/webside
-https://www.ip138.com/
-Google hacking： site:www.baidu.com inurl:后台
-intitle:表示搜索在网页标题中出现第一个关键词的网页。
-inurl:返回网页链接中包含的第一个关键字的网页。
-intext:返回网页文本中出现关键字的网页。
-site：某个特定的网站中搜索。
-filetype:搜索特定拓展名的文件(.doc .pdf .txt)
-插件：
-Whatruns
-wappalyzer
-cms识别：
-御剑
-BugScanner : http://whatweb.bugscaner.com/look/
-云悉指纹 : yunsee.cn-2.0
-WhatWeb : https://whatweb.net
-whois信息子域名收集
-端口信息收集
-旁站、C段查询
-目录扫描
-CMS指纹识别
-网站架构
-整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat）、脚本类型（jsp、asp、php）、数据库类型（mysql、Oracle、access）
-地理位置查询
-常用工具：
-地理位置查询：
-IP查询_专业精准的IP库服务商_IPIP
-whois：
-kali下的whois
-https://www.chinaz.com/
-站长之家http://whois.chinaz.com/
-域名注册人收集：
-https://www.chinaz.com/
-子域名爆破：
-https://www.zoomeye.org/钟馗之眼
-https://chaziyu.com/查子域
-域名挖掘机Layer
-子域名枚举https://github.com/lijiejie/subDomainsBrute
-https://www.52pojie.cn/forum.php?mod=viewthread&tid=894555&highlight=%D7%D3%D3%F2%C3%FB
-ssl证书查询：
-https://censys.io/certificates?q=
-历史dns解析查询：（最晚真实解析可能为ip地址）
-https://x.threatbook.cn/
-https://securitytrails.com/
-备案信息查询：
-https://icplishi.com/
-https://www.ip138.com/
-https://beian.miit.gov.cn/#/Integrated/index
-查端口：
-www.scanport.com
-https://scan.top15.cn/web/portscan
-nmap端口扫描
-御剑
-指纹：
-https://scan.top15.cn/web/
-kali下的whatweb
-知道创宇https://www.zoomeye.org/
-云悉（没有邀请码）https://www.yunsee.cn/
-x社区https://x.threatbook.cn/
-旁站：
-https://scan.top15.cn/web/webside
-https://www.ip138.com/
-Google hacking： site:www.baidu.com inurl:后台
-intitle:表示搜索在网页标题中出现第一个关键词的网页。
-inurl:返回网页链接中包含的第一个关键字的网页。
-intext:返回网页文本中出现关键字的网页。
-site：某个特定的网站中搜索。
-filetype:搜索特定拓展名的文件(.doc .pdf .txt)
-插件：
-Whatruns
-wappalyzer
-cms识别：
-御剑
-BugScanner : http://whatweb.bugscaner.com/look/
-云悉指纹 : yunsee.cn-2.0
-WhatWeb : https://whatweb.net
-数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)根据网页编程语言去判断
-ASP和.NET：Microsoft SQL Server
-PHP：MySQL、PostgreSQL
-Java：Oracle、MySQL)数据库类型（Mysql&#x2F;Oracle&#x2F;Accees&#x2F;Mqlserver)
-根据网页编程语言去判断
-ASP和.NET：Microsoft SQL Server
-PHP：MySQL、PostgreSQL
-Java：Oracle、MySQL
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>HTTP头</title>
-    <url>/2021/02/15/23694/</url>
-    <content><![CDATA[ If-Modified-Since：记录页面的最后修改时间。当客户端访问页面时，服务器会将页面最后修改时间通过 Last-Modified 标识由服务器发往客户端，客户端记录修改时间，再次请求本地存在的cache页面时，客户端会通过 If-Modified-Since 头将先前服务器端发过来的最后修改时间戳发送回去，服务器端通过这个时间戳判断客户端的页面是否是最新的，如果不是最新的，则返回新的内容，如果是最新的，则 返回 304 告诉客户端其本地 cache 的页面是最新的，于是客户端就可以直接从本地加载页面了，这样在网络上传输的数据就会大大减少，同时也减轻了服务器的负担。
-[Cache-Control max-age&#x3D;0]：Cache-Control no-cache — 强制每次请求直接发送给源服务器，而不经过本地缓存版本的校验。这对于需要确认认证应用很有用（可以和public结合使用），或者严格要求使用最新数据 的应用（不惜牺牲使用缓存的所有好处）
-Pragma 当”no-cache”出现在请求消息中时，应用程序应当向原始服务器推送此请求，即使它已经在上次请求时已经缓存了一份拷贝。这样将保证客户端能接收到最权威的回应。它也用来在客户端发现其缓存中拷贝不可用或过期时，对拷贝进行强制刷新。cache-controlmax-age&gt;0 时 直接从游览器缓存中 提取max-age&lt;&#x3D;0 时 向server 发送http 请求确认 ,该资源是否有修改有的话 返回200 ,无的话 返回304.
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Cramer&#39;s Rule</title>
     <url>/2026/09/08/20260908/</url>
     <content><![CDATA[克拉默法则
@@ -1836,84 +1807,22 @@ Pragma 当”no-cache”出现在请求消息中时，应用程序应当向原�
       </tags>
   </entry>
   <entry>
+    <title>HTTP头</title>
+    <url>/2021/02/15/23694/</url>
+    <content><![CDATA[ If-Modified-Since：记录页面的最后修改时间。当客户端访问页面时，服务器会将页面最后修改时间通过 Last-Modified 标识由服务器发往客户端，客户端记录修改时间，再次请求本地存在的cache页面时，客户端会通过 If-Modified-Since 头将先前服务器端发过来的最后修改时间戳发送回去，服务器端通过这个时间戳判断客户端的页面是否是最新的，如果不是最新的，则返回新的内容，如果是最新的，则 返回 304 告诉客户端其本地 cache 的页面是最新的，于是客户端就可以直接从本地加载页面了，这样在网络上传输的数据就会大大减少，同时也减轻了服务器的负担。
+[Cache-Control max-age&#x3D;0]：Cache-Control no-cache — 强制每次请求直接发送给源服务器，而不经过本地缓存版本的校验。这对于需要确认认证应用很有用（可以和public结合使用），或者严格要求使用最新数据 的应用（不惜牺牲使用缓存的所有好处）
+Pragma 当”no-cache”出现在请求消息中时，应用程序应当向原始服务器推送此请求，即使它已经在上次请求时已经缓存了一份拷贝。这样将保证客户端能接收到最权威的回应。它也用来在客户端发现其缓存中拷贝不可用或过期时，对拷贝进行强制刷新。cache-controlmax-age&gt;0 时 直接从游览器缓存中 提取max-age&lt;&#x3D;0 时 向server 发送http 请求确认 ,该资源是否有修改有的话 返回200 ,无的话 返回304.
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
     <title>ESXI安装CentOS7无IP的解决方案</title>
     <url>/2021/02/13/24483/</url>
     <content><![CDATA[第一步：打开ens33网卡的配置： vi &#x2F;etc&#x2F;sysconfig&#x2F;network-scripts&#x2F;ifcfg-ens33
 第二步：把ONBOOT&#x3D;no改成ONBOOT&#x3D;yes
 第三步：然后重启网络服务： sudo service network restart
-]]></content>
-      <categories>
-        <category>Computer</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>C++_STL</title>
-    <url>/2025/01/17/25010/</url>
-    <content><![CDATA[vector动态数组vector vc 
-vc.back()  返回最后一个元素
-vc.front(） 第一个元素
-swap()	交换两个Vector。
-push_back()	在Vector最后添加一个元素。
-pop_back()	它从向量中删除最后一个元素。
-empty()	判断Vector是否为空（返回true时为空）
-insert()	它将在指定位置插入新元素va.insert(va.begin()+1,1,4); 
-erase()	删除指定的元素
-resize()	它修改向量的大小。
-clear()	它从向量中删除所有元素。
-size()	返回Vector元素数量的大小。
-capacity()	返回vector所能容纳的元素数量(在不重新分配内存的情况下）
-assign()	它将新值分配给向量。
-operator&#x3D;()	它将新值分配给向量容器。
-operator	它访问指定的元素。
-end()	返回最末元素的迭代器(实指向最末元素的下一个位置)
-emplace()	它将在位置pos之前插入一个新元素。
-emplace_back()	它在末尾插入一个新元素。
-rend()	它指向向量的第一个元素之前的元素。
-rbegin()	它指向向量的最后一个元素。
-begin()	返回第一个元素的迭代器。
-max_size()	返回Vector所能容纳元素的最大数量（上限）。
-cend()	它指向量中的last-last-element。
-cbegin()	它指向量的第一个元素。
-crbegin()	它指的是向量的最后一个字符。
-crend()	它指的是向量的第一个元素之前的元素。
-data()	它将向量的数据写入数组。
-shrink_to_fit()	它减少了容量并使它等于向量的大小。
-stack 栈s.push(ele)	元素ele入栈，增加元素 
-s.pop()	移除栈顶元素
-s.top()	取得栈顶元素（但不删除）
-s.empty()	检测栈内是否为空，空为真 
-s.size()	返回栈内元素的个数
-queue 队列q.front()	返回队首元素
-q.back()	返回队尾元素 
-q.push(element)	尾部添加一个元素element 进队
-q.pop()	删除第一个元素 出队 
-q.size()	返回队列中元素个数，返回值类型unsigned int 
-q.empty()	判断是否为空，队列为空，返回true 
-deque双端队列#include
-deque dq;
-push_back(x)&#x2F;push_front(x)	把x插入队尾后&#x2F;队首
-back()&#x2F;front()	返回队尾 &#x2F; 队首元素
-pop_back() &#x2F; pop_front()	删除队尾 &#x2F; 队首元素 
-erase(iterator it)	删除双端队列中的某一个元素
-erase(iterator first,iterator last) 删除双端队列(first,last)的元素
-empty()	判断deque是否空
-size()	返回deque的元素数量 
-clear()	清空deque
-sort(q.begin(), q.end())  从小到大
-map影射std::map&lt;int,int&gt;::iterator it&#x3D;a.begin(); 迭代器
-myMap.insert(std::pair&lt;int, std::string&gt;(1, “one”));myMap.insert(std::make_pair(2, “two”));myMap[3] &#x3D; “three”; &#x2F;&#x2F; 使用索引操作符插入
-std::cout &lt;&lt; myMap[1] &lt;&lt; std::endl; &#x2F;&#x2F; 输出 “one”
-遍历 
-for (const auto &amp;pair : myMap) {    std::cout &lt;&lt; pair.first &lt;&lt; “: “ &lt;&lt; pair.second &lt;&lt; std::endl; }
-查找
-auto it &#x3D; myMap.find(2); if (it !&#x3D; myMap.end()) {    std::cout &lt;&lt; “Found: “ &lt;&lt; it-&gt;second &lt;&lt; std::endl; } else {    std::cout &lt;&lt; “Not found” &lt;&lt; std::endl; }
-删除
-myMap.erase(1); &#x2F;&#x2F; 删除键为1的元素
-算法accumulate	元素统计binary_search	二分查找copy	拷贝copy_backward	逆向拷贝copy_n	拷贝n个元素count	计数count_if	在特定条件下计数equal	判断两个区间相等与否ﬁll	填充元素ﬁll_n	填充元素n次ﬁnd	循环查找ﬁnd_if	循环查找符合特定条件元素ﬁnd_end	查找某个子序列的最后一次出现点ﬁnd_ﬁrst_of	查找某个元素首次出现点for_each	对区间内的每隔一元素实行某种操作is_heap	判断某区间是否为一个heapis_sorted	判断某区间是否已排序lexicographical_compare	以字典顺序进行比较max	获取最大值max_element	最大值所在位置merge	合并两个序列min	获取最小值min_element	最小值所在位置next_permutation	获取下一个排列组合pre_permutation	获取前一个排列组合partial_sort	局部排序partial_sum	局部求和partition	分割remove	删除某类元素remove_copy	删除某类元素并将结果拷贝到另一个容器中remove_if	有条件的删除某类元素replace	替换某类元素replace_if	有条件的替换reverse	反转序列sort	排序(不稳定)stable_partition	分割并保持元素的相对次序stable_sort	分割并保持相等元素的相对位置(稳定排序算法)unique	取出重复性元素make_heap	创建堆push_heap	堆插入pop_heap	堆删除sort_heap	堆排序
-迭代器&#x2F;&#x2F; vector中：typedef T* iterator;iterator begin();iterator end();find(v.beign(), v.end(), 5);
-&#x2F;&#x2F; list中typedef list_iterator&lt;T, T&amp;, T*&gt; iterator;iterator begin();iterator end();find(l.begin(), l.end(), 5);
-适配器template &lt; class T, class Container &#x3D; deque &gt;class stack { … };
-template &lt; class T, class Container &#x3D; deque &gt;class queue { … };
 ]]></content>
       <categories>
         <category>Computer</category>
@@ -2245,6 +2154,79 @@ cron
       </categories>
   </entry>
   <entry>
+    <title>C++_STL</title>
+    <url>/2025/01/17/25010/</url>
+    <content><![CDATA[vector动态数组vector vc 
+vc.back()  返回最后一个元素
+vc.front(） 第一个元素
+swap()	交换两个Vector。
+push_back()	在Vector最后添加一个元素。
+pop_back()	它从向量中删除最后一个元素。
+empty()	判断Vector是否为空（返回true时为空）
+insert()	它将在指定位置插入新元素va.insert(va.begin()+1,1,4); 
+erase()	删除指定的元素
+resize()	它修改向量的大小。
+clear()	它从向量中删除所有元素。
+size()	返回Vector元素数量的大小。
+capacity()	返回vector所能容纳的元素数量(在不重新分配内存的情况下）
+assign()	它将新值分配给向量。
+operator&#x3D;()	它将新值分配给向量容器。
+operator	它访问指定的元素。
+end()	返回最末元素的迭代器(实指向最末元素的下一个位置)
+emplace()	它将在位置pos之前插入一个新元素。
+emplace_back()	它在末尾插入一个新元素。
+rend()	它指向向量的第一个元素之前的元素。
+rbegin()	它指向向量的最后一个元素。
+begin()	返回第一个元素的迭代器。
+max_size()	返回Vector所能容纳元素的最大数量（上限）。
+cend()	它指向量中的last-last-element。
+cbegin()	它指向量的第一个元素。
+crbegin()	它指的是向量的最后一个字符。
+crend()	它指的是向量的第一个元素之前的元素。
+data()	它将向量的数据写入数组。
+shrink_to_fit()	它减少了容量并使它等于向量的大小。
+stack 栈s.push(ele)	元素ele入栈，增加元素 
+s.pop()	移除栈顶元素
+s.top()	取得栈顶元素（但不删除）
+s.empty()	检测栈内是否为空，空为真 
+s.size()	返回栈内元素的个数
+queue 队列q.front()	返回队首元素
+q.back()	返回队尾元素 
+q.push(element)	尾部添加一个元素element 进队
+q.pop()	删除第一个元素 出队 
+q.size()	返回队列中元素个数，返回值类型unsigned int 
+q.empty()	判断是否为空，队列为空，返回true 
+deque双端队列#include
+deque dq;
+push_back(x)&#x2F;push_front(x)	把x插入队尾后&#x2F;队首
+back()&#x2F;front()	返回队尾 &#x2F; 队首元素
+pop_back() &#x2F; pop_front()	删除队尾 &#x2F; 队首元素 
+erase(iterator it)	删除双端队列中的某一个元素
+erase(iterator first,iterator last) 删除双端队列(first,last)的元素
+empty()	判断deque是否空
+size()	返回deque的元素数量 
+clear()	清空deque
+sort(q.begin(), q.end())  从小到大
+map影射std::map&lt;int,int&gt;::iterator it&#x3D;a.begin(); 迭代器
+myMap.insert(std::pair&lt;int, std::string&gt;(1, “one”));myMap.insert(std::make_pair(2, “two”));myMap[3] &#x3D; “three”; &#x2F;&#x2F; 使用索引操作符插入
+std::cout &lt;&lt; myMap[1] &lt;&lt; std::endl; &#x2F;&#x2F; 输出 “one”
+遍历 
+for (const auto &amp;pair : myMap) {    std::cout &lt;&lt; pair.first &lt;&lt; “: “ &lt;&lt; pair.second &lt;&lt; std::endl; }
+查找
+auto it &#x3D; myMap.find(2); if (it !&#x3D; myMap.end()) {    std::cout &lt;&lt; “Found: “ &lt;&lt; it-&gt;second &lt;&lt; std::endl; } else {    std::cout &lt;&lt; “Not found” &lt;&lt; std::endl; }
+删除
+myMap.erase(1); &#x2F;&#x2F; 删除键为1的元素
+算法accumulate	元素统计binary_search	二分查找copy	拷贝copy_backward	逆向拷贝copy_n	拷贝n个元素count	计数count_if	在特定条件下计数equal	判断两个区间相等与否ﬁll	填充元素ﬁll_n	填充元素n次ﬁnd	循环查找ﬁnd_if	循环查找符合特定条件元素ﬁnd_end	查找某个子序列的最后一次出现点ﬁnd_ﬁrst_of	查找某个元素首次出现点for_each	对区间内的每隔一元素实行某种操作is_heap	判断某区间是否为一个heapis_sorted	判断某区间是否已排序lexicographical_compare	以字典顺序进行比较max	获取最大值max_element	最大值所在位置merge	合并两个序列min	获取最小值min_element	最小值所在位置next_permutation	获取下一个排列组合pre_permutation	获取前一个排列组合partial_sort	局部排序partial_sum	局部求和partition	分割remove	删除某类元素remove_copy	删除某类元素并将结果拷贝到另一个容器中remove_if	有条件的删除某类元素replace	替换某类元素replace_if	有条件的替换reverse	反转序列sort	排序(不稳定)stable_partition	分割并保持元素的相对次序stable_sort	分割并保持相等元素的相对位置(稳定排序算法)unique	取出重复性元素make_heap	创建堆push_heap	堆插入pop_heap	堆删除sort_heap	堆排序
+迭代器&#x2F;&#x2F; vector中：typedef T* iterator;iterator begin();iterator end();find(v.beign(), v.end(), 5);
+&#x2F;&#x2F; list中typedef list_iterator&lt;T, T&amp;, T*&gt; iterator;iterator begin();iterator end();find(l.begin(), l.end(), 5);
+适配器template &lt; class T, class Container &#x3D; deque &gt;class stack { … };
+template &lt; class T, class Container &#x3D; deque &gt;class queue { … };
+]]></content>
+      <categories>
+        <category>Computer</category>
+      </categories>
+  </entry>
+  <entry>
     <title>Vim-Backup</title>
     <url>/2025/01/26/25011/</url>
     <content><![CDATA[VIM 
@@ -2301,6 +2283,81 @@ nnoremap  @&#x3D;((foldclosed(line(‘.’)) &lt; 0) ? ‘zc’ : ‘zo’) “ 
       </categories>
   </entry>
   <entry>
+    <title>LLVM</title>
+    <url>/2025/02/04/25013/</url>
+    <content><![CDATA[
+前端（Front-End）：处理高级语言（如 C&#x2F;C++&#x2F;Obj-C）的编译，生成中间表示（IR）
+优化器（Optimizer）：对中间表示进行优化，提高代码执行效率
+后端（Back-End）：将优化后的中间表示转换为目标平台的机器码
+
+当用户编写的 C&#x2F;C++&#x2F;Obj-C 代码输入到 Clang 前端时，Clang 会执行以下步骤：
+
+词法分析（Lexical Analysis）：将源代码转换为标记（tokens）
+语法分析（Syntax Analysis）：将标记转换为抽象语法树（AST）
+语义分析（Semantic Analysis）：检查语义正确性，生成中间表示（IR）
+
+生成的抽象语法树（AST）通过进一步处理，转换为 LLVM 的中间表示（IR）这个中间表示是一种平台无关的低级编程语言，用于连接前端和后端
+在前端，Clang 将高级语言代码转换为为 LLVM 的中间表示（IR）
+LLVM 的优化器
+Analysis pass
+Transform pass
+作用：
+
+常量折叠（Constant Folding）：将编译时已知的常量表达式直接计算并替换。
+循环优化（Loop Optimizations）：如循环展开、循环交换等，以提高循环执行效率。
+死代码消除（Dead Code Elimination）：移除不必要的代码，提高执行效率。 经过优化后的 IR 是一个更高效的中间表示，准备好进行后续的代码生成。
+
+LLVM 后端
+
+指令选择（Instruction Selection）：将 IR 转换为目标架构的汇编指令
+寄存器分配（Register Allocation）：为指令分配合适的寄存器
+指令调度（Instruction Scheduling）：优化指令执行顺序，以提高指令流水线的效率
+代码布局（Code Layout）：调整代码的排列顺序，以适应目标硬件的执行特性
+代码生成（Code Generation）：生成目标平台的汇编代码和最终的机器码。 最终，LLVM 后端输出目标平台的可执行文件
+
+]]></content>
+      <categories>
+        <category>Compiler</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <url>/2021/01/01/16107/</url>
+    <content><![CDATA[
+title: Hello World
+Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
+Quick StartCreate a new post$ hexo new &quot;My New Post&quot;
+More info: Writing
+Run server$ hexo server
+More info: Server
+Generate static files$ hexo generate
+More info: Generating
+Deploy to remote sites$ hexo deploy
+]]></content>
+      <categories>
+        <category>Notes</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>三种XSS</title>
+    <url>/2021/08/05/25117/</url>
+    <content><![CDATA[存储型：攻击者在页面上插入XSS代码，服务端将数据存入数据库，当用户访问到存在XSS漏洞的页面时，服务端从数据库中取出数据展示到页面上，导致XSS代码执行，达到攻击效果。
+反射型：攻击者在URL中插入XSS代码，服务端将URL中的XSS代码输出到页面上，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
+dom：攻击者在URL中插入XSS代码，前端页面直接从URL中获取XSS代码并且输出到页面，导致XSS代码的执行，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
+alert("trick or treat！")
+/**&lt;script&gt;alert(1)&lt;/script&gt; &quot;&gt;&lt;a href=&quot;javascript:alert(1)&quot;&gt;alert&lt;/a&gt; &lt;&quot;
+大小写
+双写
+编码
+修改type&#x3D;”hidden”为button
+鼠标事件（onclick&#x3D;alert(1))
+浅谈XSS攻击的那些事（附常用绕过姿势） - 知乎 (zhihu.com)
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
     <title>GDB</title>
     <url>/2025/02/01/25012/</url>
     <content><![CDATA[find . -name “*.[ch]” | xargs grep “#include” | sort | uniq 
@@ -2338,25 +2395,6 @@ c(continue) —— 从一个断点处，直接运行至下一个断点处【VS�
       </categories>
   </entry>
   <entry>
-    <title>三种XSS</title>
-    <url>/2021/08/05/25117/</url>
-    <content><![CDATA[存储型：攻击者在页面上插入XSS代码，服务端将数据存入数据库，当用户访问到存在XSS漏洞的页面时，服务端从数据库中取出数据展示到页面上，导致XSS代码执行，达到攻击效果。
-反射型：攻击者在URL中插入XSS代码，服务端将URL中的XSS代码输出到页面上，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
-dom：攻击者在URL中插入XSS代码，前端页面直接从URL中获取XSS代码并且输出到页面，导致XSS代码的执行，攻击者将带有XSS代码的URL发送给用户，用户打开后受到XSS攻击。
-alert("trick or treat！")
-/**&lt;script&gt;alert(1)&lt;/script&gt; &quot;&gt;&lt;a href=&quot;javascript:alert(1)&quot;&gt;alert&lt;/a&gt; &lt;&quot;
-大小写
-双写
-编码
-修改type&#x3D;”hidden”为button
-鼠标事件（onclick&#x3D;alert(1))
-浅谈XSS攻击的那些事（附常用绕过姿势） - 知乎 (zhihu.com)
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
     <title>kali主机探测</title>
     <url>/2021/09/13/25661/</url>
     <content><![CDATA[ping：
@@ -2373,44 +2411,6 @@ xprobe2是一个主动的系统识别工具，通过模糊签名匹配，可能�
 ]]></content>
       <categories>
         <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>LLVM</title>
-    <url>/2025/02/04/25013/</url>
-    <content><![CDATA[
-前端（Front-End）：处理高级语言（如 C&#x2F;C++&#x2F;Obj-C）的编译，生成中间表示（IR）
-优化器（Optimizer）：对中间表示进行优化，提高代码执行效率
-后端（Back-End）：将优化后的中间表示转换为目标平台的机器码
-
-当用户编写的 C&#x2F;C++&#x2F;Obj-C 代码输入到 Clang 前端时，Clang 会执行以下步骤：
-
-词法分析（Lexical Analysis）：将源代码转换为标记（tokens）
-语法分析（Syntax Analysis）：将标记转换为抽象语法树（AST）
-语义分析（Semantic Analysis）：检查语义正确性，生成中间表示（IR）
-
-生成的抽象语法树（AST）通过进一步处理，转换为 LLVM 的中间表示（IR）这个中间表示是一种平台无关的低级编程语言，用于连接前端和后端
-在前端，Clang 将高级语言代码转换为为 LLVM 的中间表示（IR）
-LLVM 的优化器
-Analysis pass
-Transform pass
-作用：
-
-常量折叠（Constant Folding）：将编译时已知的常量表达式直接计算并替换。
-循环优化（Loop Optimizations）：如循环展开、循环交换等，以提高循环执行效率。
-死代码消除（Dead Code Elimination）：移除不必要的代码，提高执行效率。 经过优化后的 IR 是一个更高效的中间表示，准备好进行后续的代码生成。
-
-LLVM 后端
-
-指令选择（Instruction Selection）：将 IR 转换为目标架构的汇编指令
-寄存器分配（Register Allocation）：为指令分配合适的寄存器
-指令调度（Instruction Scheduling）：优化指令执行顺序，以提高指令流水线的效率
-代码布局（Code Layout）：调整代码的排列顺序，以适应目标硬件的执行特性
-代码生成（Code Generation）：生成目标平台的汇编代码和最终的机器码。 最终，LLVM 后端输出目标平台的可执行文件
-
-]]></content>
-      <categories>
-        <category>Compiler</category>
       </categories>
   </entry>
   <entry>
@@ -3057,6 +3057,15 @@ sudo &#x3D;&gt;1.9.5p2
       </categories>
   </entry>
   <entry>
+    <title>zip伪加密</title>
+    <url>/2021/02/05/45361/</url>
+    <content><![CDATA[zip伪加密是在文件头的加密标志位做修改，进而再打开文件时识被别为加密压缩包一个 ZIP 文件由三个部分组成：压缩源文件数据区+压缩源文件目录区+压缩源文件目录结束标志压缩源文件数据区：50 4B 03 04：这是头文件标记（0x04034b50）  *14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密）（有加密就是09 00改为00 00 即可打开伪加密zip）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度00 00：扩展记录长度6B65792E7478740BCECC750E71ABCE48CDC9C95728CECC2DC849AD284DAD0500压缩源文件目录区：*50 4B 01 02：目录中文件文件头标记(0x02014b50)3F 00：压缩使用的 pkware 版本14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密，这个更改这里进行伪加密，改为09 00打开就会提示有密码了）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度24 00：扩展字段长度00 00：文件注释长度00 00：磁盘开始号00 00：内部文件属性20 00 00 00：外部文件属性00 00 00 00：局部头部偏移量6B65792E7478740A00200000000000010018006558F04A1CC5D001BDEBDD3B1CC5D001BDEBDD3B1CC5D001压缩源文件目录结束标志：50 4B 05 06：目录结束标记00 00：当前磁盘编号00 00：目录区开始磁盘编号01 00：本磁盘上纪录总数01 00：目录区中纪录总数59 00 00 00：目录区尺寸大小3E 00 00 00：目录区对第一张磁盘的偏移量00 00：ZIP 文件注释长度
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
     <title>JAVA+BurpSuitePro</title>
     <url>/2021/01/06/55602/</url>
     <content><![CDATA[先从吾爱破解论坛下载工具：https://down.52pojie.cn/Tools/Network_Analyzer/Burp_Suite_Pro_v1.7.37_Loader_Keygen.zip
@@ -3090,60 +3099,6 @@ java -Xbootclasspath/p:burp-loader-keygen.jar -jar burpsuite_pro_v1.7.31.jar
 
 a123456a123456.123456a123456a.123456abc123456abc.abc123456abc123456.woaini1314woaini1314.qq123456qq123456.woaini520woaini520.woaini123woaini123.woaini521woaini521.qazwsxqazwsx.1qaz2wsx1qaz2wsx.1q2w3e4r1q2w3e4r.1q2w3e4r5t1q2w3e4r5t.1q2w3e1q2w3e.qwertyuiopqwertyuiop.zxcvbnmzxcvbnm.123456a123456123456a5201314111111woaini1314qq1234561231230000001qaz2wsx1q2w3e4rqwe1237758521123qwea123123123456aawoaini520woaini1002001314520woaini123123321q123456123456789123456789a5211314asd123a123456789z123456asd123456a5201314aa123456zhang123aptx4869123123a1q2w3e4r5t1qazxsw25201314a1q2w3eaini131431415926q1w2e3r4123456qqwoaini5211234qwera111111520520iloveyouabc123110110111111a123456abcw1234567758258123qweasd159753qwer1234a000000qq123123zxc123123654abc123456123456qqq520131412345678000000a456852as1234561314521112233521521qazwsx123zxc123456abcd1234asdasd666666love1314QAZ123aaa123q1w2e3aaaaaaa1233211230001111111112qwaszx5845201314s123456nihao123caonima123zxcvbnm123wang1231593571A2B3C4Dasdasd1235845207539511472581123581321110120qq1314520
 
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>BurpSuite+Clash</title>
-    <url>/2021/09/05/61577/</url>
-    <content><![CDATA[Burpsuite上层代理功能：
-Project Opitons选项下的Connections子选项，勾选Upstream Proxy Server这个板块
-“Add”添加代理，这里Destination host是要指定使用代理ip的主机，输入*代表对所有主机使用代理
-Proxy host是代理ip，这里我是以clash举例子，所以我写clash的本地IP，如果是其他的HTTP代理ip，就直接填写到这里，
-Proxy port就是端口，clash的本地端口是7890,所以我这里写7890，其他HTTP代理ip的端口是啥，就写啥，最后一个选项，选择无就好，点击OK
-]]></content>
-      <categories>
-        <category>Hacker</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>CTF常用在线工具</title>
-    <url>/2021/01/30/64965/</url>
-    <content><![CDATA[http://ctf.ssleye.com/
-https://tool.lu/
-栅栏密码：
-栅栏密码在线加密解密 - 千千秀字
-ook在线加密解密：
-Brainfuck&#x2F;Ook! Obfuscation&#x2F;Encoding [splitbrain.org]
-博多码（Baudot code）- 古老的 5bit 编码
-Baudot Code, Baudot-Murray Code (online tool) | Boxentriq
-波利比奥斯方阵密码加密&#x2F;解密(棋盘）波利比奥斯方阵密码加密&#x2F;解密 - 一个工具箱 - 好用的在线工具都在这里！
-
-希尔（hill）在线加密解密
-希尔密码加密&#x2F;解密 - 一个工具箱 - 好用的在线工具都在这里！
-在线文字转拼音：
-https://pinyin.supfree.net/
-天干地支对照表：http://114.xixik.com/chinese-era/
-维吉尼亚密码：
-明文：ATTACKATDAWN
-密钥：LEMONLEMONLE
-密文：LXFOPVEFRNHR
-a的l行是l，如此可得密文，解密的话只需要找L斜着的一排里哪一列为L，那个位置的排就是明文
-也可以使用在线工具，密文与密钥得到明文
-
-新佛加密解密：新约佛论禅&#x2F;佛曰加密 - PcMoe!
-和熊论道：与熊论道&#x2F;熊曰加密 - PcMoe!
-旧，和佛论禅：http://www.keyfc.net/bbs/tools/tudoucode.aspx
-[-&gt;+.&lt;]和okk！解密：Brainfuck&#x2F;Text&#x2F;Ook! obfuscator - deobfuscator. Decode and encode online.http://ctf.ssleye.com/
-https://tool.lu/
-栅栏密码：
-栅栏密码在线加密解密 - 千千秀字
-ook在线加密解密：
-Brainfuck&#x2F;Ook! Obfuscation&#x2F;Encoding [splitbrain.org]
-博多码（Baudot code）- 古老的 5bit 编码
-Baudot Code, Baudot-Murray Code (online tool) | Boxentriq
 ]]></content>
       <categories>
         <category>Hacker</category>
@@ -3237,6 +3192,47 @@ MapReduce对词频统计的过程
       </categories>
   </entry>
   <entry>
+    <title>CTF常用在线工具</title>
+    <url>/2021/01/30/64965/</url>
+    <content><![CDATA[http://ctf.ssleye.com/
+https://tool.lu/
+栅栏密码：
+栅栏密码在线加密解密 - 千千秀字
+ook在线加密解密：
+Brainfuck&#x2F;Ook! Obfuscation&#x2F;Encoding [splitbrain.org]
+博多码（Baudot code）- 古老的 5bit 编码
+Baudot Code, Baudot-Murray Code (online tool) | Boxentriq
+波利比奥斯方阵密码加密&#x2F;解密(棋盘）波利比奥斯方阵密码加密&#x2F;解密 - 一个工具箱 - 好用的在线工具都在这里！
+
+希尔（hill）在线加密解密
+希尔密码加密&#x2F;解密 - 一个工具箱 - 好用的在线工具都在这里！
+在线文字转拼音：
+https://pinyin.supfree.net/
+天干地支对照表：http://114.xixik.com/chinese-era/
+维吉尼亚密码：
+明文：ATTACKATDAWN
+密钥：LEMONLEMONLE
+密文：LXFOPVEFRNHR
+a的l行是l，如此可得密文，解密的话只需要找L斜着的一排里哪一列为L，那个位置的排就是明文
+也可以使用在线工具，密文与密钥得到明文
+
+新佛加密解密：新约佛论禅&#x2F;佛曰加密 - PcMoe!
+和熊论道：与熊论道&#x2F;熊曰加密 - PcMoe!
+旧，和佛论禅：http://www.keyfc.net/bbs/tools/tudoucode.aspx
+[-&gt;+.&lt;]和okk！解密：Brainfuck&#x2F;Text&#x2F;Ook! obfuscator - deobfuscator. Decode and encode online.http://ctf.ssleye.com/
+https://tool.lu/
+栅栏密码：
+栅栏密码在线加密解密 - 千千秀字
+ook在线加密解密：
+Brainfuck&#x2F;Ook! Obfuscation&#x2F;Encoding [splitbrain.org]
+博多码（Baudot code）- 古老的 5bit 编码
+Baudot Code, Baudot-Murray Code (online tool) | Boxentriq
+]]></content>
+      <categories>
+        <category>Hacker</category>
+      </categories>
+  </entry>
+  <entry>
     <title>复活吧！我的Blog</title>
     <url>/2023/08/03/7215/</url>
     <content><![CDATA[因为各种事情加上密钥丢失，导致停更最近无事，翻新了一下一切随缘
@@ -3246,9 +3242,13 @@ MapReduce对词频统计的过程
       </categories>
   </entry>
   <entry>
-    <title>zip伪加密</title>
-    <url>/2021/02/05/45361/</url>
-    <content><![CDATA[zip伪加密是在文件头的加密标志位做修改，进而再打开文件时识被别为加密压缩包一个 ZIP 文件由三个部分组成：压缩源文件数据区+压缩源文件目录区+压缩源文件目录结束标志压缩源文件数据区：50 4B 03 04：这是头文件标记（0x04034b50）  *14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密）（有加密就是09 00改为00 00 即可打开伪加密zip）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度00 00：扩展记录长度6B65792E7478740BCECC750E71ABCE48CDC9C95728CECC2DC849AD284DAD0500压缩源文件目录区：*50 4B 01 02：目录中文件文件头标记(0x02014b50)3F 00：压缩使用的 pkware 版本14 00：解压文件所需 pkware 版本00 00：全局方式位标记（有无加密，这个更改这里进行伪加密，改为09 00打开就会提示有密码了）08 00：压缩方式5A 7E：最后修改文件时间F7 46：最后修改文件日期16 B5 80 14：CRC-32校验（1480B516）19 00 00 00：压缩后尺寸（25）17 00 00 00：未压缩尺寸（23）07 00：文件名长度24 00：扩展字段长度00 00：文件注释长度00 00：磁盘开始号00 00：内部文件属性20 00 00 00：外部文件属性00 00 00 00：局部头部偏移量6B65792E7478740A00200000000000010018006558F04A1CC5D001BDEBDD3B1CC5D001BDEBDD3B1CC5D001压缩源文件目录结束标志：50 4B 05 06：目录结束标记00 00：当前磁盘编号00 00：目录区开始磁盘编号01 00：本磁盘上纪录总数01 00：目录区中纪录总数59 00 00 00：目录区尺寸大小3E 00 00 00：目录区对第一张磁盘的偏移量00 00：ZIP 文件注释长度
+    <title>BurpSuite+Clash</title>
+    <url>/2021/09/05/61577/</url>
+    <content><![CDATA[Burpsuite上层代理功能：
+Project Opitons选项下的Connections子选项，勾选Upstream Proxy Server这个板块
+“Add”添加代理，这里Destination host是要指定使用代理ip的主机，输入*代表对所有主机使用代理
+Proxy host是代理ip，这里我是以clash举例子，所以我写clash的本地IP，如果是其他的HTTP代理ip，就直接填写到这里，
+Proxy port就是端口，clash的本地端口是7890,所以我这里写7890，其他HTTP代理ip的端口是啥，就写啥，最后一个选项，选择无就好，点击OK
 ]]></content>
       <categories>
         <category>Hacker</category>
