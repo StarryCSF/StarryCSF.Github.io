@@ -1,0 +1,343 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>Fan</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <id>https://starrycsf.top/</id>
+  <link href="https://starrycsf.top/" rel="alternate"/>
+  <link href="https://starrycsf.top/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, Fan</rights>
+  <subtitle>折若木以拂日兮,聊逍遥以相羊</subtitle>
+  <title>StarryCSF</title>
+  <updated>2026-12-08T11:00:09.000Z</updated>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="LLVM Infra" scheme="https://starrycsf.top/categories/LLVM-Infra/"/>
+    <category term="LLVM" scheme="https://starrycsf.top/tags/LLVM/"/>
+    <id>https://starrycsf.top/2026/12/08/20261208/</id>
+    <link href="https://starrycsf.top/2026/12/08/20261208/"/>
+    <published>2026-12-08T11:00:09.000Z</published>
+    <summary>
+      <![CDATA[<h1>LLVM IR Core Base Class: <code>Value</code> Source Code Analysis</h1>
+<ul>
+<li><strong>Header</strong>: <a href="https://github.com/llvm]]>
+    </summary>
+    <title>LLVM Infrastructure #1: Value</title>
+    <updated>2026-12-08T11:00:09.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Notes" scheme="https://starrycsf.top/categories/Notes/"/>
+    <category term="math" scheme="https://starrycsf.top/tags/math/"/>
+    <id>https://starrycsf.top/2026/09/08/20260908/</id>
+    <link href="https://starrycsf.top/2026/09/08/20260908/"/>
+    <published>2026-09-08T10:40:32.000Z</published>
+    <summary>
+      <![CDATA[<h1>克拉默法则</h1>
+<blockquote>
+<p>当系数行列式 
+    <mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg style="vertical-align:]]>
+    </summary>
+    <title>Cramer's Rule</title>
+    <updated>2026-09-08T10:40:32.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Notes" scheme="https://starrycsf.top/categories/Notes/"/>
+    <id>https://starrycsf.top/2026/03/21/20260321/</id>
+    <link href="https://starrycsf.top/2026/03/21/20260321/"/>
+    <published>2026-03-21T12:46:33.000Z</published>
+    <summary>
+      <![CDATA[<p>很多时候，常常有一种感觉，认为自己在某一方面很菜，尤其是横向对比，看到大佬们展现出来的无论是专业能力，还是思维能力，似乎离我们很遥远，他们发出的光芒令我们自愧不如。</p>
+<p>因此，恰好有一点成长经历，姑且记录。</p>
+<h2 id="font-face-Micros]]>
+    </summary>
+    <title>谈谈如何变强</title>
+    <updated>2026-03-21T12:46:33.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Compiler" scheme="https://starrycsf.top/categories/Compiler/"/>
+    <id>https://starrycsf.top/2025/11/05/20260424-1/</id>
+    <link href="https://starrycsf.top/2025/11/05/20260424-1/"/>
+    <published>2025-11-05T09:50:43.000Z</published>
+    <summary>
+      <![CDATA[<p>后端部分：</p>
+<p>作用：负责将 LLVM IR 转换成目标代码，主要过程有指令选择，寄存器分配，指令调度。</p>
+<p>前置知识：</p>
+<p>SelectionDAG 节点：在编译优化阶段生成的一种抽象的数据结构，用以表示程序的计算过程，帮助优化器进行高效的指]]>
+    </summary>
+    <title>LLVM指令选择</title>
+    <updated>2025-11-05T09:50:43.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Compiler" scheme="https://starrycsf.top/categories/Compiler/"/>
+    <id>https://starrycsf.top/2025/10/24/20260424/</id>
+    <link href="https://starrycsf.top/2025/10/24/20260424/"/>
+    <published>2025-10-24T01:29:56.000Z</published>
+    <summary>
+      <![CDATA[<p>目标：添加一个builtin函数转换为LLVM IR中的intrinsics，进一步在IR把 call @llvm.riscv.xxx进入DAG，后端根据TableGen文件的生成的描述定义进行模式匹配，选择正确的指令与编码。</p>
+<figure class="high]]>
+    </summary>
+    <title>P-built-in记录</title>
+    <updated>2025-10-24T01:29:56.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Compiler" scheme="https://starrycsf.top/categories/Compiler/"/>
+    <id>https://starrycsf.top/2025/02/04/25013/</id>
+    <link href="https://starrycsf.top/2025/02/04/25013/"/>
+    <published>2025-02-04T04:05:18.000Z</published>
+    <summary>
+      <![CDATA[<ul>
+<li>前端（Front-End）：处理高级语言（如 C&#x2F;C++&#x2F;Obj-C）的编译，生成中间表示（IR）</li>
+<li>优化器（Optimizer）：对中间表示进行优化，提高代码执行效率</li>
+<li>后端（Back-End）：将优化后的中]]>
+    </summary>
+    <title>LLVM</title>
+    <updated>2025-02-04T04:05:18.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Computer" scheme="https://starrycsf.top/categories/Computer/"/>
+    <id>https://starrycsf.top/2025/02/01/25012/</id>
+    <link href="https://starrycsf.top/2025/02/01/25012/"/>
+    <published>2025-02-01T07:52:29.000Z</published>
+    <summary>
+      <![CDATA[<p>find . -name “*.[ch]” | xargs grep “#include” | sort | uniq </p>
+<p>gdb </p>
+<p>l(list) 行号&#x2F;函数名 —— 显示对应的code，每次10行</p>
+<p>r(run) —— F]]>
+    </summary>
+    <title>GDB</title>
+    <updated>2025-02-01T07:52:29.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Computer" scheme="https://starrycsf.top/categories/Computer/"/>
+    <id>https://starrycsf.top/2025/01/26/25011/</id>
+    <link href="https://starrycsf.top/2025/01/26/25011/"/>
+    <published>2025-01-25T17:53:02.000Z</published>
+    <summary>
+      <![CDATA[<p>VIM </p>
+<p>q1 记录宏1 q停止记录</p>
+<p>ctrl+a 对数字进行加一操作。这里它会增加第二行中的数字</p>
+<p>ctrl+v 进入可视化块模式，允许用户选择一个文本块<C-v>24l4jd$p</C-v></p>
+<p>​	24l4j 选择向右]]>
+    </summary>
+    <title>Vim-Backup</title>
+    <updated>2025-01-25T17:53:02.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Computer" scheme="https://starrycsf.top/categories/Computer/"/>
+    <id>https://starrycsf.top/2025/01/17/25010/</id>
+    <link href="https://starrycsf.top/2025/01/17/25010/"/>
+    <published>2025-01-17T01:18:06.000Z</published>
+    <summary>
+      <![CDATA[<h3 id="vector动态数组"><a href="#vector动态数组" class="headerlink" title="vector动态数组"></a>vector动态数组</h3><p>vector<int> vc </int></p>
+<p>vc.back()]]>
+    </summary>
+    <title>C++_STL</title>
+    <updated>2025-01-17T01:18:06.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Computer" scheme="https://starrycsf.top/categories/Computer/"/>
+    <id>https://starrycsf.top/2023/08/05/61041/</id>
+    <link href="https://starrycsf.top/2023/08/05/61041/"/>
+    <published>2023-08-05T03:05:09.000Z</published>
+    <summary>
+      <![CDATA[<p>简答题:</p>
+<p>1.Hadoop安装步骤。</p>
+<p>2.列举大数据在各个领域的应用。</p>
+<p>金融：大数据可以用于风险评估、欺诈检测、客户推荐等。医疗：大数据可以用于疾病预测、药物开发、健康监测等。零售：大数据可以用于销售预测、客户购买行为分析、价格优化]]>
+    </summary>
+    <title>大数据复习</title>
+    <updated>2023-08-05T03:05:09.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Computer" scheme="https://starrycsf.top/categories/Computer/"/>
+    <id>https://starrycsf.top/2023/08/05/45890/</id>
+    <link href="https://starrycsf.top/2023/08/05/45890/"/>
+    <published>2023-08-05T02:58:20.000Z</published>
+    <summary>
+      <![CDATA[<p>人工智能理论资料</p>
+<p>1.<strong>1956年</strong>正式提出人工智能这个术语。</p>
+<p>2.<strong>人工智能的定义</strong>：人工智能是一门研究如何构造智能机器（智能计算机）或智能系统，使它能模拟、延伸、扩展人类智能的学科。]]>
+    </summary>
+    <title>人工智能</title>
+    <updated>2023-08-05T02:58:20.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Computer" scheme="https://starrycsf.top/categories/Computer/"/>
+    <id>https://starrycsf.top/2023/08/05/34138/</id>
+    <link href="https://starrycsf.top/2023/08/05/34138/"/>
+    <published>2023-08-05T02:39:56.000Z</published>
+    <summary>
+      <![CDATA[<p><strong>IPv6安全机制论述</strong></p>
+<p>目  录</p>
+<p><a href="#_Toc138249995">1 IPv6安全隐患.. 1</a></p>
+<p> <a href="#_Toc138249996">1.1 IPv6安全技术简]]>
+    </summary>
+    <title>IPV6安全</title>
+    <updated>2023-08-05T02:39:56.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Notes" scheme="https://starrycsf.top/categories/Notes/"/>
+    <id>https://starrycsf.top/2023/08/03/7215/</id>
+    <link href="https://starrycsf.top/2023/08/03/7215/"/>
+    <published>2023-08-03T03:12:47.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="因为各种事情加上密钥丢失，导致停更"><a href="#因为各种事情加上密钥丢失，导致停更" class="headerlink" title="因为各种事情加上密钥丢失，导致停更"></a>因为各种事情加上密钥丢失，导致停更</h2><h2 id="最近无事，]]>
+    </summary>
+    <title>复活吧！我的Blog</title>
+    <updated>2023-08-03T03:12:47.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Hacker" scheme="https://starrycsf.top/categories/Hacker/"/>
+    <id>https://starrycsf.top/2021/09/13/25661/</id>
+    <link href="https://starrycsf.top/2021/09/13/25661/"/>
+    <published>2021-09-13T02:21:15.000Z</published>
+    <summary>
+      <![CDATA[<p>ping：</p>
+<p>ping -c 5 s 2000 192.168.1.3 发送五个大小为2000字节的数据包（ICMP echo请求）</p>
+<p>arping -c 5 192.168.1.3 只能本地局域网内运行，无法跨路由器和网关，用于测试是否在线</p>]]>
+    </summary>
+    <title>kali主机探测</title>
+    <updated>2021-09-13T02:21:15.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Hacker" scheme="https://starrycsf.top/categories/Hacker/"/>
+    <id>https://starrycsf.top/2021/09/06/52578/</id>
+    <link href="https://starrycsf.top/2021/09/06/52578/"/>
+    <published>2021-09-06T02:15:30.000Z</published>
+    <summary>
+      <![CDATA[<p>开源poc：<strong><a target="_blank" rel="noopener" href="https://github.com/blasty/CVE-2021-3156.git">https://github.com/blasty/CVE-2021-315]]>
+    </summary>
+    <title>CVE-2021-3156 sudo提权漏洞</title>
+    <updated>2021-09-06T02:15:30.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Hacker" scheme="https://starrycsf.top/categories/Hacker/"/>
+    <id>https://starrycsf.top/2021/09/06/12599/</id>
+    <link href="https://starrycsf.top/2021/09/06/12599/"/>
+    <published>2021-09-06T02:07:39.000Z</published>
+    <summary>
+      <![CDATA[<p>1.迅速使用winscp下载全部站，常见的路径为&#x2F;var&#x2F;<em>www</em>&#x2F;、&#x2F;app</p>
+<p>使用d盾扫描，看一下哪个手快的大佬先行getshell</p>
+<p>或者查看最近修改的文件</p>
+<p>白嫖大佬在各个靶]]>
+    </summary>
+    <title>第一次AWD</title>
+    <updated>2021-09-06T02:07:39.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Hacker" scheme="https://starrycsf.top/categories/Hacker/"/>
+    <id>https://starrycsf.top/2021/09/05/57623/</id>
+    <link href="https://starrycsf.top/2021/09/05/57623/"/>
+    <published>2021-09-05T02:04:28.000Z</published>
+    <summary>
+      <![CDATA[<p>123456  </p>
+<ol start="123456">
+<li>a123456<br>a123456.<br>123456a<br>123456a.<br>123456abc<br>123456abc.<br>abc123456<br>abc123456.<br>]]>
+    </summary>
+    <title>弱口令Top100</title>
+    <updated>2021-09-05T02:04:28.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Hacker" scheme="https://starrycsf.top/categories/Hacker/"/>
+    <id>https://starrycsf.top/2021/09/05/61577/</id>
+    <link href="https://starrycsf.top/2021/09/05/61577/"/>
+    <published>2021-09-05T02:01:20.000Z</published>
+    <summary>
+      <![CDATA[<p>Burpsuite上层代理功能：</p>
+<p>Project Opitons选项下的Connections子选项，勾选Upstream Proxy Server这个板块</p>
+<p>“Add”添加代理，这里Destination host是要指定使用代理ip的主机，输入]]>
+    </summary>
+    <title>BurpSuite+Clash</title>
+    <updated>2021-09-05T02:01:20.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Hacker" scheme="https://starrycsf.top/categories/Hacker/"/>
+    <id>https://starrycsf.top/2021/08/15/38971/</id>
+    <link href="https://starrycsf.top/2021/08/15/38971/"/>
+    <published>2021-08-15T02:25:10.000Z</published>
+    <summary>
+      <![CDATA[<p>WGF是一个we应用安全的攻击、审计平台，通过增加插件来对功能进行扩展。这是一款用python写的工具，可以查看所有源代码。支持GUL，也支持命令行模式。</p>
+<p>本框架拥有三种类型的插件：漏洞挖掘挖掘(discowe ry)、漏洞分析（aunit）和漏洞攻击(att]]>
+    </summary>
+    <title>W3AF简单应用</title>
+    <updated>2021-08-15T02:25:10.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Fan</name>
+    </author>
+    <category term="Hacker" scheme="https://starrycsf.top/categories/Hacker/"/>
+    <id>https://starrycsf.top/2021/08/06/20469/</id>
+    <link href="https://starrycsf.top/2021/08/06/20469/"/>
+    <published>2021-08-06T01:56:18.000Z</published>
+    <summary>
+      <![CDATA[<p>whois信息</p>
+<p>子域名收集</p>
+<p>端口信息收集</p>
+<p>旁站、C段查询</p>
+<p>目录扫描</p>
+<p>CMS指纹识别</p>
+<p>网站架构</p>
+<p>整站分析：服务器系统类型、网站容器（Apache、NGINX、IIS、Tomcat]]>
+    </summary>
+    <title>信息搜集</title>
+    <updated>2021-08-06T01:56:18.000Z</updated>
+  </entry>
+</feed>

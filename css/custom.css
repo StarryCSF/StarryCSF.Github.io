@@ -93,4 +93,13 @@ a.categoryButton.purple {
   }
 }
 
+/* 暗色模式强调色：主题默认 dark_main 为黄色 #f2b94b，太扎眼；改为低彩度灰蓝 */
+[data-theme="dark"] {
+  --anzhiyu-lighttext: #8a8fa3;
+}
 
+/* 暗色模式下作者卡的大面积渐变改为近黑中性色，避免整块高亮扎眼 */
+[data-theme="dark"] #aside-content > .card-widget.card-info::before {
+  background: linear-gradient(-25deg, #262933, #1d2027, #262933, #1d2027);
+  background-size: 400%;
+}
